@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v7",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/sepolicy/system_ext-mapping-33.0.cil",
+      "destination": "work/port/system_ext/etc/selinux/mapping/33.0.cil",
+      "reason": "Restore the 244 (typeattribute) declarations Samsung omits from the legacy 33.0 compat mapping. Nothing's vendor pins plat_sepolicy_vers to 33.0, so init compiles a mapping Samsung never compiles, and secilc aborts at line 454. Verified with scripts/verify_sepolicy.sh."
+    },
+    {
+      "action": "replace_file",
+      "source": "extracted/samsung/system/system/etc/init/hw/init.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "Revert the critical-overlays-v6 diagnostic init.rc trap. dist/first_boot/system.img currently ships init-main-trap-v3.rc, so it is a diagnostic build and not a boot candidate."
+    }
+  ]
+}

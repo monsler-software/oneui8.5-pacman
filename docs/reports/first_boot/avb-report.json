@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "stock": {
+    "vbmeta": {
+      "path": "output/vbmeta.img",
+      "bytes": 8192,
+      "sha256": "372034d2b3babc3c787cf1330b67fe0d74d083850335c9c44be6ccad1708c903"
+    },
+    "vbmeta_system": {
+      "path": "output/vbmeta_system.img",
+      "bytes": 4096,
+      "sha256": "b548eb9a2c3fac85a482a6422e437dca10b916d6659c1d248e8da7862c5f418f"
+    },
+    "vbmeta_vendor": {
+      "path": "output/vbmeta_vendor.img",
+      "bytes": 4096,
+      "sha256": "bd7f6300b1ba389584725be27ee9cfe3347ba9beeaf74fc3cec8c1a883f33872"
+    }
+  },
+  "test": {
+    "path": "dist/first_boot/vbmeta-disabled.img",
+    "bytes": 4096,
+    "sha256": "f2f8e86ff804ec03806e03a73b9f0a56ce01256b76b5e7fc24d5b5a410db0c09",
+    "algorithm": "NONE",
+    "flags": 3,
+    "requires_unlocked_bootloader": true,
+    "warning": "Debug-only image: verification and dm-verity are disabled."
+  }
+}

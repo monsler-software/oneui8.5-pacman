@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "purpose": "temporary fastboot boot image for early-init diagnostics",
+  "do_not_flash": true,
+  "profile": "init-fatal-bootloader",
+  "source": "D:/OneUI-8.5-Pacman/dist/lunaris_rollback/boot.img",
+  "source_sha256": "95079e854856ee332e0256ced51634264ff1212f9a38d13b0578468706c447a4",
+  "kernel_sha256": "39afc17fc38d5814eda2cd984f253c6681b82cc686d2f436074d8ba493d2aebd",
+  "output": "dist/diagnostics/boot-init-fatal-bootloader.img",
+  "output_bytes": 22392832,
+  "output_sha256": "703b277b0581bf85ea41d3e618608b9d4dc0f835f76ce0e7845ebb96c1262b31",
+  "header_version": 4,
+  "os_version": "16.0.0",
+  "os_patch_level": "2026-08",
+  "cmdline": "diagpad=00000000000000000000000000000000 diagrun=init_fatal_to_bootloader_01 androidboot.init_fatal_reboot_target=bootloader loglevel=8 ignore_loglevel printk.devkmsg=on",
+  "verification": {
+    "kernel_roundtrip_match": true,
+    "cmdline_roundtrip_match": true
+  }
+}

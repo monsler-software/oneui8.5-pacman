@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v32.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. Unchanged from v26. Revert with v11 before any release image.",
+      "source_sha256": "6d2b13b308c42336004b7e05adad3f8092619f4e232e6907daaf8f2ab7b9cb8c",
+      "destination_sha256": "6d2b13b308c42336004b7e05adad3f8092619f4e232e6907daaf8f2ab7b9cb8c",
+      "backup": "work/quarantine/critical-overlays-v32/system/system/etc/init/hw/init.rc"
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "destination": "work/port/system/system/etc/port_kmsg_recorder.sh",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. Rebuilt around what the VNDK fix changed. Once linkerconfig started working there is a real /linkerconfig/ld.config.txt, and it binds its sections to directories - an executable under /system/etc matches none of them, so the scripted recorder began crash-looping where it had worked before. Two changes follow. The shell copy moves to /system/bin/port_sh, inside dir.system. And the kernel log passes to kmsg_recorder2, a bare toybox dd with no shell in the path, so no linker namespace change can silence it: bs=8192 with conv=sync and no O_DIRECT, which writes each record as it arrives instead of trying to fill a block, the behaviour that produced EINVAL. The scripted recorder keeps logcat, which needs a shell for its redirect, and provides the sync loop that flushes both.",
+      "source_sha256": "a4a169cc81a631e1f1c0ec732ecd22812c5d6e48a02650626af6963823968f23",
+      "destination_sha256": "a4a169cc81a631e1f1c0ec732ecd22812c5d6e48a02650626af6963823968f23",
+      "backup": null
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_sh",
+      "destination": "work/port/system/system/bin/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:portlog_exec:s0",
+      "reason": "DEBUG ONLY. Unchanged from v21.",
+      "source_sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f",
+      "destination_sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f",
+      "backup": null
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/port_sepolicy.cil",
+      "destination": "work/port/product/etc/selinux/product_sepolicy.cil",
+      "reason": "DEBUG ONLY. Unchanged from v21: the portlog domain, now confirmed working - the recorder ran in it. Restore the one-byte original before any release image.",
+      "source_sha256": "f8d6cfd13f7f775e677037c091a18a59ee91b83ec0ba1b2d12f609eac602263f",
+      "destination_sha256": "f8d6cfd13f7f775e677037c091a18a59ee91b83ec0ba1b2d12f609eac602263f",
+      "backup": "work/quarantine/critical-overlays-v32/product/etc/selinux/product_sepolicy.cil"
+    }
+  ]
+}

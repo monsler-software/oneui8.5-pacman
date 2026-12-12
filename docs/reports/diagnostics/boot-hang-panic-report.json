@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "purpose": "temporary fastboot boot image for early-init diagnostics",
+  "do_not_flash": true,
+  "profile": "hang",
+  "source": "work/boot_audit/device/boot_a.img",
+  "source_sha256": "5384157c8ce1ac1ae821983691c9a8c5ff0290404fcf4474ac3c923755ac4539",
+  "kernel_sha256": "39afc17fc38d5814eda2cd984f253c6681b82cc686d2f436074d8ba493d2aebd",
+  "output": "dist/diagnostics/boot-hang-panic.img",
+  "output_bytes": 22392832,
+  "output_sha256": "1f74241c603b52c65aac5d22117dcb897a0194bb92310f6b464954f73a015d3c",
+  "header_version": 4,
+  "os_version": "16.0.0",
+  "os_patch_level": "2026-08",
+  "cmdline": "diagpad=00000000000000000000000000000000 diagrun=hang_panic_01 androidboot.init_fatal_panic=true hung_task_panic=1 hung_task_timeout_secs=20 softlockup_panic=1 panic=10 loglevel=8 ignore_loglevel printk.devkmsg=on",
+  "verification": {
+    "kernel_roundtrip_match": true,
+    "cmdline_roundtrip_match": true
+  }
+}

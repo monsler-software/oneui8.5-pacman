@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v15.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. Replaces the v11 debug init.rc and keeps everything it did, plus two changes that end the guessing. First, a kmsg recorder: 'on early-init' waits for /dev/block/by-name/nt_reserve2, starts a dd that copies /dev/kmsg to that raw partition with bs=4096 conv=sync oflag=direct, then waits 6 s on a path that never appears so the recorder can drain the boot backlog before init moves on. Opening /dev/kmsg replays the whole buffer from time zero, so nothing earlier is lost, and O_DIRECT puts each record on UFS before write() returns. Measured on this device: markers written 10 ms before a real panic survive it, against init's ~18 ms window between printing a fatal error and crashing - so the failure text itself is captured, not just the run-up. nt_reserve2 is 64 MiB and was verified zero across its whole length. Second, sysrq is left enabled: upstream init writes 0 to /proc/sys/kernel/sysrq as its first act in on early-init, which silently disarms androidboot.init_fatal_panic for everything after that point, because the fatal handler works by writing to /proc/sysrq-trigger. That is why the halt-on-fatal profile stopped halting once the failure moved past the sepolicy stage. Revert with v11 before any release image.",
+      "source_sha256": "1ecd75eb59d8f2c04f2544d214fbd3f3b13dc6c108ff04464741a90f66859805",
+      "destination_sha256": "1ecd75eb59d8f2c04f2544d214fbd3f3b13dc6c108ff04464741a90f66859805",
+      "backup": "work/quarantine/critical-overlays-v15/system/system/etc/init/hw/init.rc"
+    }
+  ]
+}

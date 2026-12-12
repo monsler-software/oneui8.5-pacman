@@ -1,0 +1,16 @@
+service vold /system/bin/vold \
+        --blkid_context=u:r:blkid:s0 --blkid_untrusted_context=u:r:blkid_untrusted:s0 \
+        --fsck_context=u:r:fsck:s0 --fsck_untrusted_context=u:r:fsck_untrusted:s0
+    class core
+    ioprio be 2
+    ## SecProductFeature_KNOX.SEC_PRODUCT_FEATURE_KNOX_SUPPORT_MDM {
+    socket knoxnative stream 0660 system system
+    ## SecProductFeature_KNOX.SEC_PRODUCT_FEATURE_KNOX_SUPPORT_MDM }
+    task_profiles ProcessCapacityHigh
+    shutdown critical
+    group root reserved_disk
+    user root
+    # DEBUG ONLY: reboot_on_failure removed. vold fails on this hardware and its
+    # reboot ends the boot in on early-fs, five triggers short of on boot where
+    # adbd starts. Without the reboot the boot may coast far enough to give us a
+    # live logcat, which is worth more than another named stop.

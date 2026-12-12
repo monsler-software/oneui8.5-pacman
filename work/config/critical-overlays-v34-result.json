@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v34.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. Unchanged from v26. Revert with v11 before any release image.",
+      "source_sha256": "6d2b13b308c42336004b7e05adad3f8092619f4e232e6907daaf8f2ab7b9cb8c",
+      "destination_sha256": "6d2b13b308c42336004b7e05adad3f8092619f4e232e6907daaf8f2ab7b9cb8c",
+      "backup": "work/quarantine/critical-overlays-v34/system/system/etc/init/hw/init.rc"
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "destination": "work/port/system/system/etc/port_kmsg_recorder.sh",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. Rebuilt around what the VNDK fix changed. Once linkerconfig started working there is a real /linkerconfig/ld.config.txt, and it binds its sections to directories - an executable under /system/etc matches none of them, so the scripted recorder began crash-looping where it had worked before. Two changes follow. The shell copy moves to /system/bin/port_sh, inside dir.system. And the kernel log passes to kmsg_recorder2, a bare toybox dd with no shell in the path, so no linker namespace change can silence it: bs=8192 with conv=sync and no O_DIRECT, which writes each record as it arrives instead of trying to fill a block, the behaviour that produced EINVAL. The scripted recorder keeps logcat, which needs a shell for its redirect, and provides the sync loop that flushes both.",
+      "source_sha256": "03e889a8507d5ff48551b42543486dc5a9f951379bcb3a8fc4e265895e412e33",
+      "destination_sha256": "03e889a8507d5ff48551b42543486dc5a9f951379bcb3a8fc4e265895e412e33",
+      "backup": null
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_sh",
+      "destination": "work/port/system/system/bin/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:portlog_exec:s0",
+      "reason": "DEBUG ONLY. Unchanged from v21.",
+      "source_sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f",
+      "destination_sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f",
+      "backup": null
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/port_sepolicy.cil",
+      "destination": "work/port/product/etc/selinux/product_sepolicy.cil",
+      "reason": "The portlog domain, plus the rule that unblocks netd. Five Samsung sockets - napproxyd, perfmond, perfmon_send, perfsdkserver, imsd - fail with \"avc: denied { create } ... tcontext=u:object_r:socket_device:s0 tclass=sock_file\", because they have no file_contexts entry and no type of their own in the platform policy; both halves live in Samsung vendor policy and our vendor is Nothing's. netd cannot start its NapProxyListener without napproxyd, so it exits 1, and netd.rc carries \"onrestart restart zygote\", so every attempt kills zygote and system_server never finishes - the boot animation that never ends. One rule lets init create sockets under the generic socket_device label, which covers all five; netd needs nothing itself, since init hands it the file descriptor. A release image should declare a type and a file_contexts entry per socket instead.",
+      "source_sha256": "aa877ad4d2ae39ea327d89c611c64f3339ae85b95b4e6cc97847001347948f45",
+      "destination_sha256": "aa877ad4d2ae39ea327d89c611c64f3339ae85b95b4e6cc97847001347948f45",
+      "backup": "work/quarantine/critical-overlays-v34/product/etc/selinux/product_sepolicy.cil"
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/init.zygote64_32.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.zygote64_32.rc",
+      "reason": "Removes the 32-bit zygote. MT6886 cannot execute 32-bit code, so app_process32 exits 127 immediately - but the stock service also carries 'onrestart restart zygote', so every failed attempt restarts the primary zygote and system_server with it. That is why the boot animation ran forever with adbd never appearing. ro.zygote should have prevented this, but the vendor's build.prop sets zygote64_32 and wins over the donor's system build.prop; rather than fight the property load order, the file init imports is made harmless - it keeps the import of the real 64-bit zygote and drops the secondary service, so init behaves the same whichever value of ro.zygote it ends up with. Belongs in a release image for this hardware.",
+      "source_sha256": "2a46a1805da02a0518f1746df3dd64ea2bb1d8e3cb7682bb8c9c4f20ba8fc3c3",
+      "destination_sha256": "2a46a1805da02a0518f1746df3dd64ea2bb1d8e3cb7682bb8c9c4f20ba8fc3c3",
+      "backup": "work/quarantine/critical-overlays-v34/system/system/etc/init/hw/init.zygote64_32.rc"
+    }
+  ]
+}

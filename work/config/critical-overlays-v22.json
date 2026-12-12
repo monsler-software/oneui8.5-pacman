@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v22",
+  "debug_only": true,
+  "supersedes": "critical-overlays-v21",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. The failure finally has a name. /metadata/bootstat/persist.sys.boot.reason, written by init on every deliberate reboot and readable from recovery, holds 'reboot,boringssl-self-check-failed'. That explains every dead end of this session: it is not a crash but init's reboot_on_failure, so there was never a panic to record - no ramoops, no expdb entry, and androidboot.init_fatal_panic had nothing to fire on. Four services share that single reason, so this gives each its own: port-bssl32, port-bssl64, port-bsslapex32, port-bsslapex64. The string is arbitrary and lands verbatim in that file, so one boot names the culprit. Everything else is unchanged. Revert with v11 before any release image."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "destination": "work/port/system/system/etc/port_kmsg_recorder.sh",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. Unchanged from v21. The recorder has still never written a byte and is no longer the instrument we are relying on, but it costs nothing to leave in place while the cause is pinned down."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_sh",
+      "destination": "work/port/system/system/etc/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:portlog_exec:s0",
+      "reason": "DEBUG ONLY. Unchanged from v21."
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/port_sepolicy.cil",
+      "destination": "work/port/product/etc/selinux/product_sepolicy.cil",
+      "reason": "DEBUG ONLY. Unchanged from v21: the portlog domain. Restore the one-byte original before any release image."
+    }
+  ]
+}

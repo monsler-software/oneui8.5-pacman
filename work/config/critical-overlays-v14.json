@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v14",
+  "debug_only": true,
+  "operations": [
+    {
+      "action": "add_file",
+      "source": "work/config/libkeyutils.so",
+      "destination": "work/port/system/system/lib64/libkeyutils.so",
+      "reason": "DEBUG ONLY, needed by critical-overlays-v13. Nothing's init links against libkeyutils.so and Samsung's system does not ship it, so the v13 swap died instantly: 'linker: CANNOT LINK EXECUTABLE \"/system/bin/init\": library \"libkeyutils.so\" not found', then 'Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100' at 1.50 s. Of the nineteen DT_NEEDED entries in Nothing's init this was the only one absent from Samsung's system; the file comes from Nothing's own /system/lib64. There is no specific file_contexts rule for /system/lib64, so the builder's default u:object_r:system_file:s0 and mode 0644 are correct. Remove together with v13."
+    }
+  ]
+}

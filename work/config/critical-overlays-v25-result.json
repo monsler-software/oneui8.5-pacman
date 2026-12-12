@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v25.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/vold-noreboot.rc",
+      "destination": "work/port/system/system/etc/init/vold.rc",
+      "reason": "DEBUG ONLY. Drops reboot_on_failure from the vold service. With the 64-bit-only fix in v24 the boot cleared on early-init, all of on init, on late-init and reached on early-fs, where init starts vold; vold fails and its reboot_on_failure ends the boot there, recorded as reboot,vold-failed. That is five triggers short of on boot, which is where adbd starts. Removing the reboot lets the boot continue past a broken vold, and if it reaches on boot we get a live logcat - worth more than another named stop, because every question after this one needs a log rather than a name. vold failing means /data will not be usable and much of what follows will misbehave; that is expected and is the point. Restore the stock vold.rc before any release image: a real build must fix vold, not silence it.",
+      "source_sha256": "f1c5140ff342a4905563765e6174d7d3430dfbd7876b3b3f43accb11e003e947",
+      "destination_sha256": "f1c5140ff342a4905563765e6174d7d3430dfbd7876b3b3f43accb11e003e947",
+      "backup": "work/quarantine/critical-overlays-v25/system/system/etc/init/vold.rc"
+    }
+  ]
+}

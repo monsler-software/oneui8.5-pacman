@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "image": "extracted/samsung/partitions/system.img",
+  "source_parent": "/system/priv-app",
+  "destination_parent": "work/port/system/system/priv-app",
+  "include": [
+    "imsservice", "SamsungMultiConnectivity", "SamsungPass", "SamsungPositioning",
+    "SamsungSmartSuggestions", "SamsungVideoPlayer", "SecDownloadProvider",
+    "SecMediaProvider", "SecMyFiles2020", "SecNfc", "SecSettings",
+    "SecSettingsIntelligence", "SecSetupWizard_Global", "SecSoundPicker",
+    "SecTelephonyProvider", "SecTrashProvider", "SendHelpMessage", "SettingsProvider",
+    "SharedStorageBackup", "ShareLive", "Shell", "SingleTakeService",
+    "SmartCallProvider", "smartfaceservice", "SmartManager_v5", "SmartSwitchAssistant",
+    "SmartThingsKit", "SohService", "SoundAlive_B2", "SpriteWallpaper", "StorageShare",
+    "StoryService", "Tag", "TalkbackSE", "TaskEdgePanel_v3.2", "Telecom",
+    "TelephonyUI", "TeleService", "ThemeCenter", "ThemeStore", "TouchWizHome_2017",
+    "USBSettings", "UserDictionaryProvider", "vexfwk_service",
+    "VolumeMonitorProvider_B2", "VpnDialogs", "wallpaper-res"
+  ],
+  "exclude": [
+    {"name": "knoxanalyticsagent", "reason": "Knox backend/trust-chain dependency"},
+    {"name": "knoxvpnproxyhandler", "reason": "Knox enterprise dependency"},
+    {"name": "SecAppSeparation", "reason": "Knox enterprise dependency"},
+    {"name": "SecureFolder", "reason": "Requires Samsung Knox/TEE"},
+    {"name": "SecFactoryPhoneTest", "reason": "Factory test application"},
+    {"name": "serviceModeApp_FB", "reason": "Samsung factory/service mode"},
+    {"name": "SmartEpdgTestApp", "reason": "Engineering test application"},
+    {"name": "StickerFaceARAvatar", "reason": "AR camera extra removed by debloat-v1"},
+    {"name": "YourPhone_Stub", "reason": "Optional Windows integration stub"}
+  ]
+}

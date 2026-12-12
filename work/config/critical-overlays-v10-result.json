@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v10.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/cgroups.json",
+      "destination": "work/port/system/system/etc/cgroups.json",
+      "reason": "Samsung's cgroups.json requires two cgroup v1 controllers that Nothing's MediaTek kernel does not provide, and both are mandatory: 'cpuacct' at /dev/acct and 'sfreezer' at /dev/freezer. 'sfreezer' is a Samsung kernel controller and cannot exist here at all; Nothing's own system and vendor cgroups.json declare only blkio, cpu and cpuset for v1. CgroupSetup() cannot mount a mandatory controller, so second-stage init takes PLOG(FATAL) 'Failed to setup cgroups' before it queues the early-init trigger - which matches the observed failure exactly: fatal error, no /metadata breadcrumb, no rc trigger, and independent of SELinux. Both entries are marked Optional rather than deleted so they are still mounted on a kernel that does have them.",
+      "source_sha256": "79ae6081f9b8c89670d6bca0c61bc6f953cb064580798f5c8ff2cd8de78510d1",
+      "destination_sha256": "79ae6081f9b8c89670d6bca0c61bc6f953cb064580798f5c8ff2cd8de78510d1",
+      "backup": "work/quarantine/critical-overlays-v10/system/system/etc/cgroups.json"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v2",
+  "operations": [
+    {
+      "action": "add_file",
+      "source": "extracted/nothing/system_ext/etc/selinux/system_ext_sepolicy_oem.cil",
+      "destination": "work/port/system_ext/etc/selinux/system_ext_sepolicy_oem.cil",
+      "reason": "Retain the Nothing/MediaTek device policy required by the preserved Pacman vendor and ODM"
+    },
+    {
+      "action": "replace_file",
+      "source": "extracted/nothing/system_ext/etc/selinux/mapping/33.0.cil",
+      "destination": "work/port/system_ext/etc/selinux/mapping/33.0.cil",
+      "reason": "Map vendor API 33 types from the preserved Nothing policy instead of Samsung vendor types"
+    },
+    {
+      "action": "replace_file",
+      "source": "extracted/nothing/system_ext/etc/selinux/mapping/33.0.compat.cil",
+      "destination": "work/port/system_ext/etc/selinux/mapping/33.0.compat.cil",
+      "reason": "Keep the vendor API 33 compatibility mapping paired with Nothing system_ext policy"
+    }
+  ]
+}

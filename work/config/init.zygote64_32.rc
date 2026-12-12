@@ -1,0 +1,18 @@
+# Ported to a 64-bit-only SoC: the 32-bit zygote is removed.
+#
+# MT6886 cannot execute 32-bit code at all, so app_process32 exits 127 the
+# moment init runs it. That alone would be survivable, but the stock definition
+# carries "onrestart restart zygote": every failed attempt at the secondary
+# zygote restarts the primary one, and with it system_server. The result is a
+# boot animation that never ends, which is exactly what the device did.
+#
+# ro.zygote is supposed to prevent this - it selects which of these files init
+# imports - but the vendor's build.prop sets zygote64_32 and wins over the
+# donor's system build.prop, which sets zygote64. Rather than fight the property
+# load order, this file is made harmless: it keeps the import that pulls in the
+# real 64-bit zygote and drops the secondary service entirely. init then behaves
+# identically whichever value of ro.zygote it ends up with.
+#
+# Restore the stock file if this port is ever run on hardware with aarch32.
+
+import /system/etc/init/hw/init.zygote64.rc

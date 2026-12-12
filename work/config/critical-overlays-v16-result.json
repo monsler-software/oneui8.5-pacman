@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v16.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. Same as v15 but the recorder is now a guarded script instead of a bare dd. v15's run proved the block was reached - /metadata/port_00a_recorder_started was written - yet nt_reserve2 stayed empty, because the service pointed at /dev/block/by-name/nt_reserve2 and that symlink is created by ueventd's cold boot walk, which never finishes on this hardware. The 'wait' before it simply timed out and init carried on. Revert with v11 before any release image.",
+      "source_sha256": "767a278eb19200a8c4161669dade24a789d5a311d416d0f784c942260a592e79",
+      "destination_sha256": "767a278eb19200a8c4161669dade24a789d5a311d416d0f784c942260a592e79",
+      "backup": "work/quarantine/critical-overlays-v16/system/system/etc/init/hw/init.rc"
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "destination": "work/port/system/system/etc/port_kmsg_recorder.sh",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. The recorder body. It makes its own block node from fixed device numbers (259:64, read off this device from recovery) because by-name is unavailable that early, and refuses to write unless the target passes two checks: the first 4 KiB must be zero, which holds only for the landing zone we blank before each run, and a full block must be readable at 63 MiB, which pins the size to nt_reserve2's 64 MiB. Without those guards a changed enumeration would mean writing 64 MiB over an unrelated partition. Invoked as an argument to /system/bin/sh, so it needs no exec label of its own; mode 0644 and system_file are correct. Remove with the init.rc overlay.",
+      "source_sha256": "6fd157b387ccc7644463af4c83dbe88fda7b4e7274ee363f50b823c9b4dd9075",
+      "destination_sha256": "6fd157b387ccc7644463af4c83dbe88fda7b4e7274ee363f50b823c9b4dd9075",
+      "backup": null
+    }
+  ]
+}

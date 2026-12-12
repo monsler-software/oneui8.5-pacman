@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v31",
+  "debug_only": false,
+  "operations": [
+    {
+      "action": "add_file",
+      "source": "work/config/com.android.vndk.v33.apex",
+      "destination": "work/port/system_ext/apex/com.android.vndk.v33.apex",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "Supplies the VNDK module Nothing's vendor requires. Taken byte-for-byte from Nothing's own stock system_ext, which ships v31, v33 and v34; the donor ships only v31, and Nothing's vendor declares ro.vndk.version=33. Without it linkerconfig aborts at boot: 'Unable to access VNDK APEX at path: /apex/com.android.vndk.v33: No such file or directory', then 'Check failed: !\"undefined var\" SANITIZER_DEFAULT_VENDOR is not defined', then SIGABRT, and init records 'failed to execute linkerconfig'. That is not a cosmetic failure - linkerconfig generates /linkerconfig/ld.config.txt, the map every process uses to find libraries, including those inside APEX modules. Without it the linker falls back to a default namespace that cannot see /apex at all, which is why vold died with 'CANNOT LINK EXECUTABLE \"/system/bin/vold\": library \"libandroidicu.so\" not found: needed by /system/lib64/libsqlite.so'. libandroidicu lives only in the i18n APEX and is absent from the donor's system image by design. The chain reaches vold specifically because Samsung's vold links libepm.so, its Knox partition manager, which pulls in libsqlite; Nothing's own vold links none of that, which is why the fault appears only in the port. apexd builds its bootstrap list at runtime and appends com.android.vndk.v<ro.vndk.version>, so the file alone is enough to get it activated before perform_apex_config runs. This one belongs in a release image."
+    }
+  ]
+}

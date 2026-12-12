@@ -1,0 +1,85 @@
+{
+    "schema":  1,
+    "name":  "debloat-v2",
+    "policy":  "Remove replaceable Google apps only. Everything Samsung stays, including the whole Knox family: v1 removed nine Knox packages plus Fmm and DeviceSecurity, and Knox is the subsystem whose job is to notice exactly that. It did - KnoxGuard, whose user-facing label is \u0027Device Services\u0027 and whose package is com.samsung.android.kgclient, locked the phone with \u0027unauthorised removal of Device Services detected\u0027. That was the fourth time v1\u0027s Samsung half broke the port: imsservice took down Telecom and with it system_server, SecNfc left com.android.nfc crash-looping on a JNI library the donor does not ship, and only sdhms was worth removing - which is handled separately in drop-sdhms-v1. YouTube is also restored at the user\u0027s request; the Play Store was never removed.",
+    "preserve":  [
+                     "SystemUI",
+                     "Settings",
+                     "OneUIHome",
+                     "HoneyBoard",
+                     "SamsungGallery2018",
+                     "PhotoEditor_Full",
+                     "SamsungDialer",
+                     "SamsungInCallUI",
+                     "SamsungContacts",
+                     "SamsungMessages",
+                     "SamsungCalendar",
+                     "SamsungWeather",
+                     "AODService_v80",
+                     "CocktailBarService_v3.2",
+                     "EdgeTouch",
+                     "SamsungAccount",
+                     "SamsungCoreServices",
+                     "Routines",
+                     "SmartCapture",
+                     "ThemeCenter",
+                     "ThemeStore"
+                 ],
+    "entries":  [
+                    {
+                        "path":  "product/priv-app/Velvet",
+                        "category":  "replaceable-google",
+                        "reason":  "Google app/Assistant; replaceable from Play Store"
+                    },
+                    {
+                        "path":  "product/app/Gmail2",
+                        "category":  "replaceable-google",
+                        "reason":  "Replaceable from Play Store"
+                    },
+                    {
+                        "path":  "product/app/Maps",
+                        "category":  "replaceable-google",
+                        "reason":  "Replaceable from Play Store"
+                    },
+                    {
+                        "path":  "product/priv-app/Messages",
+                        "category":  "duplicate-google",
+                        "reason":  "SamsungMessages is retained"
+                    },
+                    {
+                        "path":  "product/priv-app/FamilyLinkParentalControls",
+                        "category":  "optional-google",
+                        "reason":  "Optional parental controls"
+                    },
+                    {
+                        "path":  "product/app/BardShell",
+                        "category":  "optional-google",
+                        "reason":  "Gemini shell; Velvet is removed"
+                    },
+                    {
+                        "path":  "product/app/AssistantShell",
+                        "category":  "optional-google",
+                        "reason":  "Assistant shell; Velvet is removed"
+                    },
+                    {
+                        "path":  "product/priv-app/HotwordEnrollmentOKGoogleEx4RISCV",
+                        "category":  "optional-google",
+                        "reason":  "Assistant hotword model"
+                    },
+                    {
+                        "path":  "product/priv-app/HotwordEnrollmentXGoogleEx4RISCV",
+                        "category":  "optional-google",
+                        "reason":  "Assistant hotword model"
+                    },
+                    {
+                        "path":  "product/priv-app/AndroidAutoStub",
+                        "category":  "optional-google",
+                        "reason":  "Optional downloadable stub"
+                    },
+                    {
+                        "path":  "product/app/DuoStub",
+                        "category":  "optional-google",
+                        "reason":  "Obsolete downloadable stub"
+                    }
+                ]
+}

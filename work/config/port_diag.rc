@@ -1,0 +1,23 @@
+on early-init
+    write /mnt/vendor/nt_log/port_stage_early_init reached
+    write /dev/kmsg "PORT_DIAG: EARLY_INIT_TRAP_V2"
+
+on init
+    write /mnt/vendor/nt_log/port_stage_init reached
+    write /dev/kmsg "PORT_DIAG: init"
+
+on late-init
+    write /mnt/vendor/nt_log/port_stage_late_init reached
+    write /dev/kmsg "PORT_DIAG: late-init"
+
+on post-fs-data
+    write /mnt/vendor/nt_log/port_stage_post_fs_data reached
+    write /dev/kmsg "PORT_DIAG: post-fs-data"
+
+on property:sys.boot_completed=1
+    write /mnt/vendor/nt_log/port_stage_boot_completed reached
+    write /dev/kmsg "PORT_DIAG: boot-completed"
+
+on property:sys.powerctl=*
+    write /mnt/vendor/nt_log/port_sys_powerctl ${sys.powerctl}
+    write /dev/kmsg "PORT_DIAG: sys.powerctl=${sys.powerctl}"

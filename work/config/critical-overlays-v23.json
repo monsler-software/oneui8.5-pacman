@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v23",
+  "debug_only": true,
+  "supersedes": "critical-overlays-v22",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. v22 proved the failure is not in this file: the four self tests here were given their own reboot reasons and the recorded reason stayed the generic 'reboot,boringssl-self-check-failed'. The remaining source of that string is vendor/etc/init/boringssl_self_test.rc, which runs boringssl_self_test32_vendor and boringssl_self_test64_vendor from 'on early-init' with exec_start - which is exactly the gap the breadcrumbs have bracketed for three sessions, since vendor's early-init actions run after system's and before 'on init'. This file now defines those two service names itself. init keeps the first definition of a name and ignores later ones, and /system/etc/init/hw/init.rc is parsed before /vendor/etc/init, so these win: same names and options, but pointed at Samsung's own binaries and each carrying its own reboot reason. If the boot moves past early-init, the vendor binary was the blocker; if it reboots naming port-vendor32 or port-vendor64, Samsung's own self test fails too and the cause is deeper than which file runs. Revert with v11 before any release image, and note that a release must fix the self test rather than bypass it."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "destination": "work/port/system/system/etc/port_kmsg_recorder.sh",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. Unchanged from v21."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_sh",
+      "destination": "work/port/system/system/etc/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:portlog_exec:s0",
+      "reason": "DEBUG ONLY. Unchanged from v21."
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/port_sepolicy.cil",
+      "destination": "work/port/product/etc/selinux/product_sepolicy.cil",
+      "reason": "DEBUG ONLY. Unchanged from v21: the portlog domain. Restore the one-byte original before any release image."
+    }
+  ]
+}

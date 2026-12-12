@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v11",
+  "debug_only": true,
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-ueventd-noncritical.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. Two edits to Samsung's init.rc. First, 'critical' is dropped from the ueventd service: ueventd never finishes its cold boot walk on this hardware (ro.cold_boot_done is never set), and as a critical service four failures make init reboot the device deliberately - not via LOG(FATAL), which is why androidboot.init_fatal_panic never turned it into a halt and why sys.powerctl is never set. That reboot is what ends every attempt at about 16 s. Second, a breadcrumb is written immediately after 'start ueventd' inside on early-init, to time the failure against the rest of the trigger. Revert both before any release image; ueventd must be critical on a real build."
+    }
+  ]
+}

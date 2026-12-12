@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v35.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/services.jar",
+      "destination": "work/port/system/system/framework/services.jar",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. Makes HealthRegCallbackAidl survive a missing Samsung health HAL. system_server died at boot with 'FATAL EXCEPTION IN SYSTEM PROCESS: Failed to start service com.android.server.BatteryService: onStart threw an exception, Caused by NullPointerException: Attempt to invoke virtual method void vendor.samsung.hardware.health.ISehHealth$Stub$Proxy.registerCallback(...)'. The newService argument is null because Nothing's vendor implements AOSP's android.hardware.health but not Samsung's ISehHealth extension; check-cast on null succeeds silently, so the failure only appears at the invoke. The patch is one null test branching to the method's existing clean exit at :goto_60, which closes the trace section opened just above and returns, plus a Slog line so the next logcat says whether it fired. Verified after reassembly: dex version, type, proto, field, method and class counts are all identical to the original (9441 classes, matching 9441 smali sources); only the string count drops, which is the debug-only parameter and local-variable names baksmali does not carry through. This is a framework patch and does not generalise - every other missing Samsung HAL will need its own. A release image should provide the HAL instead, and this is the first candidate for a stub built with the NDK.",
+      "source_sha256": "74caaf75e3271e8757cd670c49380817944c67665faf4c705dc21fab5a3cb687",
+      "destination_sha256": "74caaf75e3271e8757cd670c49380817944c67665faf4c705dc21fab5a3cb687",
+      "backup": "work/quarantine/critical-overlays-v35/system/system/framework/services.jar"
+    }
+  ]
+}

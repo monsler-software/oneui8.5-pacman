@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v24.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/debug/build.prop",
+      "destination": "work/port/system/system/build.prop",
+      "reason": "Forces the port to 64-bit only, and keeps the debug settings v8 introduced. MT6886 is Cortex-A715 + A510 and the kernel's boot-time capability list has no '32-bit EL0 Support' line, so the SoC cannot execute 32-bit code at all - which is why Nothing ships no 32-bit linker, no libraries in /system/lib, and an empty ro.system.product.cpu.abilist32. The A34 donor is a 64/32 device and brought its whole 32-bit half with it. Nothing's vendor runs its boringssl self test from 'on early-init' gated on property:ro.product.cpu.abilist32=*, so the donor's non-empty list starts a 32-bit binary that cannot run, and reboot_on_failure reboots the phone in exactly the gap three sessions of breadcrumbs had bracketed. Proved on the device: with those vendor services taken over and pointed at Samsung's own binaries, the recorded reason became reboot,port-vendor32. This sets the abilist properties empty in both the partition-prefixed and final forms - init reads /system/build.prop before /vendor/build.prop and a ro. property keeps its first value, so it wins over the vendor's stale 64/32 claim - and sets ro.zygote=zygote64 so init does not start the 32-bit zygote_secondary. Samsung ships init.zygote64.rc, so the import resolves. The 64-bit-only change belongs in a release image; the ro.debuggable block around it does not.",
+      "source_sha256": "f230a244cf43665f31b7d6954c7f2b116ed508f8bd7da18a0a684e20ebbff481",
+      "destination_sha256": "f230a244cf43665f31b7d6954c7f2b116ed508f8bd7da18a0a684e20ebbff481",
+      "backup": "work/quarantine/critical-overlays-v24/system/system/build.prop"
+    }
+  ]
+}

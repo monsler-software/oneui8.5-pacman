@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "output": "dist/rollback/super-stock.img",
+  "sparse_bytes": 6128264852,
+  "expanded_bytes": 9663676416,
+  "sha256": "9c3e0a55ec1a611e263aacf3dd28254667e694a79b2c1be6ce0e25d21fc9365a",
+  "payload_bytes": 6148505600,
+  "vbmeta": {
+    "vbmeta": {
+      "path": "dist/rollback/vbmeta.img",
+      "sha256": "372034d2b3babc3c787cf1330b67fe0d74d083850335c9c44be6ccad1708c903"
+    },
+    "vbmeta_system": {
+      "path": "dist/rollback/vbmeta_system.img",
+      "sha256": "b548eb9a2c3fac85a482a6422e437dca10b916d6659c1d248e8da7862c5f418f"
+    },
+    "vbmeta_vendor": {
+      "path": "dist/rollback/vbmeta_vendor.img",
+      "sha256": "bd7f6300b1ba389584725be27ee9cfe3347ba9beeaf74fc3cec8c1a883f33872"
+    }
+  },
+  "lpdump": {
+    "partitions": [
+      {
+        "name": "odm_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "41103360"
+      },
+      {
+        "name": "odm_dlkm_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "348160"
+      },
+      {
+        "name": "product_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "2168262656"
+      },
+      {
+        "name": "system_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "1157742592"
+      },
+      {
+        "name": "system_dlkm_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "348160"
+      },
+      {
+        "name": "system_ext_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "984391680"
+      },
+      {
+        "name": "vendor_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "1768030208"
+      },
+      {
+        "name": "vendor_dlkm_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "28278784"
+      },
+      {
+        "name": "odm_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "odm_dlkm_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "product_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "system_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "system_dlkm_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "system_ext_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "vendor_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "vendor_dlkm_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      }
+    ],
+    "groups": [
+      {
+        "name": "default"
+      },
+      {
+        "name": "main_a",
+        "maximum_size": "9661579264"
+      },
+      {
+        "name": "main_b",
+        "maximum_size": "9661579264"
+      }
+    ],
+    "block_devices": [
+      {
+        "name": "super",
+        "size": "9663676416",
+        "block_size": "4096",
+        "alignment": "1048576"
+      }
+    ],
+    "super_device": {
+      "name": "super",
+      "used_size": "6148505600",
+      "total_size": "9663676416"
+    }
+  }
+}

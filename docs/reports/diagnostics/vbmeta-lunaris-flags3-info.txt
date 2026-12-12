@@ -1,0 +1,52 @@
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     320 bytes
+Auxiliary Block:          3712 bytes
+Public key (sha1):        cdbb77177f731920bbe0a0f94f84d9038ae0617d
+Algorithm:                SHA256_RSA2048
+Rollback Index:           0
+Flags:                    3
+Rollback Index Location:  0
+Release String:           'avbtool 1.3.0'
+Descriptors:
+    Chain Partition descriptor:
+      Partition Name:          boot
+      Rollback Index Location: 3
+      Public key (sha1):       cdbb77177f731920bbe0a0f94f84d9038ae0617d
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          vbmeta_system
+      Rollback Index Location: 2
+      Public key (sha1):       cdbb77177f731920bbe0a0f94f84d9038ae0617d
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          vbmeta_vendor
+      Rollback Index Location: 4
+      Public key (sha1):       cdbb77177f731920bbe0a0f94f84d9038ae0617d
+      Flags:                   0
+    Prop: com.android.build.dtbo.fingerprint -> 'Nothing/lineage_Pacman/Pacman:16/BP4A.251205.006/eng.androi:userdebug/release-keys'
+    Prop: com.android.build.init_boot.os_version -> '16'
+    Prop: com.android.build.init_boot.fingerprint -> 'Nothing/lineage_Pacman/Pacman:16/BP4A.251205.006/eng.androi:userdebug/release-keys'
+    Prop: com.android.build.init_boot.security_patch -> '2025-10-05'
+    Prop: com.android.build.vendor_boot.fingerprint -> 'Nothing/lineage_Pacman/Pacman:16/BP4A.251205.006/eng.androi:userdebug/release-keys'
+    Hash descriptor:
+      Image Size:            168176 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        dtbo
+      Salt:                  97412b8454b358e06d67f6011adf3c36bb2431147ce8130c93cce2db0180618a
+      Digest:                a4a92c77ef1b38f65fadc97e0050390bb246940c16401fd24494500703e98ada
+      Flags:                 0
+    Hash descriptor:
+      Image Size:            3424256 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        init_boot
+      Salt:                  97412b8454b358e06d67f6011adf3c36bb2431147ce8130c93cce2db0180618a
+      Digest:                4dc14b8fffa9e48f7e0549aa1672c2839aa253fd471b615737fbf41c877526b3
+      Flags:                 0
+    Hash descriptor:
+      Image Size:            30941184 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        vendor_boot
+      Salt:                  97412b8454b358e06d67f6011adf3c36bb2431147ce8130c93cce2db0180618a
+      Digest:                1e8988a6062eaf72a32d9d114fb7bc4a87c798038b98ada8d085b15e15f39def
+      Flags:                 0

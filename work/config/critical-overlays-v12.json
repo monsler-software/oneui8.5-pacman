@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v12",
+  "debug_only": true,
+  "operations": [
+    {
+      "action": "add_file",
+      "source": "work/config/ueventd-nothing",
+      "destination": "work/port/system/system/bin/ueventd",
+      "mode": "0755",
+      "selabel": "u:object_r:init_exec:s0",
+      "reason": "DEBUG ONLY. Run Nothing's init binary in the ueventd role instead of Samsung's. ueventd never finishes its cold boot walk on this hardware: ro.cold_boot_done is never set, on init never begins, and init aborts in wait_for_coldboot_done after 60 s with a kernel_panic bootreason. The ueventd role is entirely hardware-facing and Nothing's build is known to complete it on this SoC, while the two init binaries were verified to share the same stage ABI, so this swaps only that role and leaves Samsung's init running both other stages. Normally /system/bin/ueventd is a 4-byte symlink to init; here it becomes a real 2.7 MB executable, hence the explicit mode and the init_exec label, which the ueventd domain needs as an entrypoint. If the cold boot walk then completes, the failure is Samsung's ueventd on this hardware."
+    }
+  ]
+}

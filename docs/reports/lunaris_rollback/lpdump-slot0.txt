@@ -1,0 +1,128 @@
+Slot 0:
+Metadata version: 10.2
+Metadata size: 1488 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 3
+Header flags: virtual_ab_device
+Partition table:
+------------------------
+  Name: system_a
+  Group: nothing_dynamic_partitions_a
+  Attributes: readonly
+  Extents:
+    0 .. 1696479 linear super 2048
+------------------------
+  Name: system_b
+  Group: nothing_dynamic_partitions_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: product_a
+  Group: nothing_dynamic_partitions_a
+  Attributes: readonly
+  Extents:
+    0 .. 4676431 linear super 1699840
+------------------------
+  Name: product_b
+  Group: nothing_dynamic_partitions_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_ext_a
+  Group: nothing_dynamic_partitions_a
+  Attributes: readonly
+  Extents:
+    0 .. 2436935 linear super 6377472
+------------------------
+  Name: system_ext_b
+  Group: nothing_dynamic_partitions_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: vendor_a
+  Group: nothing_dynamic_partitions_a
+  Attributes: readonly
+  Extents:
+    0 .. 1316087 linear super 8814592
+------------------------
+  Name: vendor_b
+  Group: nothing_dynamic_partitions_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: odm_a
+  Group: nothing_dynamic_partitions_a
+  Attributes: readonly
+  Extents:
+    0 .. 1255 linear super 10131456
+------------------------
+  Name: odm_b
+  Group: nothing_dynamic_partitions_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_dlkm_a
+  Group: nothing_dynamic_partitions_a
+  Attributes: readonly
+  Extents:
+    0 .. 679 linear super 10133504
+------------------------
+  Name: system_dlkm_b
+  Group: nothing_dynamic_partitions_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: vendor_dlkm_a
+  Group: nothing_dynamic_partitions_a
+  Attributes: readonly
+  Extents:
+    0 .. 41719 linear super 10135552
+------------------------
+  Name: vendor_dlkm_b
+  Group: nothing_dynamic_partitions_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: odm_dlkm_a
+  Group: nothing_dynamic_partitions_a
+  Attributes: readonly
+  Extents:
+    0 .. 679 linear super 10178560
+------------------------
+  Name: odm_dlkm_b
+  Group: nothing_dynamic_partitions_b
+  Attributes: readonly
+  Extents:
+------------------------
+Super partition layout:
+------------------------
+super: 2048 .. 1698528: system_a (1696480 sectors)
+super: 1699840 .. 6376272: product_a (4676432 sectors)
+super: 6377472 .. 8814408: system_ext_a (2436936 sectors)
+super: 8814592 .. 10130680: vendor_a (1316088 sectors)
+super: 10131456 .. 10132712: odm_a (1256 sectors)
+super: 10133504 .. 10134184: system_dlkm_a (680 sectors)
+super: 10135552 .. 10177272: vendor_dlkm_a (41720 sectors)
+super: 10178560 .. 10179240: odm_dlkm_a (680 sectors)
+------------------------
+Block device table:
+------------------------
+  Partition name: super
+  First sector: 2048
+  Size: 9663676416 bytes
+  Flags: none
+------------------------
+Group table:
+------------------------
+  Name: default
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
+  Name: nothing_dynamic_partitions_a
+  Maximum size: 9659482112 bytes
+  Flags: none
+------------------------
+  Name: nothing_dynamic_partitions_b
+  Maximum size: 9659482112 bytes
+  Flags: none
+------------------------

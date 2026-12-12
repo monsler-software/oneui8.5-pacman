@@ -1,0 +1,31 @@
+<!--
+    DEBUG/PORT: declare the ISehKeyMintExtension stand-in so clients can find it.
+
+    Registering the service was not enough. The stand-in starts early and wins
+    the race now - pid 662 against keystore2's 664 - and registers without
+    error, yet keystore2 still reports:
+
+      keystore2: In get_rot_value::SehKeyMintExtension must be present.
+
+    because it looks the service up with waitForDeclaredService, and that
+    returns nothing for an interface no VINTF manifest declares. The same wall
+    stops Samsung's SemRIL from finding its radio services.
+
+    The device manifest lives in /vendor, which is Nothing's and not rebuilt
+    here. But servicemanager's isDeclared consults the framework manifests too,
+    and Samsung themselves declare a private service that way - see
+    fabric_crypto_manifest.xml in this very directory, which carries
+    com.samsung.security.fabric.cryptod as type="framework". This follows that
+    precedent exactly.
+
+    No <version> element, matching the donor's own vendor manifest entry, which
+    means version 1.
+
+    Remove together with the stand-in.
+-->
+<manifest version="9.0" type="framework">
+    <hal format="aidl">
+        <name>vendor.samsung.hardware.keymint</name>
+        <fqname>ISehKeyMintExtension/default</fqname>
+    </hal>
+</manifest>

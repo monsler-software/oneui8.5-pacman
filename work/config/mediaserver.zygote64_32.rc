@@ -1,0 +1,20 @@
+# Belt and braces for the 64-bit-only change, alongside ro.zygote in
+# product/etc/build.prop.
+#
+# /system/etc/init/mediaserver_dynamic.rc imports
+# mediaserver.${ro.zygote}.rc, and the donor's 64_32 variant points at
+# /system/bin/mediaserver32. This SoC has no 32-bit EL0 support, so init got
+#
+#   init: cannot execv('/system/bin/mediaserver32'): Exec format error
+#   init: Service 'media' (pid 1379) exited with status 127
+#
+# and then repeated it forever. media.player was never registered, and
+# Samsung's setup wizard blocks on that service in its main thread, so its
+# window never drew: the first boot to reach the GUI showed a black screen.
+#
+# The property fix should make this file unreachable. It is rewritten anyway,
+# for the same reason init.zygote64_32.rc was: a property that four partitions
+# can overwrite is a weaker guarantee than a file that cannot import the wrong
+# binary in the first place. If ro.zygote ever loses again, this still runs the
+# 64-bit mediaserver instead of a binary the hardware cannot execute.
+import /system/etc/init/hw/mediaserver.zygote64.rc

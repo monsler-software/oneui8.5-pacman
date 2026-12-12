@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "manifest": "work/config/drop-nfcnci-v1.json",
+  "quarantine": "work/quarantine/drop-nfcnci-v1",
+  "bytes_excluded": 4198026,
+  "entries": [
+    {
+      "path": "system/system/priv-app/NfcNci",
+      "category": "hardware-bound",
+      "reason": "com.android.nfc is AOSP's NFC app and it loads libnfc_nci_jni.so, which the donor does not ship anywhere - not in /system/lib64, not inside the apk. It crashed 96 times in one session with UnsatisfiedLinkError and then ANRed every eight seconds with 'failed to complete startup'. Two consequences made it intolerable. It carries the PERSISTENT flag, and Android shows a persistent system app's crash not as 'app has stopped' but as 'There's an internal problem with your device. Contact your manufacturer for details.' - the dialog that kept appearing. And the churn starved everything around it: Quick Share, Galaxy Themes and the authorisation service all ANRed in its wake. Samsung's own NFC app, com.samsung.android.nfc from SecNfc, is present and untouched; it uses libnfc_sec_jni.so, which the donor does ship. On the donor both packages coexist because the Samsung one is chosen; here the AOSP one runs and fails, so it goes. Restore with debloat.py restore if NFC turns out to need it.",
+      "files": 3,
+      "bytes": 4198026,
+      "status": "moved"
+    }
+  ]
+}

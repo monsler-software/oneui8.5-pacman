@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v27.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. Unchanged from v26. Revert with v11 before any release image.",
+      "source_sha256": "173ff458205fd1a394a1e834e334f5199ef23be352b297b0f8f90a3996cc739d",
+      "destination_sha256": "173ff458205fd1a394a1e834e334f5199ef23be352b297b0f8f90a3996cc739d",
+      "backup": "work/quarantine/critical-overlays-v27/system/system/etc/init/hw/init.rc"
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "destination": "work/port/system/system/etc/port_kmsg_recorder.sh",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. v26 finally captured why the recorder wrote nothing: 'dd: /dev/block/by-name/nt_reserve2: write error: Invalid argument, 0+1 records in, 0+0 records out'. O_DIRECT is refused on the first write even though bs matches the device's 4096-byte logical block, and even though the same command works from recovery - which runs its own toybox while the port runs Samsung's, so this is an unaligned buffer inside dd, not the device and not the domain. The trace confirms everything else was right: the service runs as u:r:portlog:s0 with root, by-name resolves, and both target guards pass. So O_DIRECT is dropped and the data is flushed from outside with a sync every second. That would have been useless against a panic, but the boot now ends in a hang and a power cycle, so at most the final second is lost.",
+      "source_sha256": "6902af3b502a24a080ba15d3923b594680874c5ab1a809078dc85a18434e067a",
+      "destination_sha256": "6902af3b502a24a080ba15d3923b594680874c5ab1a809078dc85a18434e067a",
+      "backup": null
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_sh",
+      "destination": "work/port/system/system/etc/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:portlog_exec:s0",
+      "reason": "DEBUG ONLY. Unchanged from v21.",
+      "source_sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f",
+      "destination_sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f",
+      "backup": null
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/port_sepolicy.cil",
+      "destination": "work/port/product/etc/selinux/product_sepolicy.cil",
+      "reason": "DEBUG ONLY. Unchanged from v21: the portlog domain, now confirmed working - the recorder ran in it. Restore the one-byte original before any release image.",
+      "source_sha256": "f8d6cfd13f7f775e677037c091a18a59ee91b83ec0ba1b2d12f609eac602263f",
+      "destination_sha256": "f8d6cfd13f7f775e677037c091a18a59ee91b83ec0ba1b2d12f609eac602263f",
+      "backup": "work/quarantine/critical-overlays-v27/product/etc/selinux/product_sepolicy.cil"
+    }
+  ]
+}

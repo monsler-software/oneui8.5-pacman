@@ -1,0 +1,62 @@
+# DEBUG ONLY -- Samsung vendor app ids that this phone's vendor half does not name.
+#
+# Samsung puts a dozen of their own apps on uids in the OEM reserved range
+# 5000-5999, and their seapp_contexts handles them by name:
+#
+#   user=oem_5013 ...
+#   user=vendor_samsungcloud ...
+#   user=vendor_knoxcore ...
+#
+# Those names are assigned in Samsung's vendor half. This phone's vendor is
+# Nothing's, so the names never appear; libcutils falls back to naming the whole
+# OEM range oem_<uid>, and the vendor_* rules match nothing at all. Only the two
+# rules Samsung happens to write as oem_XXXX still apply.
+#
+# With no rule matching, zygote cannot assign a context and kills the child
+# before it runs a line:
+#
+#   SELinux: seapp_context_lookup_internal: No match for app with uid 5004,
+#            seinfo platform:privapp:targetSdkVersion=35:partition=system:complete,
+#            name com.samsung.cmh
+#   zygote64: JNI FatalError called: selinux_android_setcontext(5004, ...)
+#
+# The damage is rarely confined to the app itself. com.samsung.android.scpm
+# dying this way took com.sec.android.sdhms with it - sdhms calls scpm's content
+# provider at startup and crash-looped on "Unknown authority" - and the churn
+# starved SystemUI into an ANR, which is what put a black screen over a healthy
+# setup wizard. The rule for 5009 alone stopped that pair.
+#
+# The uids below are every one in use on this build, read off the device with
+# "pm list packages -U". 5013 is left out: Samsung's own system_ext file already
+# carries oem_5013, and a second rule for it would be a duplicate.
+#
+#   5004  cmh, faceservice, ipservice, storyservice
+#   5006  beaconmanager
+#   5009  scloud, scpm
+#   5017  samsungpositioning
+#   5022  ipsgeofence
+#   5023  networkdiagnostic
+#   5025  mdx.kit
+#   5026  sharelive (Quick Share)
+#   5250  knox.containercore
+#   5278  authfw
+#   5279  spayfw
+#   5554  knox.er, knox.kfbp, knox.knnr
+#
+# The domain is the ordinary one for a platform-signed privileged app - exactly
+# what Samsung's own vendor_* lines give these same packages. Nothing here
+# grants them anything they would not have on the donor's phone.
+#
+# The donor ships this file empty, so nothing of theirs is displaced.
+user=oem_5004 seinfo=platform domain=platform_app type=app_data_file levelFrom=user
+user=oem_5006 seinfo=platform domain=platform_app type=app_data_file levelFrom=user
+user=oem_5009 seinfo=platform domain=platform_app type=app_data_file levelFrom=user
+user=oem_5017 seinfo=platform domain=platform_app type=app_data_file levelFrom=user
+user=oem_5022 seinfo=platform domain=platform_app type=app_data_file levelFrom=user
+user=oem_5023 seinfo=platform domain=platform_app type=app_data_file levelFrom=user
+user=oem_5025 seinfo=platform domain=platform_app type=app_data_file levelFrom=user
+user=oem_5026 seinfo=platform domain=platform_app type=app_data_file levelFrom=user
+user=oem_5250 seinfo=platform domain=platform_app type=app_data_file levelFrom=user
+user=oem_5278 seinfo=platform domain=platform_app type=app_data_file levelFrom=user
+user=oem_5279 seinfo=platform domain=platform_app type=app_data_file levelFrom=user
+user=oem_5554 seinfo=platform domain=platform_app type=app_data_file levelFrom=user

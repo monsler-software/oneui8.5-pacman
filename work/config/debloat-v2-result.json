@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "manifest": "work/config/debloat-v2.json",
+  "quarantine": "work/quarantine/debloat-v2",
+  "bytes_excluded": 913041133,
+  "entries": [
+    {
+      "path": "product/priv-app/Velvet",
+      "category": "replaceable-google",
+      "reason": "Google app/Assistant; replaceable from Play Store",
+      "files": 3,
+      "bytes": 305392707,
+      "status": "moved"
+    },
+    {
+      "path": "product/app/Gmail2",
+      "category": "replaceable-google",
+      "reason": "Replaceable from Play Store",
+      "files": 3,
+      "bytes": 208372827,
+      "status": "moved"
+    },
+    {
+      "path": "product/app/Maps",
+      "category": "replaceable-google",
+      "reason": "Replaceable from Play Store",
+      "files": 3,
+      "bytes": 193158381,
+      "status": "moved"
+    },
+    {
+      "path": "product/priv-app/Messages",
+      "category": "duplicate-google",
+      "reason": "SamsungMessages is retained",
+      "files": 3,
+      "bytes": 162996001,
+      "status": "moved"
+    },
+    {
+      "path": "product/priv-app/FamilyLinkParentalControls",
+      "category": "optional-google",
+      "reason": "Optional parental controls",
+      "files": 1,
+      "bytes": 29359922,
+      "status": "moved"
+    },
+    {
+      "path": "product/app/BardShell",
+      "category": "optional-google",
+      "reason": "Gemini shell; Velvet is removed",
+      "files": 3,
+      "bytes": 5528876,
+      "status": "moved"
+    },
+    {
+      "path": "product/app/AssistantShell",
+      "category": "optional-google",
+      "reason": "Assistant shell; Velvet is removed",
+      "files": 3,
+      "bytes": 2515929,
+      "status": "moved"
+    },
+    {
+      "path": "product/priv-app/HotwordEnrollmentOKGoogleEx4RISCV",
+      "category": "optional-google",
+      "reason": "Assistant hotword model",
+      "files": 3,
+      "bytes": 828693,
+      "status": "moved"
+    },
+    {
+      "path": "product/priv-app/HotwordEnrollmentXGoogleEx4RISCV",
+      "category": "optional-google",
+      "reason": "Assistant hotword model",
+      "files": 3,
+      "bytes": 771221,
+      "status": "moved"
+    },
+    {
+      "path": "product/priv-app/AndroidAutoStub",
+      "category": "optional-google",
+      "reason": "Optional downloadable stub",
+      "files": 3,
+      "bytes": 4047496,
+      "status": "moved"
+    },
+    {
+      "path": "product/app/DuoStub",
+      "category": "optional-google",
+      "reason": "Obsolete downloadable stub",
+      "files": 3,
+      "bytes": 69080,
+      "status": "moved"
+    }
+  ]
+}

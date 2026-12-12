@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "manifest": "work/config/defer-recovered-v1.json",
+  "quarantine": "work/quarantine/defer-recovered-v1",
+  "bytes_excluded": 697725693,
+  "entries": [
+    {
+      "path": "system/system/priv-app/imsservice",
+      "category": "deferred",
+      "reason": "IMS/RIL integration is a later layer",
+      "files": 4,
+      "bytes": 10318947,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SamsungMultiConnectivity",
+      "category": "deferred",
+      "reason": "Samsung hardware/cross-device integration",
+      "files": 3,
+      "bytes": 1308123,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SamsungPass",
+      "category": "deferred",
+      "reason": "Requires Samsung biometric/TEE integration",
+      "files": 3,
+      "bytes": 55069677,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SamsungPositioning",
+      "category": "deferred",
+      "reason": "Location enhancement is not boot-critical",
+      "files": 1,
+      "bytes": 6058771,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SamsungSmartSuggestions",
+      "category": "deferred",
+      "reason": "Optional intelligence feature",
+      "files": 3,
+      "bytes": 175982250,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SamsungVideoPlayer",
+      "category": "deferred",
+      "reason": "User application",
+      "files": 3,
+      "bytes": 15080307,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SecMyFiles2020",
+      "category": "deferred",
+      "reason": "User application",
+      "files": 5,
+      "bytes": 75950617,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SecNfc",
+      "category": "deferred",
+      "reason": "NFC is tested after base boot",
+      "files": 3,
+      "bytes": 4474659,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SecSoundPicker",
+      "category": "deferred",
+      "reason": "Optional picker UI",
+      "files": 3,
+      "bytes": 11030077,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SecTrashProvider",
+      "category": "deferred",
+      "reason": "Optional recycle-bin provider",
+      "files": 3,
+      "bytes": 773647,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SendHelpMessage",
+      "category": "deferred",
+      "reason": "Optional safety feature",
+      "files": 3,
+      "bytes": 6943259,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SharedStorageBackup",
+      "category": "deferred",
+      "reason": "Not required for first boot",
+      "files": 3,
+      "bytes": 34475,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/ShareLive",
+      "category": "deferred",
+      "reason": "Optional sharing feature",
+      "files": 3,
+      "bytes": 39723970,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SingleTakeService",
+      "category": "deferred",
+      "reason": "Samsung camera feature",
+      "files": 1,
+      "bytes": 20521933,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SmartCallProvider",
+      "category": "deferred",
+      "reason": "Caller intelligence feature",
+      "files": 3,
+      "bytes": 3946465,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/smartfaceservice",
+      "category": "deferred",
+      "reason": "Samsung face feature",
+      "files": 3,
+      "bytes": 2324727,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SmartManager_v5",
+      "category": "deferred",
+      "reason": "Device-care UI is not boot-critical",
+      "files": 3,
+      "bytes": 27488015,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SmartSwitchAssistant",
+      "category": "deferred",
+      "reason": "Migration feature",
+      "files": 3,
+      "bytes": 68231,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SmartThingsKit",
+      "category": "deferred",
+      "reason": "Optional ecosystem feature",
+      "files": 3,
+      "bytes": 19301748,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SohService",
+      "category": "deferred",
+      "reason": "Not required for base UI boot",
+      "files": 3,
+      "bytes": 6926016,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SoundAlive_B2",
+      "category": "deferred",
+      "reason": "Samsung audio enhancement",
+      "files": 3,
+      "bytes": 6224168,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SpriteWallpaper",
+      "category": "deferred",
+      "reason": "Optional wallpaper feature",
+      "files": 3,
+      "bytes": 17165434,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/StorageShare",
+      "category": "deferred",
+      "reason": "Optional sharing feature",
+      "files": 3,
+      "bytes": 5914861,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/StoryService",
+      "category": "deferred",
+      "reason": "Gallery story feature",
+      "files": 3,
+      "bytes": 5786106,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/Tag",
+      "category": "deferred",
+      "reason": "NFC UI is tested later",
+      "files": 3,
+      "bytes": 340067,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/TalkbackSE",
+      "category": "deferred",
+      "reason": "Samsung accessibility add-on",
+      "files": 3,
+      "bytes": 83106663,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/TaskEdgePanel_v3.2",
+      "category": "deferred",
+      "reason": "Edge panel is not boot-critical",
+      "files": 3,
+      "bytes": 2723600,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/ThemeCenter",
+      "category": "deferred",
+      "reason": "Theme services follow stable SystemUI",
+      "files": 3,
+      "bytes": 797906,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/ThemeStore",
+      "category": "deferred",
+      "reason": "Theme services follow stable SystemUI",
+      "files": 3,
+      "bytes": 27804336,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/USBSettings",
+      "category": "deferred",
+      "reason": "USB settings UI is tested later",
+      "files": 3,
+      "bytes": 93952,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/vexfwk_service",
+      "category": "deferred",
+      "reason": "Samsung vision framework",
+      "files": 3,
+      "bytes": 18803338,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/VolumeMonitorProvider_B2",
+      "category": "deferred",
+      "reason": "Audio monitoring enhancement",
+      "files": 3,
+      "bytes": 694787,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/wallpaper-res",
+      "category": "deferred",
+      "reason": "Optional wallpaper resources",
+      "files": 1,
+      "bytes": 44944561,
+      "status": "moved"
+    }
+  ]
+}

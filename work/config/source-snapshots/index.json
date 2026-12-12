@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "purpose": "Small source and manual staging changes saved before cleanup; staging snapshots are historical, not new active build operations.",
+  "files": [
+    {
+      "path": "extracted/nothing/system/system/etc/selinux/plat_sepolicy_and_mapping.sha256",
+      "snapshot": "work/config/source-snapshots/extracted/nothing/system/system/etc/selinux/plat_sepolicy_and_mapping.sha256",
+      "bytes": 65,
+      "sha256": "a5e3491a05481b2b4962d33e30a8997e1abdcbaee0d00ed7e632be8c3fae1992"
+    },
+    {
+      "path": "extracted/nothing/system/system/etc/vintf/compatibility_matrix.device.xml",
+      "snapshot": "work/config/source-snapshots/extracted/nothing/system/system/etc/vintf/compatibility_matrix.device.xml",
+      "bytes": 46173,
+      "sha256": "f562916c3e544f720b2e96ea2562008d5aa5711628368c37a4bad7b793708aec"
+    },
+    {
+      "path": "extracted/nothing/system_ext/etc/selinux/mapping/33.0.cil",
+      "snapshot": "work/config/source-snapshots/extracted/nothing/system_ext/etc/selinux/mapping/33.0.cil",
+      "bytes": 10224,
+      "sha256": "e984555b56cdfccc89060358939342e19089da5766ee5c7b2452b75bb8785f38"
+    },
+    {
+      "path": "extracted/nothing/system_ext/etc/selinux/mapping/33.0.compat.cil",
+      "snapshot": "work/config/source-snapshots/extracted/nothing/system_ext/etc/selinux/mapping/33.0.compat.cil",
+      "bytes": 58,
+      "sha256": "eadeb3a933ab8c525467e94858a895c0ec203fc10b2fb2a65e7092953f9dac4b"
+    },
+    {
+      "path": "extracted/nothing/system_ext/etc/selinux/system_ext_sepolicy_and_mapping.sha256",
+      "snapshot": "work/config/source-snapshots/extracted/nothing/system_ext/etc/selinux/system_ext_sepolicy_and_mapping.sha256",
+      "bytes": 65,
+      "sha256": "63818487d96e38e8ccf140b0c1a796289c044dec8194a770330065e35c7e2e75"
+    },
+    {
+      "path": "extracted/nothing/system_ext/etc/selinux/system_ext_sepolicy_oem.cil",
+      "snapshot": "work/config/source-snapshots/extracted/nothing/system_ext/etc/selinux/system_ext_sepolicy_oem.cil",
+      "bytes": 2434687,
+      "sha256": "a202434d9382f61e3542f4406d808593c8bcbf617765964db568e1ab34650c95"
+    },
+    {
+      "path": "extracted/samsung/system/system/etc/init/hw/init.rc",
+      "snapshot": "work/config/source-snapshots/extracted/samsung/system/system/etc/init/hw/init.rc",
+      "bytes": 119892,
+      "sha256": "1686630747154cab6432be0539354607d81bd7775aba09fe3643608d46ad633c"
+    },
+    {
+      "path": "extracted/samsung/system_ext/etc/selinux/mapping/33.0.cil",
+      "snapshot": "work/config/source-snapshots/extracted/samsung/system_ext/etc/selinux/mapping/33.0.cil",
+      "bytes": 45353,
+      "sha256": "f34b1562f25b0f7c98f8dfb28d5fe7b3526239956456ced02c16a833f30e45ba"
+    },
+    {
+      "path": "work/port/system/system/etc/init/port_diag.rc",
+      "snapshot": "work/config/source-snapshots/work/port/system/system/etc/init/port_diag.rc",
+      "bytes": 794,
+      "sha256": "5f0e654f2793203714fe614e31e845830603363c24ca02113adf70d412e3db23"
+    },
+    {
+      "path": "work/port/system/system/etc/selinux/plat_sepolicy_and_mapping.sha256",
+      "snapshot": "work/config/source-snapshots/work/port/system/system/etc/selinux/plat_sepolicy_and_mapping.sha256",
+      "bytes": 65,
+      "sha256": "a5e3491a05481b2b4962d33e30a8997e1abdcbaee0d00ed7e632be8c3fae1992"
+    },
+    {
+      "path": "work/port/system_ext/etc/selinux/mapping/33.0.compat.cil",
+      "snapshot": "work/config/source-snapshots/work/port/system_ext/etc/selinux/mapping/33.0.compat.cil",
+      "bytes": 58,
+      "sha256": "eadeb3a933ab8c525467e94858a895c0ec203fc10b2fb2a65e7092953f9dac4b"
+    },
+    {
+      "path": "work/port/system_ext/etc/selinux/system_ext_sepolicy_and_mapping.sha256",
+      "snapshot": "work/config/source-snapshots/work/port/system_ext/etc/selinux/system_ext_sepolicy_and_mapping.sha256",
+      "bytes": 65,
+      "sha256": "63818487d96e38e8ccf140b0c1a796289c044dec8194a770330065e35c7e2e75"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "recorded_on": "2026-12-12",
+  "tools": [
+    {
+      "name": "aosp15_partition_tools",
+      "path": "tools/aosp15_partition_tools",
+      "url": "https://github.com/Rprop/aosp15_partition_tools.git",
+      "revision": "5e92a5d504de33414318ced8bad5507440bb8c30",
+      "required": true
+    },
+    {
+      "name": "avb",
+      "path": "tools/avb",
+      "url": "https://android.googlesource.com/platform/external/avb",
+      "revision": "c5066a96caa7bf4150c0a8cc8cc14ab81733fdc7",
+      "required": true
+    },
+    {
+      "name": "erofs-extract",
+      "path": "tools/erofs-extract",
+      "url": "https://github.com/sekaiacg/erofs-extract.git",
+      "revision": "7751b6c2619fb052645b7b4d416581002903556f",
+      "required": false
+    },
+    {
+      "name": "erofs-tools",
+      "path": "tools/erofs-tools",
+      "url": "https://github.com/sekaiacg/erofs-tools.git",
+      "revision": "4515682023ce2b200f9bfcb799d0544d3008b4aa",
+      "required": false,
+      "recursive": true,
+      "patches": [
+        {
+          "repository": "tools/erofs-tools/src/lib/erofs-utils",
+          "file": "tools/patches/erofs-tools-erofs-utils.patch"
+        }
+      ]
+    },
+    {
+      "name": "erofs-utils",
+      "path": "tools/erofs-utils",
+      "url": "https://github.com/erofs/erofs-utils.git",
+      "revision": "69b1fe7930e10a7fc8685f40bcd27f74025f1aa5",
+      "required": true,
+      "patches": [
+        {
+          "repository": "tools/erofs-utils",
+          "file": "tools/patches/erofs-utils-chunk-rebuild.patch"
+        }
+      ]
+    },
+    {
+      "name": "f2fs-extractor",
+      "path": "tools/f2fs-extractor",
+      "url": "https://github.com/Sushrut1101/f2fs-extractor.git",
+      "revision": "f0247b57785bbe2c3f59c21c378519ebf4154efe",
+      "required": false
+    },
+    {
+      "name": "lpunpack",
+      "path": "tools/lpunpack",
+      "url": "https://github.com/unix3dgforce/lpunpack.git",
+      "revision": "c59b8f3b069c5a8aa438a049fa4a091177172434",
+      "required": true
+    },
+    {
+      "name": "mkbootimg",
+      "path": "tools/mkbootimg",
+      "url": "https://android.googlesource.com/platform/system/tools/mkbootimg",
+      "revision": "d2bb0af5ba6d3198a3e99529c97eda1be0b5a093",
+      "required": true
+    },
+    {
+      "name": "payload_dumper",
+      "path": "tools/payload_dumper",
+      "url": "https://github.com/vm03/payload_dumper",
+      "revision": "2f0a964b8b77c6244e3e12735f85539c938f9c97",
+      "required": true
+    }
+  ],
+  "bundled_files": [
+    {
+      "path": "tools/smali/baksmali-3.0.10-fat-release.jar",
+      "bytes": 4447943,
+      "sha256": "37ae4a41a8886e15c20b8362fa4250f96bbdb55e1a608199ad8b5dff068b588f"
+    },
+    {
+      "path": "tools/smali/smali-3.0.10-fat.jar",
+      "bytes": 5384623,
+      "sha256": "32fa0e88a6c397b3922201adf5f3e534fbaed5a663c71d0c558c3ddce0af844a"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v9.json",
+  "operations": [
+    {
+      "action": "add_file",
+      "source": "work/config/port_diag2.rc",
+      "destination": "work/port/system_ext/etc/init/port_diag2.rc",
+      "reason": "DEBUG ONLY. init stage breadcrumbs written to /metadata, which is readable from recovery. Every stock evidence channel on this device is dead for our failures: console-ramoops is frozen on a pre-fix dump and does not update even after a confirmed kernel_panic, expdb records no new AEE entry, and nt_kmsg is only flushed at system_server. Placed in system_ext rather than system so the rebuild takes about a minute instead of ten.",
+      "source_sha256": "21b9ad9558036be1a617661ea36e3d4527aa6154260b0ab4f35d5e54a6059ba4",
+      "destination_sha256": "21b9ad9558036be1a617661ea36e3d4527aa6154260b0ab4f35d5e54a6059ba4",
+      "backup": null
+    }
+  ]
+}

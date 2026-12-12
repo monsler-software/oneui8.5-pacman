@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "drop-nfcnci-v2",
+  "policy": "Remove the NFC service app whose JNI library does not exist on this phone, and which crash-loops hundreds of times per boot because it is PERSISTENT.",
+  "entries": [
+    {
+      "path": "system/system/priv-app/NfcNci",
+      "category": "hardware-bound",
+      "reason": "com.android.nfc dies at startup with 'java.lang.UnsatisfiedLinkError: dlopen failed: library \"libnfc_nci_jni.so\" not found' and, being a PERSISTENT app, is restarted immediately and forever. Measured on the device: 237 crashes and roughly 810 process starts in one session. The cost is not confined to NFC - it is what made SystemUI take 23 seconds to start (its Magnification startable alone blocked for 23124 ms) and left the volume rocker dead for the first minutes of every boot; disabling the package live with 'pm disable-user' took the crash rate to 0 in 45 seconds, which is how the cause was confirmed. The library genuinely does not exist anywhere: not in the donor's system, not on Nothing's, not inside any apex, and not bundled in the APK. NfcNci picks its JNI at runtime from ro.vendor.nfc.feature.chipname - 'SLSI' selects libnfc_sec_jni.so, which this system does ship - and every other value falls through to libnfc_nci_jni.so. Two attempts to set that property failed: from product/etc/build.prop it is silently dropped (ro.zygote and ro.frp.pst from the same file do apply, so the file is read), and an explicit setprop in init.rc's early-init did not take either, with no diagnosis available because this build's logcat carries no kernel buffer at all. NFC is therefore already dead in every build so far; removing the package changes nothing about that and removes the crash storm. Worth revisiting: libnfc_sec_jni.so binds to android.hardware.nfc.INfc/default, the plain AOSP AIDL interface that Nothing's android.hardware.nfc-service-st registers, so if the property can ever be made to stick, NFC has a real chance. Restore with debloat.py restore. Supersedes drop-nfcnci-v1, which was applied and then reverted on the mistaken belief that this package was Samsung's own NFC app - Samsung's is com.samsung.android.nfc in /system/priv-app/SecNfc, which is untouched here and shares only the process name."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# DEBUG ONLY -- stand-in for Samsung's ISehHealth.
+#
+# class early_hal, not hal: it only needs servicemanager, which starts in
+# "on init", and it has to be registered before system_server asks for it.
+# early_hal starts in on late-fs, well ahead of zygote and BatteryService.
+service seh_health_stub /system_ext/bin/hw/seh_health_stub
+    class early_hal
+    user system
+    group system
+    seclabel u:r:sehhealth:s0

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v18",
+  "debug_only": true,
+  "supersedes": "critical-overlays-v17",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. Unchanged from v17: the recorder is started as /system/etc/port_sh, and everything v11 did is still here. Only the label of that file and the policy behind it change. Revert with v11 before any release image."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "destination": "work/port/system/system/etc/port_kmsg_recorder.sh",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. The recorder body: makes its own block node (by-name is built by ueventd's cold boot walk, which never finishes here), refuses to write unless the target's first 4 KiB are zero and a full block is readable at 63 MiB, then copies /dev/kmsg with direct 4 KiB writes. Read as data by port_sh, so it needs no exec label of its own."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_sh",
+      "destination": "work/port/system/system/etc/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:portlog_exec:s0",
+      "reason": "DEBUG ONLY. A byte-for-byte copy of Samsung's own /system/bin/sh carrying the entrypoint label of the portlog domain. v17 labelled it toolbox_exec on the theory that init would then run it in its own domain; the policy says otherwise - init holds no execute_no_trans on anything, so every service must transition into a domain built for it. This label is that domain's entrypoint."
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/port_sepolicy.cil",
+      "destination": "work/port/product/etc/selinux/product_sepolicy.cil",
+      "reason": "DEBUG ONLY. Replaces the empty product_sepolicy.cil with the portlog domain: a type, its entrypoint type, the transition from init, and the process permissions init needs to manage it. The domain is permissive rather than carrying an allow list, because it exists to observe a boot we do not yet understand and a missing rule would fail the same silent way that cost three attempts. Nothing outside this domain gains anything. verify_sepolicy.sh already compiles this file, so a syntax or resolution error is caught by the gate rather than by the device. Restore the one-byte original before any release image."
+    }
+  ]
+}

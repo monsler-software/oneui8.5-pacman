@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v5",
+  "operations": [
+    {
+      "action": "add_file",
+      "source": "work/config/port_diag.rc",
+      "destination": "work/port/system/system/etc/init/port_diag.rc",
+      "reason": "Persist exact second-stage init progress and userspace reboot requests to the preserved Nothing nt_log partition"
+    }
+  ]
+}

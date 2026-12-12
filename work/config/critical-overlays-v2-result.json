@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v2.json",
+  "operations": [
+    {
+      "action": "add_file",
+      "source": "extracted/nothing/system_ext/etc/selinux/system_ext_sepolicy_oem.cil",
+      "destination": "work/port/system_ext/etc/selinux/system_ext_sepolicy_oem.cil",
+      "reason": "Retain the Nothing/MediaTek device policy required by the preserved Pacman vendor and ODM",
+      "source_sha256": "a202434d9382f61e3542f4406d808593c8bcbf617765964db568e1ab34650c95",
+      "destination_sha256": "a202434d9382f61e3542f4406d808593c8bcbf617765964db568e1ab34650c95",
+      "backup": null
+    }
+  ]
+}

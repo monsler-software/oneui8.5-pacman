@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v3",
+  "operations": [
+    {
+      "action": "add_file",
+      "source": "work/port/system/system/etc/selinux/plat_sepolicy_and_mapping.sha256",
+      "destination": "work/port/odm/etc/selinux/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256",
+      "reason": "Allow the preserved Nothing precompiled policy to bypass incompatible Samsung/MTK runtime CIL compilation"
+    },
+    {
+      "action": "add_file",
+      "source": "work/port/system_ext/etc/selinux/system_ext_sepolicy_and_mapping.sha256",
+      "destination": "work/port/odm/etc/selinux/precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256",
+      "reason": "Pair the preserved Nothing precompiled policy with the current Samsung system_ext hash for the diagnostic boot"
+    }
+  ]
+}

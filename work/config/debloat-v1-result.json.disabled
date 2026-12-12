@@ -1,0 +1,464 @@
+{
+  "schema": 1,
+  "manifest": "work/config/debloat-v1.json",
+  "quarantine": "work/quarantine/debloat-v1",
+  "bytes_excluded": 2504438679,
+  "entries": [
+    {
+      "path": "product/priv-app/Velvet",
+      "category": "replaceable-google",
+      "reason": "Google app/Assistant; replaceable from Play Store",
+      "files": 3,
+      "bytes": 305392707,
+      "status": "moved"
+    },
+    {
+      "path": "product/app/YouTube",
+      "category": "replaceable-google",
+      "reason": "Replaceable from Play Store",
+      "files": 5,
+      "bytes": 213284890,
+      "status": "moved"
+    },
+    {
+      "path": "product/app/Gmail2",
+      "category": "replaceable-google",
+      "reason": "Replaceable from Play Store",
+      "files": 3,
+      "bytes": 208372827,
+      "status": "moved"
+    },
+    {
+      "path": "product/app/Maps",
+      "category": "replaceable-google",
+      "reason": "Replaceable from Play Store",
+      "files": 3,
+      "bytes": 193158381,
+      "status": "moved"
+    },
+    {
+      "path": "product/priv-app/Messages",
+      "category": "duplicate-google",
+      "reason": "SamsungMessages is retained",
+      "files": 3,
+      "bytes": 162996001,
+      "status": "moved"
+    },
+    {
+      "path": "product/priv-app/FamilyLinkParentalControls",
+      "category": "optional-google",
+      "reason": "Optional parental controls",
+      "files": 1,
+      "bytes": 29359922,
+      "status": "moved"
+    },
+    {
+      "path": "product/app/BardShell",
+      "category": "optional-google",
+      "reason": "Gemini shell; Velvet is removed",
+      "files": 3,
+      "bytes": 5528876,
+      "status": "moved"
+    },
+    {
+      "path": "product/app/AssistantShell",
+      "category": "optional-google",
+      "reason": "Assistant shell; Velvet is removed",
+      "files": 3,
+      "bytes": 2515929,
+      "status": "moved"
+    },
+    {
+      "path": "product/priv-app/HotwordEnrollmentOKGoogleEx4RISCV",
+      "category": "optional-google",
+      "reason": "Assistant hotword model",
+      "files": 3,
+      "bytes": 828693,
+      "status": "moved"
+    },
+    {
+      "path": "product/priv-app/HotwordEnrollmentXGoogleEx4RISCV",
+      "category": "optional-google",
+      "reason": "Assistant hotword model",
+      "files": 3,
+      "bytes": 771221,
+      "status": "moved"
+    },
+    {
+      "path": "product/priv-app/AndroidAutoStub",
+      "category": "optional-google",
+      "reason": "Optional downloadable stub",
+      "files": 3,
+      "bytes": 4047496,
+      "status": "moved"
+    },
+    {
+      "path": "product/app/DuoStub",
+      "category": "optional-google",
+      "reason": "Obsolete downloadable stub",
+      "files": 3,
+      "bytes": 69080,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/OneDrive_Samsung_v3",
+      "category": "replaceable-samsung",
+      "reason": "Optional cloud client",
+      "files": 3,
+      "bytes": 144411075,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SamsungCloudClient",
+      "category": "replaceable-samsung",
+      "reason": "Optional cloud client; SamsungAccount is retained",
+      "files": 3,
+      "bytes": 78489012,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/BixbyWakeup",
+      "category": "bixby",
+      "reason": "Samsung wake-word model is nonessential for first boot",
+      "files": 3,
+      "bytes": 100283885,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/Bixby",
+      "category": "bixby",
+      "reason": "Assistant is nonessential; Routines is retained",
+      "files": 3,
+      "bytes": 89122205,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/BixbyVisionFramework3.5",
+      "category": "bixby",
+      "reason": "Depends on camera and Samsung-specific services",
+      "files": 3,
+      "bytes": 27668821,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/VisionIntelligence3.7",
+      "category": "bixby",
+      "reason": "Vision intelligence extra",
+      "files": 3,
+      "bytes": 28650880,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/StickerCenter",
+      "category": "ar-camera",
+      "reason": "Optional sticker content",
+      "files": 3,
+      "bytes": 28676674,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/AREmoji",
+      "category": "ar-camera",
+      "reason": "Optional AR Emoji feature",
+      "files": 3,
+      "bytes": 69945115,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/DressRoom",
+      "category": "ar-camera",
+      "reason": "Optional AR avatar feature",
+      "files": 3,
+      "bytes": 70699713,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/FunModeSDK",
+      "category": "ar-camera",
+      "reason": "Samsung camera fun-mode integration",
+      "files": 3,
+      "bytes": 46119405,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/Crane",
+      "category": "ar-camera",
+      "reason": "Optional camera/content feature",
+      "files": 3,
+      "bytes": 37103179,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SamsungTTSVoice_th_TH_f00",
+      "category": "unused-language",
+      "reason": "Keep only Russian and US English offline voices",
+      "files": 3,
+      "bytes": 61929590,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SamsungTTSVoice_it_IT_f00",
+      "category": "unused-language",
+      "reason": "Keep only Russian and US English offline voices",
+      "files": 3,
+      "bytes": 49612902,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SamsungTTSVoice_vi_VN_f00",
+      "category": "unused-language",
+      "reason": "Keep only Russian and US English offline voices",
+      "files": 3,
+      "bytes": 46983289,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SamsungTTSVoice_pl_PL_f00",
+      "category": "unused-language",
+      "reason": "Keep only Russian and US English offline voices",
+      "files": 3,
+      "bytes": 46790775,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SamsungTTSVoice_hi_IN_f00",
+      "category": "unused-language",
+      "reason": "Keep only Russian and US English offline voices",
+      "files": 3,
+      "bytes": 45185461,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SamsungTTSVoice_de_DE_f00",
+      "category": "unused-language",
+      "reason": "Keep only Russian and US English offline voices",
+      "files": 3,
+      "bytes": 35793331,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SamsungTTSVoice_fr_FR_f00",
+      "category": "unused-language",
+      "reason": "Keep only Russian and US English offline voices",
+      "files": 3,
+      "bytes": 25884773,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SamsungTTSVoice_en_GB_f00",
+      "category": "unused-language",
+      "reason": "US English voice is retained",
+      "files": 3,
+      "bytes": 17332323,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SamsungTTSVoice_es_US_f00",
+      "category": "unused-language",
+      "reason": "Keep only Russian and US English offline voices",
+      "files": 3,
+      "bytes": 11765859,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SamsungTTSVoice_es_ES_f00",
+      "category": "unused-language",
+      "reason": "Keep only Russian and US English offline voices",
+      "files": 3,
+      "bytes": 9873507,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/BudsUniteManager",
+      "category": "accessory",
+      "reason": "Optional Galaxy Buds integration",
+      "files": 3,
+      "bytes": 43997502,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/MdecService",
+      "category": "cross-device",
+      "reason": "Samsung call/message continuity",
+      "files": 3,
+      "bytes": 22596291,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/AllShareAware",
+      "category": "cross-device",
+      "reason": "Samsung legacy sharing service",
+      "files": 3,
+      "bytes": 10289519,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/AllshareMediaShare",
+      "category": "cross-device",
+      "reason": "Samsung legacy sharing service",
+      "files": 3,
+      "bytes": 640088,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/LinkToWindowsService",
+      "category": "cross-device",
+      "reason": "Optional Windows integration",
+      "files": 3,
+      "bytes": 8085991,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SmartSwitchAgent",
+      "category": "migration",
+      "reason": "Not needed after setup",
+      "files": 3,
+      "bytes": 7298251,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SmartSwitchStub",
+      "category": "migration",
+      "reason": "Downloadable migration stub",
+      "files": 3,
+      "bytes": 684577,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/KidsHome_Installer",
+      "category": "optional-samsung",
+      "reason": "Downloadable Kids mode",
+      "files": 3,
+      "bytes": 6001726,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/ParentalCare",
+      "category": "optional-samsung",
+      "reason": "Optional parental controls",
+      "files": 3,
+      "bytes": 18818724,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/GameHome",
+      "category": "gaming",
+      "reason": "Optional game launcher",
+      "files": 3,
+      "bytes": 24809519,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/GameTools_Dream",
+      "category": "gaming",
+      "reason": "Optional game overlay",
+      "files": 3,
+      "bytes": 10512146,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/GameOptimizingService",
+      "category": "gaming",
+      "reason": "Samsung hardware-tuned gaming service",
+      "files": 3,
+      "bytes": 6726005,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/SamsungBilling",
+      "category": "optional-samsung",
+      "reason": "Samsung Store billing; Galaxy Store is retained",
+      "files": 3,
+      "bytes": 16656022,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/Fmm",
+      "category": "optional-samsung",
+      "reason": "Samsung Find My Mobile depends on Samsung backend",
+      "files": 3,
+      "bytes": 15889930,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/app/SmartManager_v6_DeviceSecurity",
+      "category": "security-extra",
+      "reason": "Samsung/McAfee device-security UI, not Android core security",
+      "files": 1,
+      "bytes": 42054879,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/KnoxZtFramework",
+      "category": "knox",
+      "reason": "Requires Samsung enterprise trust chain",
+      "files": 3,
+      "bytes": 21993722,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/KnoxNeuralNetworkRuntime",
+      "category": "knox",
+      "reason": "Samsung Knox runtime extra",
+      "files": 1,
+      "bytes": 19664656,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/KnoxFrameBufferProvider",
+      "category": "knox",
+      "reason": "Requires Samsung Knox/display stack",
+      "files": 1,
+      "bytes": 13163032,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/KnoxMposAgent",
+      "category": "knox",
+      "reason": "Requires Samsung payment TEE",
+      "files": 3,
+      "bytes": 7064717,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/KnoxGuard",
+      "category": "knox",
+      "reason": "Requires Samsung trust chain",
+      "files": 3,
+      "bytes": 6065490,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/KnoxSandbox",
+      "category": "knox",
+      "reason": "Requires Samsung enterprise framework",
+      "files": 1,
+      "bytes": 1202005,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/KnoxPushManager",
+      "category": "knox",
+      "reason": "Requires Samsung Knox backend",
+      "files": 3,
+      "bytes": 1046041,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/KnoxERAgent",
+      "category": "knox",
+      "reason": "Requires Samsung enterprise framework",
+      "files": 3,
+      "bytes": 329691,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/priv-app/KnoxNetworkFilter",
+      "category": "knox",
+      "reason": "Requires Samsung enterprise framework",
+      "files": 4,
+      "bytes": 200358,
+      "status": "moved"
+    }
+  ]
+}

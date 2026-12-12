@@ -1,0 +1,53 @@
+# Firmware inputs, extracted filesystems, images and local diagnostics.
+/input/
+/extracted/
+/output/
+/dist/
+/logs/
+/OneUI8.5_X678B/
+/screenshot*.png
+
+# work/config is an input to the image builder, including *-result.json.
+/work/*
+!/work/config/
+
+# Downloaded tools are restored from the lock file.
+/tools/*
+!/tools/README.md
+!/tools/dependencies.lock.json
+!/tools/patches/
+!/tools/smali/
+
+# Local Python environments and caches.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Firmware containers and intermediate image files.
+*.img
+*.img.*
+*.bin
+*.lz4
+*.tar
+*.tar.*
+*.zip
+*.7z
+*.rar
+*.zst
+*.tar.md5
+
+# Editor and OS files.
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.tmp
+*.log
+.env
+.env.*

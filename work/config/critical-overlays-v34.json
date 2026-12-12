@@ -1,0 +1,42 @@
+{
+    "schema":  1,
+    "name":  "critical-overlays-v34",
+    "debug_only":  true,
+    "supersedes":  "critical-overlays-v32",
+    "operations":  [
+                       {
+                           "action":  "replace_file",
+                           "source":  "work/config/init-rawlog.rc",
+                           "destination":  "work/port/system/system/etc/init/hw/init.rc",
+                           "reason":  "DEBUG ONLY. Unchanged from v26. Revert with v11 before any release image."
+                       },
+                       {
+                           "action":  "add_file",
+                           "source":  "work/config/port_kmsg_recorder.sh",
+                           "destination":  "work/port/system/system/etc/port_kmsg_recorder.sh",
+                           "mode":  "0644",
+                           "selabel":  "u:object_r:system_file:s0",
+                           "reason":  "DEBUG ONLY. Rebuilt around what the VNDK fix changed. Once linkerconfig started working there is a real /linkerconfig/ld.config.txt, and it binds its sections to directories - an executable under /system/etc matches none of them, so the scripted recorder began crash-looping where it had worked before. Two changes follow. The shell copy moves to /system/bin/port_sh, inside dir.system. And the kernel log passes to kmsg_recorder2, a bare toybox dd with no shell in the path, so no linker namespace change can silence it: bs=8192 with conv=sync and no O_DIRECT, which writes each record as it arrives instead of trying to fill a block, the behaviour that produced EINVAL. The scripted recorder keeps logcat, which needs a shell for its redirect, and provides the sync loop that flushes both."
+                       },
+                       {
+                           "action":  "add_file",
+                           "source":  "work/config/port_sh",
+                           "destination":  "work/port/system/system/bin/port_sh",
+                           "mode":  "0755",
+                           "selabel":  "u:object_r:portlog_exec:s0",
+                           "reason":  "DEBUG ONLY. Unchanged from v21."
+                       },
+                       {
+                           "action":  "replace_file",
+                           "source":  "work/config/port_sepolicy.cil",
+                           "destination":  "work/port/product/etc/selinux/product_sepolicy.cil",
+                           "reason":  "The portlog domain, plus the rule that unblocks netd. Five Samsung sockets - napproxyd, perfmond, perfmon_send, perfsdkserver, imsd - fail with \u0022avc: denied { create } ... tcontext=u:object_r:socket_device:s0 tclass=sock_file\u0022, because they have no file_contexts entry and no type of their own in the platform policy; both halves live in Samsung vendor policy and our vendor is Nothing's. netd cannot start its NapProxyListener without napproxyd, so it exits 1, and netd.rc carries \u0022onrestart restart zygote\u0022, so every attempt kills zygote and system_server never finishes - the boot animation that never ends. One rule lets init create sockets under the generic socket_device label, which covers all five; netd needs nothing itself, since init hands it the file descriptor. A release image should declare a type and a file_contexts entry per socket instead."
+                       },
+                       {
+                           "action":  "replace_file",
+                           "source":  "work/config/init.zygote64_32.rc",
+                           "destination":  "work/port/system/system/etc/init/hw/init.zygote64_32.rc",
+                           "reason":  "Removes the 32-bit zygote. MT6886 cannot execute 32-bit code, so app_process32 exits 127 immediately - but the stock service also carries \u0027onrestart restart zygote\u0027, so every failed attempt restarts the primary zygote and system_server with it. That is why the boot animation ran forever with adbd never appearing. ro.zygote should have prevented this, but the vendor\u0027s build.prop sets zygote64_32 and wins over the donor\u0027s system build.prop; rather than fight the property load order, the file init imports is made harmless - it keeps the import of the real 64-bit zygote and drops the secondary service, so init behaves the same whichever value of ro.zygote it ends up with. Belongs in a release image for this hardware."
+                       }
+                   ]
+}

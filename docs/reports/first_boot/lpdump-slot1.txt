@@ -1,0 +1,128 @@
+Slot 1:
+Metadata version: 10.2
+Metadata size: 1488 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 3
+Header flags: virtual_ab_device
+Partition table:
+------------------------
+  Name: odm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 80279 linear super 2048
+------------------------
+  Name: odm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: odm_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 679 linear super 83968
+------------------------
+  Name: odm_dlkm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: product_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 1330391 linear super 86016
+------------------------
+  Name: product_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 8799479 linear super 1417216
+------------------------
+  Name: system_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 679 linear super 10217472
+------------------------
+  Name: system_dlkm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_ext_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 404183 linear super 10219520
+------------------------
+  Name: system_ext_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: vendor_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 3453183 linear super 10625024
+------------------------
+  Name: vendor_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: vendor_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 55231 linear super 14080000
+------------------------
+  Name: vendor_dlkm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+Super partition layout:
+------------------------
+super: 2048 .. 82328: odm_a (80280 sectors)
+super: 83968 .. 84648: odm_dlkm_a (680 sectors)
+super: 86016 .. 1416408: product_a (1330392 sectors)
+super: 1417216 .. 10216696: system_a (8799480 sectors)
+super: 10217472 .. 10218152: system_dlkm_a (680 sectors)
+super: 10219520 .. 10623704: system_ext_a (404184 sectors)
+super: 10625024 .. 14078208: vendor_a (3453184 sectors)
+super: 14080000 .. 14135232: vendor_dlkm_a (55232 sectors)
+------------------------
+Block device table:
+------------------------
+  Partition name: super
+  First sector: 2048
+  Size: 9663676416 bytes
+  Flags: none
+------------------------
+Group table:
+------------------------
+  Name: default
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
+  Name: main_a
+  Maximum size: 9661579264 bytes
+  Flags: none
+------------------------
+  Name: main_b
+  Maximum size: 9661579264 bytes
+  Flags: none
+------------------------

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v4",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "extracted/nothing/system/system/etc/selinux/plat_sepolicy_and_mapping.sha256",
+      "destination": "work/port/system/system/etc/selinux/plat_sepolicy_and_mapping.sha256",
+      "reason": "Select the preserved Nothing precompiled SELinux policy instead of incompatible mixed runtime CIL compilation"
+    },
+    {
+      "action": "replace_file",
+      "source": "extracted/nothing/system_ext/etc/selinux/system_ext_sepolicy_and_mapping.sha256",
+      "destination": "work/port/system_ext/etc/selinux/system_ext_sepolicy_and_mapping.sha256",
+      "reason": "Match the preserved Nothing ODM system_ext policy hash for the diagnostic boot"
+    }
+  ]
+}

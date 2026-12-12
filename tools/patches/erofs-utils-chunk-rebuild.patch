@@ -1,0 +1,83 @@
+diff --git a/dump/main.c b/dump/main.c
+index 28f104b..fca3f4e 100644
+--- a/dump/main.c
++++ b/dump/main.c
+@@ -358,6 +358,13 @@ static int erofsdump_readdir(struct erofs_dir_context *ctx)
+ 	}
+ 
+ 	if (S_ISREG(vi.i_mode)) {
++		if (vi.datalayout == EROFS_INODE_CHUNK_BASED) {
++			char path[PATH_MAX];
++
++			if (!erofs_get_pathname(vi.sbi, vi.nid, path, sizeof(path)))
++				fprintf(stdout, "CHUNK_FILE\t%s\t%u\t%u\t%04o\n",
++					path, vi.i_uid, vi.i_gid, vi.i_mode & 07777);
++		}
+ 		stats.files_total_origin_size += vi.i_size;
+ 		inc_file_extension_count(ctx->dname, ctx->de_namelen);
+ 		stats.files_total_size += occupied_size;
+diff --git a/lib/rebuild.c b/lib/rebuild.c
+index 55681f9..671e2ca 100644
+--- a/lib/rebuild.c
++++ b/lib/rebuild.c
+@@ -13,6 +13,7 @@
+ #include "erofs/dir.h"
+ #include "erofs/xattr.h"
+ #include "erofs/blobchunk.h"
++#include "erofs/diskbuf.h"
+ #include "erofs/internal.h"
+ #include "erofs/io.h"
+ #include "liberofs_rebuild.h"
+@@ -276,9 +277,36 @@ static int erofs_rebuild_write_full_data(struct erofs_inode *inode)
+ 			}
+ 		}
+ 	} else if (inode->datalayout == EROFS_INODE_CHUNK_BASED) {
+-		erofs_err("chunk-based files not yet supported: %s",
+-			  inode->i_srcpath);
+-		err = -EOPNOTSUPP;
++		struct erofs_vfile vf;
++		u64 offset = 0, diskoff;
++		char *buf;
++		int fd;
++
++		inode->i_diskbuf = calloc(1, sizeof(*inode->i_diskbuf));
++		if (!inode->i_diskbuf)
++			return -ENOMEM;
++		fd = erofs_diskbuf_reserve(inode->i_diskbuf, 0, &diskoff);
++		if (fd < 0)
++			return fd;
++		buf = malloc(1024 * 1024);
++		if (!buf)
++			return -ENOMEM;
++		err = erofs_iopen(&vf, inode);
++		while (!err && offset < inode->i_size) {
++			size_t count = min_t(u64, 1024 * 1024,
++					     inode->i_size - offset);
++
++			err = erofs_pread(&vf, buf, count, offset);
++			if (!err && pwrite(fd, buf, count, diskoff + offset) != count)
++				err = -EIO;
++			offset += count;
++		}
++		free(buf);
++		if (err)
++			return err;
++		erofs_diskbuf_commit(inode->i_diskbuf, inode->i_size);
++		inode->datasource = EROFS_INODE_DATA_SOURCE_DISKBUF;
++		inode->datalayout = EROFS_INODE_FLAT_INLINE;
+ 	} else if (is_inode_layout_compression(inode)) {
+ 		erofs_err("compressed files not yet supported: %s",
+ 			  inode->i_srcpath);
+diff --git a/mkfs/main.c b/mkfs/main.c
+index b6d215b..10b13e1 100644
+--- a/mkfs/main.c
++++ b/mkfs/main.c
+@@ -1873,6 +1873,8 @@ int main(int argc, char **argv)
+ 		erofs_uuid_generate(g_sbi.uuid);
+ 
+ 	if ((source_mode == EROFS_MKFS_SOURCE_TAR && !erofstar.index_mode) ||
++	    (source_mode == EROFS_MKFS_SOURCE_REBUILD &&
++	     dataimport_mode == EROFS_MKFS_DATA_IMPORT_FULLDATA) ||
+ 	    (source_mode == EROFS_MKFS_SOURCE_S3) ||
+ 	    (source_mode == EROFS_MKFS_SOURCE_OCI)) {
+ 		err = erofs_diskbuf_init(1);

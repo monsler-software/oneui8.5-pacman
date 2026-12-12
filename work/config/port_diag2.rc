@@ -1,0 +1,156 @@
+# Stage trace for a boot that leaves no log.
+#
+# This device persists nothing about our failures: console-ramoops is frozen on
+# an old dump and never updates, expdb records no AEE entry, and nt_kmsg is only
+# flushed once system_server starts. /metadata is mounted by first-stage init,
+# is empty and disposable, and can be read straight from recovery -- so init
+# writes its own breadcrumbs there.
+#
+# Each file's existence means that trigger was reached. The last one present
+# brackets the fatal error.
+
+on early-init
+    write /metadata/port_01_early_init reached
+    write /dev/kmsg "PORT_DIAG2: early-init"
+
+# DEBUG ONLY -- never ship this.
+#
+# ueventd never finishes its cold boot walk: ro.cold_boot_done is never set, so
+# port_30 below is never written. ueventd is declared "critical" in Samsung's
+# init.rc, and four quick crashes of a critical service make init reboot, which
+# is why an attempt lasts about 16 s instead of hitting the 60 s
+# wait_for_coldboot_done timeout.
+#
+# Setting the property here makes that wait return immediately, so init walks
+# the rest of its triggers with a broken ueventd and the breadcrumbs below show
+# how far the boot actually gets. /dev will be incomplete and most services
+# will fail; that is expected and is the point. ro.* properties cannot be
+# rewritten, so ueventd's own later attempt is a harmless no-op.
+#
+# If this gets far enough for adbd, we finally get a logcat.
+# Read each property straight back in the same action. A trigger on a property
+# is queued behind init's builtin actions, and init blocks in the coldboot wait
+# and aborts before that queue is ever drained - so a missing property marker
+# proves nothing about the property. Expanding ${...} into a file happens as the
+# command runs, which is immune to that.
+    setprop port.probe.alpha true
+    write /metadata/port_40_probe_plain ${port.probe.alpha}
+    setprop ro.port.probe.beta true
+    write /metadata/port_41_probe_ro ${ro.port.probe.beta}
+    setprop ro.cold_boot_done true
+    write /metadata/port_42_coldboot_value ${ro.cold_boot_done}
+    write /metadata/port_01b_after_setprop reached
+
+# DEBUG ONLY. Try to make Samsung's DDP layer stand down.
+#
+# Samsung's init links against libddp.so and carries a dynamic-data-partition
+# subsystem that edits super's metadata directly: ddp_resize_dyndata_if_necessary,
+# check_super_used_size, ResizeRevPartition, with messages like "[DDP] Failed to
+# get size of super partition", "The range of super.img has been exceeded" and
+# "Failed to update current_slot partition table". It assumes Samsung's layout;
+# ours is Nothing's. It is the last unexamined thing that can abort init between
+# the end of early-init and the first command of on init.
+#
+# We cannot swap the binary (Nothing's init dies even earlier), so try the
+# properties the subsystem reads. sys.fs.data_resized claims the work is already
+# done; the reserve is set to zero so there is nothing to grow into. Both are
+# read back so a missing effect can be told apart from a rejected setprop.
+    setprop sys.fs.data_resized 1
+    write /metadata/port_50_data_resized ${sys.fs.data_resized}
+    setprop ro.vendor.fs.ddp.super_reserved_mb 0
+    write /metadata/port_51_ddp_reserved ${ro.vendor.fs.ddp.super_reserved_mb}
+    setprop persist.sys.ddp.super_used_size 0
+    write /metadata/port_52_ddp_used ${persist.sys.ddp.super_used_size}
+    write /metadata/port_53_after_ddp reached
+
+on init
+    write /metadata/port_02_init reached
+    write /dev/kmsg "PORT_DIAG2: init"
+
+on late-init
+    write /metadata/port_03_late_init reached
+    write /dev/kmsg "PORT_DIAG2: late-init"
+
+on early-fs
+    write /metadata/port_04_early_fs reached
+
+on fs
+    write /metadata/port_05_fs reached
+
+on post-fs
+    write /metadata/port_06_post_fs reached
+
+on late-fs
+    write /metadata/port_07_late_fs reached
+
+on post-fs-data
+    write /metadata/port_08_post_fs_data reached
+    write /dev/kmsg "PORT_DIAG2: post-fs-data"
+
+on zygote-start
+    write /metadata/port_09_zygote_start reached
+
+on early-boot
+    write /metadata/port_10_early_boot reached
+
+on boot
+    write /metadata/port_11_boot reached
+    write /dev/kmsg "PORT_DIAG2: boot"
+
+on property:sys.boot_completed=1
+    write /metadata/port_12_boot_completed reached
+
+# The gap between "early-init" and "init" holds no trigger, only init's builtin
+# actions, so bracket it with the properties those actions wait on.
+#
+# ueventd sets ro.cold_boot_done when the cold boot uevent walk finishes.
+# wait_for_coldboot_done blocks on it for 60 s and then aborts, so this marker
+# separates "ueventd never finished" from "ueventd was fine and something after
+# it failed". Measured attempt length is about 16 s, which already argues
+# against the timeout, but a property trigger settles it.
+# Three-way probe for why the setprop above does not take. The line itself runs
+# (port_01b proves it), but ro.cold_boot_done never becomes true and port_30 is
+# never written. These two extra properties separate the possible causes in a
+# single boot:
+#
+#   port_40 written  -> property triggers work at all, and init can set a plain
+#                       property from rc
+#   port_41 written  -> a read-only property with no property_contexts entry
+#                       can be set from rc too, so "ro." is not the obstacle
+#   port_30 missing while 40 and 41 are present
+#                    -> the obstacle is specific to cold_boot_done_prop, i.e. a
+#                       policy decision about that type, and the fix is to make
+#                       init's wait watch a property we are allowed to set
+#   none written     -> setprop from rc does not reach the property service at
+#                       this stage at all, and the whole bypass idea is wrong
+on property:port.probe.alpha=true
+    write /metadata/port_40_probe_plain reached
+
+on property:ro.port.probe.beta=true
+    write /metadata/port_41_probe_ro reached
+
+on property:ro.cold_boot_done=true
+    write /metadata/port_30_coldboot_done reached
+
+on property:ro.persistent_properties.ready=true
+    write /metadata/port_31_persistent_props reached
+
+on property:ro.boottime.init=*
+    write /metadata/port_32_boottime_init ${ro.boottime.init}
+
+# A userspace reboot request names who asked for it.
+on property:sys.powerctl=*
+    write /metadata/port_90_powerctl ${sys.powerctl}
+
+# Milestones that tell us which subsystem was reached before the failure.
+on property:vold.decrypt=*
+    write /metadata/port_20_vold_decrypt ${vold.decrypt}
+
+on property:sys.usb.config=*
+    write /metadata/port_21_usb_config ${sys.usb.config}
+
+on property:apexd.status=*
+    write /metadata/port_22_apexd ${apexd.status}
+
+on property:servicemanager.ready=*
+    write /metadata/port_23_servicemanager ${servicemanager.ready}

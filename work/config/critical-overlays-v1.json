@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v1",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "extracted/nothing/system/system/etc/vintf/compatibility_matrix.device.xml",
+      "destination": "work/port/system/system/etc/vintf/compatibility_matrix.device.xml",
+      "reason": "Framework device matrix must describe the retained Nothing vendor/odm HAL set"
+    }
+  ]
+}

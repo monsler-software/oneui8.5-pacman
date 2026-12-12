@@ -1,0 +1,506 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "user_authorization": "Delete firmware sources and rollback images as well as temporary data.",
+  "before": {
+    "apparent_bytes": 153225984691,
+    "allocated_bytes": 153321945088
+  },
+  "preserved_source_snapshots": 12,
+  "preserved_reports": [
+    "docs/reports/diagnostics/boot-fatal-console-report.json",
+    "docs/reports/diagnostics/boot-halt-on-fatal-report.json",
+    "docs/reports/diagnostics/boot-hang-panic-report.json",
+    "docs/reports/diagnostics/boot-hang-permissive-report.json",
+    "docs/reports/diagnostics/boot-init-fatal-bootloader-report.json",
+    "docs/reports/diagnostics/boot-init-fatal-panic-report.json",
+    "docs/reports/diagnostics/boot-raw-log-report.json",
+    "docs/reports/diagnostics/boot-single-shot-report.json",
+    "docs/reports/diagnostics/vbmeta-lunaris-flags3-info.txt",
+    "docs/reports/diagnostics/vbmeta-lunaris-flags3-report.json",
+    "docs/reports/first_boot/avb-report.json",
+    "docs/reports/first_boot/build-report.json",
+    "docs/reports/first_boot/lpdump-slot0.txt",
+    "docs/reports/first_boot/lpdump-slot1.txt",
+    "docs/reports/first_boot/lpdump.txt",
+    "docs/reports/first_boot/super-build-report.json",
+    "docs/reports/first_boot/vbmeta-disabled-info.txt",
+    "docs/reports/first_boot/vbmeta-stock-info.txt",
+    "docs/reports/first_boot/vbmeta_system-stock-info.txt",
+    "docs/reports/first_boot/vbmeta_vendor-stock-info.txt",
+    "docs/reports/lunaris_rollback/README.md",
+    "docs/reports/lunaris_rollback/lpdump-slot0.txt",
+    "docs/reports/lunaris_rollback/lpdump-slot1.txt",
+    "docs/reports/lunaris_rollback/lunaris-rollback-report.json",
+    "docs/reports/rollback/rollback-report.json"
+  ],
+  "active_build_inputs": [
+    {
+      "partition": "system",
+      "path": "system/bin/port_sh",
+      "source": "work/config/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:portlog_exec:s0",
+      "bytes": 310296,
+      "sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f"
+    },
+    {
+      "partition": "system",
+      "path": "system/bin/port_vib_trigger",
+      "source": "work/config/samsung_vibrator/port_vib_trigger",
+      "mode": "0755",
+      "selabel": "u:object_r:portvibrator_exec:s0",
+      "bytes": 9416,
+      "sha256": "21193d388ab6ca45736b16b278c64807d189c2198f3b025d1b1eb95ae46e0309"
+    },
+    {
+      "partition": "system",
+      "path": "system/bin/seh_bluetooth_stub",
+      "source": "work/config/samsung_bluetooth/seh_bluetooth_stub",
+      "mode": "0755",
+      "selabel": "u:object_r:portbluetooth_exec:s0",
+      "bytes": 447984,
+      "sha256": "4525207706621fa20796a29ebb58f22884e3ddf776e18fd884da21640e982bea"
+    },
+    {
+      "partition": "system",
+      "path": "system/bin/seh_keymint_ext_stub",
+      "source": "work/config/samsung_keymint/seh_keymint_ext_stub",
+      "mode": "0755",
+      "selabel": "u:object_r:portkeymint_exec:s0",
+      "bytes": 447760,
+      "sha256": "232f76953fa648f82d1b3e61e7790e1b6f5b81ab84556023e53c0d87edec9e7f"
+    },
+    {
+      "partition": "system",
+      "path": "system/bin/thermal_shim",
+      "source": "work/config/thermal_shim/thermal_shim",
+      "mode": "0755",
+      "selabel": "u:object_r:portthermal_exec:s0",
+      "bytes": 447112,
+      "sha256": "cc7267b645ad818f31e824ac94623c993abd8a32a253eac190eb786b2b79bbf6"
+    },
+    {
+      "partition": "system",
+      "path": "system/bin/vendor.samsung.hardware.health-service",
+      "source": "work/config/samsung_health/vendor.samsung.hardware.health-service",
+      "mode": "0755",
+      "selabel": "u:object_r:porthealth_exec:s0",
+      "bytes": 161912,
+      "sha256": "358397adf5bb81b04d6f16f7fd4ae584c48dc1373c68ed0586905bd5e3b7af3f"
+    },
+    {
+      "partition": "system",
+      "path": "system/bin/vendor.samsung.hardware.vibrator-service",
+      "source": "work/config/samsung_vibrator/vendor.samsung.hardware.vibrator-service",
+      "mode": "0755",
+      "selabel": "u:object_r:portvibrator_exec:s0",
+      "bytes": 191120,
+      "sha256": "dcbec73ff35da7591c7c518cc8f4b19d3afad35e7e961ef72ea46dd938079975"
+    },
+    {
+      "partition": "system",
+      "path": "system/build.prop",
+      "source": "work/config/debug/build.prop",
+      "mode": null,
+      "selabel": null,
+      "bytes": 13190,
+      "sha256": "9002275694d010303a764fb1635603c32bf9d34a98ed674e08d121235f5cab5b"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/audio_effects_config.xml",
+      "source": "work/config/audio_effects_config.xml",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 8058,
+      "sha256": "0e8717ce005bb8321a0e037f82f8297093c2bb06e10a933c16b86019d4abcadf"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/audio_effects_sec.xml",
+      "source": "work/config/audio_effects_sec.xml",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 8092,
+      "sha256": "3a2a36424498608f1cd3324abb435d1000f3567505989d79aa5a6ba69d259fd1"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/audio_policy_configuration_sec.xml",
+      "source": "work/config/audio_policy_configuration_sec.xml",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 24100,
+      "sha256": "728ace30d7ce56bfe75172fce60554f91390829e1353c420c44bfc164dc6a456"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/bluetooth_audio_policy_configuration_port.xml",
+      "source": "work/config/bluetooth_audio_policy_configuration_port.xml",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 2965,
+      "sha256": "46516e03c031329d71677d6f52b81e7f305d7e210ca9e801e1387134d1dd826f"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/cgroups.json",
+      "source": "work/config/cgroups.json",
+      "mode": null,
+      "selabel": null,
+      "bytes": 1086,
+      "sha256": "79ae6081f9b8c89670d6bca0c61bc6f953cb064580798f5c8ff2cd8de78510d1"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/floating_feature.xml",
+      "source": "work/config/floating_feature.xml",
+      "mode": null,
+      "selabel": null,
+      "bytes": 37985,
+      "sha256": "bc3739775f3afb9b507530059c289910f434bf95b1b766e4a2b25a387cd75fa7"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/init/hw/init.rc",
+      "source": "work/config/init-rawlog.rc",
+      "mode": null,
+      "selabel": null,
+      "bytes": 148017,
+      "sha256": "9cb723124e711a2817da6350bb8d133d41a3eb312d32e60c7ef2333e2fd2a396"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/init/hw/init.zygote64_32.rc",
+      "source": "work/config/init.zygote64_32.rc",
+      "mode": null,
+      "selabel": null,
+      "bytes": 1025,
+      "sha256": "2a46a1805da02a0518f1746df3dd64ea2bb1d8e3cb7682bb8c9c4f20ba8fc3c3"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/init/hw/mediaserver.zygote64_32.rc",
+      "source": "work/config/mediaserver.zygote64_32.rc",
+      "mode": null,
+      "selabel": null,
+      "bytes": 1091,
+      "sha256": "37be0fe7513d62fe2375114cb8fb4e7ea08b7b3c18238c6f8713de4354613072"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/init/port_diag.rc",
+      "source": "work/config/port_diag.rc",
+      "mode": null,
+      "selabel": null,
+      "bytes": 762,
+      "sha256": "14cf88f7093e24c91cdad1f15252c6c8465fe92d14f129da53be67d39762f02c"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/init/vold.rc",
+      "source": "work/config/vold-noreboot.rc",
+      "mode": null,
+      "selabel": null,
+      "bytes": 827,
+      "sha256": "f1c5140ff342a4905563765e6174d7d3430dfbd7876b3b3f43accb11e003e947"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/port_kmsg_recorder.sh",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "mode": null,
+      "selabel": null,
+      "bytes": 4650,
+      "sha256": "a1cfa5aca150da500f599eea4170ee1d05eba135e5d3af6584f1304aa2c05647"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/port_sh",
+      "source": "work/config/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:portlog_exec:s0",
+      "bytes": 310296,
+      "sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/port_vib_lab.sh",
+      "source": "work/config/port_vib_lab.sh",
+      "mode": "0755",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 3818,
+      "sha256": "6157179a7ad117811e583aa2e773c34504af709e009cd93d904da5276546758f"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/vintf/compatibility_matrix.device.xml",
+      "source": "extracted/nothing/system/system/etc/vintf/compatibility_matrix.device.xml",
+      "mode": null,
+      "selabel": null,
+      "bytes": 46173,
+      "sha256": "f562916c3e544f720b2e96ea2562008d5aa5711628368c37a4bad7b793708aec"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/vintf/manifest/vendor.samsung.hardware.bluetooth-ext.xml",
+      "source": "work/config/vendor.samsung.hardware.bluetooth-ext.xml",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 1427,
+      "sha256": "337da3deaee824692614c0aae6983de0f0abff341463595c4f337922f2435997"
+    },
+    {
+      "partition": "system",
+      "path": "system/etc/vintf/manifest/vendor.samsung.hardware.keymint-ext.xml",
+      "source": "work/config/vendor.samsung.hardware.keymint-ext.xml",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 1308,
+      "sha256": "9d297aa47561fb3cb5073b190f1c6c61f564f807243cb6733d610e585245ea57"
+    },
+    {
+      "partition": "system",
+      "path": "system/framework/telephony-common.jar",
+      "source": "work/config/samsung_telephony/telephony-common.jar",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 6794374,
+      "sha256": "07b73f8f031b6c829c47a5192a583bdfc2e6f2a754012d106bd9d15494de89cb"
+    },
+    {
+      "partition": "system",
+      "path": "system/lib64/android.hardware.health-V3-ndk.so",
+      "source": "work/config/samsung_health/android.hardware.health-V3-ndk.so",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 73288,
+      "sha256": "2d78b1c8cf9eaa93fbfcbc60e6ad56eddfe8faeecfa78c1a1cf10d9ec66c7180"
+    },
+    {
+      "partition": "system",
+      "path": "system/lib64/android.hardware.thermal-V2-ndk.so",
+      "source": "work/config/samsung_health/android.hardware.thermal-V2-ndk.so",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 81496,
+      "sha256": "d9a02eaff8d2b82913fae4e7455e8ac091826505393bad61eafa2963c4406c29"
+    },
+    {
+      "partition": "system",
+      "path": "system/lib64/android.hardware.vibrator-V2-ndk.so",
+      "source": "work/config/samsung_vibrator/android.hardware.vibrator-V2-ndk.so",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 106096,
+      "sha256": "61f8990c22cebbc548a0b50556081083e690f2b98b30b55cdb56ad70378b4df3"
+    },
+    {
+      "partition": "system",
+      "path": "system/lib64/libaudiopolicycomponents.so",
+      "source": "work/config/audio/libaudiopolicycomponents.so",
+      "mode": "0644",
+      "selabel": "u:object_r:system_lib_file:s0",
+      "bytes": 718704,
+      "sha256": "6734c42c07f20591dcb6f83f059d9ce9118b26a42a4b21280d1f396d9d0be493"
+    },
+    {
+      "partition": "system",
+      "path": "system/lib64/libaudiopolicymanagerdefault.so",
+      "source": "work/config/audio/libaudiopolicymanagerdefault.so",
+      "mode": "0644",
+      "selabel": "u:object_r:system_lib_file:s0",
+      "bytes": 1155824,
+      "sha256": "d160cbd2bf8701962a9dfa543959da9e04b1f75fb003f9e96bb60aa9d8a7b576"
+    },
+    {
+      "partition": "system",
+      "path": "system/lib64/vendor.samsung.hardware.health-V1-ndk.so",
+      "source": "work/config/samsung_health/vendor.samsung.hardware.health-V1-ndk.so",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 52480,
+      "sha256": "ddb955a359da35fe8aad334dac9e7ee4d172b441287cfd851c04926a2c3e788e"
+    },
+    {
+      "partition": "system",
+      "path": "system/lib64/vendor.samsung.hardware.thermal-V1-ndk.so",
+      "source": "work/config/samsung_health/vendor.samsung.hardware.thermal-V1-ndk.so",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 60824,
+      "sha256": "022e4bb0afb850d3e1e4849a0d45bcc5676fa0e1ef9dc1ac0a48ceab78220c6d"
+    },
+    {
+      "partition": "system_ext",
+      "path": "apex/com.android.vndk.v33.apex",
+      "source": "work/config/com.android.vndk.v33.apex",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "bytes": 47661056,
+      "sha256": "31f61ce359510cc7c32e5d4f0b00cdec04309ac19450b8dd548264a306615524"
+    },
+    {
+      "partition": "system_ext",
+      "path": "etc/init/port_diag2.rc",
+      "source": "work/config/port_diag2.rc",
+      "mode": null,
+      "selabel": null,
+      "bytes": 6742,
+      "sha256": "21b9ad9558036be1a617661ea36e3d4527aa6154260b0ab4f35d5e54a6059ba4"
+    },
+    {
+      "partition": "system_ext",
+      "path": "etc/selinux/mapping/33.0.cil",
+      "source": "work/config/sepolicy/system_ext-mapping-33.0.cil",
+      "mode": null,
+      "selabel": null,
+      "bytes": 53821,
+      "sha256": "ca95f6237b4147ec05c9ee744ef7f643036b180fe0ea2d5692626962fc80d7cd"
+    },
+    {
+      "partition": "system_ext",
+      "path": "etc/selinux/system_ext_sepolicy_oem.cil",
+      "source": "extracted/nothing/system_ext/etc/selinux/system_ext_sepolicy_oem.cil",
+      "mode": null,
+      "selabel": null,
+      "bytes": 2434687,
+      "sha256": "a202434d9382f61e3542f4406d808593c8bcbf617765964db568e1ab34650c95"
+    },
+    {
+      "partition": "product",
+      "path": "etc/build.prop",
+      "source": "work/config/debug/product_build.prop",
+      "mode": null,
+      "selabel": null,
+      "bytes": 10670,
+      "sha256": "919714da6921b2b847bb53915f592d892857bf54fd50e80c2a2a7d5f1028605a"
+    },
+    {
+      "partition": "product",
+      "path": "etc/selinux/product_seapp_contexts",
+      "source": "work/config/product_seapp_contexts",
+      "mode": null,
+      "selabel": null,
+      "bytes": 3220,
+      "sha256": "2a327b66373292c2ba82a8d9f7fa7acb26c6ca550e80639f81ffd962d71b4d70"
+    },
+    {
+      "partition": "product",
+      "path": "etc/selinux/product_sepolicy.cil",
+      "source": "work/config/port_sepolicy.cil",
+      "mode": null,
+      "selabel": null,
+      "bytes": 39069,
+      "sha256": "249506677e44fd7879479814a4abc5628708fed0280dbded10e09b6340fb4441"
+    }
+  ],
+  "whiteouts": {
+    "system": [
+      "system/priv-app/NfcNci",
+      "system/priv-app/SamsungDeviceHealthManagerService",
+      "system/priv-app/SecNfc"
+    ],
+    "system_ext": [],
+    "product": [
+      "app/AssistantShell",
+      "app/BardShell",
+      "app/DuoStub",
+      "app/Gmail2",
+      "app/Maps",
+      "priv-app/AndroidAutoStub",
+      "priv-app/FamilyLinkParentalControls",
+      "priv-app/HotwordEnrollmentOKGoogleEx4RISCV",
+      "priv-app/HotwordEnrollmentXGoogleEx4RISCV",
+      "priv-app/Messages",
+      "priv-app/Velvet"
+    ]
+  },
+  "remove": [
+    "input",
+    "extracted",
+    "output",
+    "dist",
+    "logs",
+    "OneUI8.5_X678B",
+    "Lunaris-AOSP-Pacman-OFFICIAL-3.12-GMS-2026080917.zip",
+    "OneUI8.5_X678B.zip",
+    "work/base_nothing",
+    "work/boot_audit",
+    "work/build",
+    "work/case_test",
+    "work/donor_samsung",
+    "work/infinix",
+    "work/inspect",
+    "work/logs",
+    "work/port",
+    "work/quarantine",
+    "work/rebuild_test",
+    "work/recovered",
+    "tools/aosp15_partition_tools",
+    "tools/avb",
+    "tools/erofs-extract",
+    "tools/erofs-tools",
+    "tools/erofs-utils",
+    "tools/f2fs-extractor",
+    "tools/lpunpack",
+    "tools/mkbootimg",
+    "tools/payload_dumper",
+    "scripts/__pycache__"
+  ],
+  "deleted": [
+    "input",
+    "extracted",
+    "output",
+    "dist",
+    "logs",
+    "OneUI8.5_X678B",
+    "Lunaris-AOSP-Pacman-OFFICIAL-3.12-GMS-2026080917.zip",
+    "OneUI8.5_X678B.zip",
+    "work/base_nothing",
+    "work/boot_audit",
+    "work/build",
+    "work/case_test",
+    "work/donor_samsung",
+    "work/infinix",
+    "work/inspect",
+    "work/logs",
+    "work/port",
+    "work/quarantine",
+    "work/rebuild_test",
+    "work/recovered",
+    "tools/aosp15_partition_tools",
+    "tools/avb",
+    "tools/erofs-extract",
+    "tools/erofs-tools",
+    "tools/erofs-utils",
+    "tools/f2fs-extractor",
+    "tools/lpunpack",
+    "tools/mkbootimg",
+    "tools/payload_dumper",
+    "scripts/__pycache__"
+  ],
+  "status": "cleanup_complete",
+  "after": {
+    "apparent_bytes": 106500697,
+    "allocated_bytes": 107288576
+  },
+  "validation": {
+    "python_syntax": "passed",
+    "bash_syntax": "passed",
+    "configuration_json": "passed",
+    "active_build_operations_unchanged": true,
+    "all_40_build_input_sha256": "passed",
+    "source_snapshot_restore": "passed",
+    "tool_setup_local_clone_and_patch": "passed",
+    "git_add_dry_run": "passed",
+    "full_rom_rebuild": "not run; source firmware removed per user request; Windows/MSYS2 required"
+  },
+  "git_candidates": {
+    "files": 322,
+    "apparent_bytes": 104254592,
+    "largest_file": "work/config/com.android.vndk.v33.apex",
+    "largest_bytes": 47661056
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "partitions": {
+    "system": {
+      "method": "clean_rebuild_with_overlay",
+      "source": "extracted/samsung/partitions/system.img",
+      "output": "dist/first_boot/system.img",
+      "bytes": 4505333760,
+      "sha256": "81a810b163ebd570b94dc116b7b2d826a26a3e4f67ebe4e083e713ae43420d3c",
+      "erofs": {
+        "block_size": 4096,
+        "superblock_checksum": 1824095152
+      },
+      "root_inode": {
+        "mode": "0755",
+        "uid": 0,
+        "gid": 0,
+        "label": "u:object_r:rootfs:s0",
+        "xattr_isize": 44
+      },
+      "whiteouts": [
+        "system/priv-app/NfcNci",
+        "system/priv-app/SamsungDeviceHealthManagerService",
+        "system/priv-app/SecNfc"
+      ],
+      "replacements": [
+        {
+          "path": "system/bin/port_sh",
+          "source": "work/config/port_sh",
+          "mode": "0755",
+          "selabel": "u:object_r:portlog_exec:s0"
+        },
+        {
+          "path": "system/bin/port_vib_trigger",
+          "source": "work/config/samsung_vibrator/port_vib_trigger",
+          "mode": "0755",
+          "selabel": "u:object_r:portvibrator_exec:s0"
+        },
+        {
+          "path": "system/bin/seh_bluetooth_stub",
+          "source": "work/config/samsung_bluetooth/seh_bluetooth_stub",
+          "mode": "0755",
+          "selabel": "u:object_r:portbluetooth_exec:s0"
+        },
+        {
+          "path": "system/bin/seh_keymint_ext_stub",
+          "source": "work/config/samsung_keymint/seh_keymint_ext_stub",
+          "mode": "0755",
+          "selabel": "u:object_r:portkeymint_exec:s0"
+        },
+        {
+          "path": "system/bin/thermal_shim",
+          "source": "work/config/thermal_shim/thermal_shim",
+          "mode": "0755",
+          "selabel": "u:object_r:portthermal_exec:s0"
+        },
+        {
+          "path": "system/bin/vendor.samsung.hardware.health-service",
+          "source": "work/config/samsung_health/vendor.samsung.hardware.health-service",
+          "mode": "0755",
+          "selabel": "u:object_r:porthealth_exec:s0"
+        },
+        {
+          "path": "system/bin/vendor.samsung.hardware.vibrator-service",
+          "source": "work/config/samsung_vibrator/vendor.samsung.hardware.vibrator-service",
+          "mode": "0755",
+          "selabel": "u:object_r:portvibrator_exec:s0"
+        },
+        {
+          "path": "system/build.prop",
+          "source": "work/config/debug/build.prop",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "system/etc/audio_effects_config.xml",
+          "source": "work/config/audio_effects_config.xml",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "system/etc/audio_effects_sec.xml",
+          "source": "work/config/audio_effects_sec.xml",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "system/etc/audio_policy_configuration_sec.xml",
+          "source": "work/config/audio_policy_configuration_sec.xml",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "system/etc/bluetooth_audio_policy_configuration_port.xml",
+          "source": "work/config/bluetooth_audio_policy_configuration_port.xml",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "system/etc/cgroups.json",
+          "source": "work/config/cgroups.json",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "system/etc/floating_feature.xml",
+          "source": "work/config/floating_feature.xml",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "system/etc/init/hw/init.rc",
+          "source": "work/config/init-rawlog.rc",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "system/etc/init/hw/init.zygote64_32.rc",
+          "source": "work/config/init.zygote64_32.rc",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "system/etc/init/hw/mediaserver.zygote64_32.rc",
+          "source": "work/config/mediaserver.zygote64_32.rc",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "system/etc/init/port_diag.rc",
+          "source": "work/config/port_diag.rc",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "system/etc/init/vold.rc",
+          "source": "work/config/vold-noreboot.rc",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "system/etc/port_kmsg_recorder.sh",
+          "source": "work/config/port_kmsg_recorder.sh",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "system/etc/port_sh",
+          "source": "work/config/port_sh",
+          "mode": "0755",
+          "selabel": "u:object_r:portlog_exec:s0"
+        },
+        {
+          "path": "system/etc/port_vib_lab.sh",
+          "source": "work/config/port_vib_lab.sh",
+          "mode": "0755",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "system/etc/vintf/compatibility_matrix.device.xml",
+          "source": "extracted/nothing/system/system/etc/vintf/compatibility_matrix.device.xml",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "system/etc/vintf/manifest/vendor.samsung.hardware.bluetooth-ext.xml",
+          "source": "work/config/vendor.samsung.hardware.bluetooth-ext.xml",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "system/etc/vintf/manifest/vendor.samsung.hardware.keymint-ext.xml",
+          "source": "work/config/vendor.samsung.hardware.keymint-ext.xml",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "system/framework/telephony-common.jar",
+          "source": "work/config/samsung_telephony/telephony-common.jar",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "system/lib64/android.hardware.health-V3-ndk.so",
+          "source": "work/config/samsung_health/android.hardware.health-V3-ndk.so",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "system/lib64/android.hardware.thermal-V2-ndk.so",
+          "source": "work/config/samsung_health/android.hardware.thermal-V2-ndk.so",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "system/lib64/android.hardware.vibrator-V2-ndk.so",
+          "source": "work/config/samsung_vibrator/android.hardware.vibrator-V2-ndk.so",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "system/lib64/libaudiopolicycomponents.so",
+          "source": "work/config/audio/libaudiopolicycomponents.so",
+          "mode": "0644",
+          "selabel": "u:object_r:system_lib_file:s0"
+        },
+        {
+          "path": "system/lib64/libaudiopolicymanagerdefault.so",
+          "source": "work/config/audio/libaudiopolicymanagerdefault.so",
+          "mode": "0644",
+          "selabel": "u:object_r:system_lib_file:s0"
+        },
+        {
+          "path": "system/lib64/vendor.samsung.hardware.health-V1-ndk.so",
+          "source": "work/config/samsung_health/vendor.samsung.hardware.health-V1-ndk.so",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "system/lib64/vendor.samsung.hardware.thermal-V1-ndk.so",
+          "source": "work/config/samsung_health/vendor.samsung.hardware.thermal-V1-ndk.so",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        }
+      ]
+    },
+    "system_ext": {
+      "method": "clean_rebuild_with_overlay",
+      "source": "extracted/samsung/partitions/system_ext.img",
+      "output": "dist/first_boot/system_ext.img",
+      "bytes": 206942208,
+      "sha256": "9d91eee3c9995038edc02f036771466acc20f0f44e1d1dd08f960fff971285d4",
+      "erofs": {
+        "block_size": 4096,
+        "superblock_checksum": 2020878730
+      },
+      "root_inode": {
+        "mode": "0755",
+        "uid": 0,
+        "gid": 0,
+        "label": "u:object_r:system_file:s0",
+        "xattr_isize": 48
+      },
+      "whiteouts": [],
+      "replacements": [
+        {
+          "path": "apex/com.android.vndk.v33.apex",
+          "source": "work/config/com.android.vndk.v33.apex",
+          "mode": "0644",
+          "selabel": "u:object_r:system_file:s0"
+        },
+        {
+          "path": "etc/init/port_diag2.rc",
+          "source": "work/config/port_diag2.rc",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "etc/selinux/mapping/33.0.cil",
+          "source": "work/config/sepolicy/system_ext-mapping-33.0.cil",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "etc/selinux/system_ext_sepolicy_oem.cil",
+          "source": "extracted/nothing/system_ext/etc/selinux/system_ext_sepolicy_oem.cil",
+          "mode": null,
+          "selabel": null
+        }
+      ]
+    },
+    "product": {
+      "method": "clean_rebuild_with_overlay",
+      "source": "extracted/samsung/partitions/product.img",
+      "output": "dist/first_boot/product.img",
+      "bytes": 681160704,
+      "sha256": "45249839916062a67581573bae6472187211ab51b73ee2df5b45bb52885945ef",
+      "erofs": {
+        "block_size": 4096,
+        "superblock_checksum": 2114097768
+      },
+      "root_inode": {
+        "mode": "0755",
+        "uid": 0,
+        "gid": 0,
+        "label": "u:object_r:system_file:s0",
+        "xattr_isize": 48
+      },
+      "whiteouts": [
+        "app/AssistantShell",
+        "app/BardShell",
+        "app/DuoStub",
+        "app/Gmail2",
+        "app/Maps",
+        "priv-app/AndroidAutoStub",
+        "priv-app/FamilyLinkParentalControls",
+        "priv-app/HotwordEnrollmentOKGoogleEx4RISCV",
+        "priv-app/HotwordEnrollmentXGoogleEx4RISCV",
+        "priv-app/Messages",
+        "priv-app/Velvet"
+      ],
+      "replacements": [
+        {
+          "path": "etc/build.prop",
+          "source": "work/config/debug/product_build.prop",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "etc/selinux/product_seapp_contexts",
+          "source": "work/config/product_seapp_contexts",
+          "mode": null,
+          "selabel": null
+        },
+        {
+          "path": "etc/selinux/product_sepolicy.cil",
+          "source": "work/config/port_sepolicy.cil",
+          "mode": null,
+          "selabel": null
+        }
+      ]
+    }
+  }
+}

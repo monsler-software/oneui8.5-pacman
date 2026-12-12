@@ -1,0 +1,2445 @@
+{
+  "schema": 1,
+  "root": "work/port",
+  "apk_count": 337,
+  "home_providers": [
+    {
+      "path": "product/priv-app/GmsCore/GmsCore.apk",
+      "bytes": 208948272,
+      "package": "com.google.android.gms",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/GoogleRestore/GoogleRestore.apk",
+      "bytes": 19670199,
+      "package": "com.google.android.apps.restore",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/EmergencyLauncher/EmergencyLauncher.apk",
+      "bytes": 5969711,
+      "package": "com.sec.android.emergencylauncher",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/TEEgrisTuiService/TEEgrisTuiService.apk",
+      "bytes": 179235,
+      "package": "com.samsung.sec.android.teegris.tui_service",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/UniversalMDMClient/UniversalMDMClient.apk",
+      "bytes": 9601294,
+      "package": "com.sec.enterprise.knox.cloudmdm.smdms",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/framework/framework-res.apk",
+      "bytes": 38400541,
+      "package": "android",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/ManagedProvisioning/ManagedProvisioning.apk",
+      "bytes": 7869272,
+      "package": "com.android.managedprovisioning",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SecSettings/SecSettings.apk",
+      "bytes": 122362494,
+      "package": "com.android.settings",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SecSetupWizard_Global/SecSetupWizard_Global.apk",
+      "bytes": 12582014,
+      "package": "com.sec.android.app.SecSetupWizard",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk",
+      "bytes": 61522662,
+      "package": "com.sec.android.app.launcher",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/priv-app/SetupWizard/SetupWizard.apk",
+      "bytes": 17703424,
+      "package": "com.google.android.setupwizard",
+      "home": true,
+      "manifest_ok": true
+    }
+  ],
+  "packages": [
+    {
+      "path": "product/app/Chrome/Chrome.apk",
+      "bytes": 53205996,
+      "package": "com.android.chrome",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/app/com.google.android.modulemetadata/com.google.android.modulemetadata.apk",
+      "bytes": 49703,
+      "package": "com.google.android.modulemetadata",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/app/com.google.mainline.adservices/com.google.mainline.adservices.apk",
+      "bytes": 21026,
+      "package": "com.google.mainline.adservices",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/app/com.google.mainline.telemetry/com.google.mainline.telemetry.apk",
+      "bytes": 20958,
+      "package": "com.google.mainline.telemetry",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/app/ConnectivityUxOverlay/ConnectivityUxOverlay.apk",
+      "bytes": 12873,
+      "package": "com.samsung.android.ConnectivityUxOverlay",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk",
+      "bytes": 3117863,
+      "package": "com.google.android.syncadapters.calendar",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/app/GoogleLocationHistory/GoogleLocationHistory.apk",
+      "bytes": 2720602,
+      "package": "com.google.android.gms.location.history",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/app/GoogleLpaOverlay/GoogleLpaOverlay.apk",
+      "bytes": 350219,
+      "package": "com.sec.android.app.googlelpaoverlay",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/app/NetworkStackOverlay/NetworkStackOverlay.apk",
+      "bytes": 12891,
+      "package": "com.samsung.android.networkstack",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/app/SpeechServicesByGoogle/SpeechServicesByGoogle.apk",
+      "bytes": 69844065,
+      "package": "com.google.android.tts",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/app/TrichromeLibrary/TrichromeLibrary.apk",
+      "bytes": 100451708,
+      "package": "com.google.android.trichromelibrary",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/app/WcmUrlsNetworkStackOverlay/WcmUrlsNetworkStackOverlay.apk",
+      "bytes": 12775,
+      "package": "com.samsung.android.wcmurlsnetworkstack",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/app/WebViewGoogle/WebViewGoogle.apk",
+      "bytes": 136868711,
+      "package": "com.google.android.webview",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/CaptivePortalLoginFrameworkOverlay.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.modules.captiveportallogin.forframework",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/CellBroadcastConfigOverlay.apk",
+      "bytes": 16871,
+      "package": "com.google.android.overlay.modules.cellbroadcastreceiver",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/CellBroadcastServiceOverlay.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.modules.cellbroadcastservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/CompanionDeviceManager__phone__auto_generated_characteristics_rro.apk",
+      "bytes": 12775,
+      "package": "com.android.companiondevicemanager.auto_generated_characteristics_rro",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/DefaultContextualSearchOverlay.apk",
+      "bytes": 12775,
+      "package": "com.samsung.android.internal.overlay.config.default_contextual_search",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk",
+      "bytes": 25063,
+      "package": "com.android.internal.display.cutout.emulation.corner",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/DisplayCutoutEmulationDouble/DisplayCutoutEmulationDoubleOverlay.apk",
+      "bytes": 25063,
+      "package": "com.android.internal.display.cutout.emulation.double",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/DisplayCutoutEmulationHole/DisplayCutoutEmulationHoleOverlay.apk",
+      "bytes": 25063,
+      "package": "com.android.internal.display.cutout.emulation.hole",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/DisplayCutoutEmulationTall/DisplayCutoutEmulationTallOverlay.apk",
+      "bytes": 25063,
+      "package": "com.android.internal.display.cutout.emulation.tall",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk",
+      "bytes": 25063,
+      "package": "com.android.internal.display.cutout.emulation.waterfall",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk",
+      "bytes": 12775,
+      "package": "com.android.theme.font.notoserifsource",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/framework-res__a34xxx__auto_generated_rro_product.apk",
+      "bytes": 53806,
+      "package": "android.auto_generated_rro_product__",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GmsConfigOverlayADVerifier.apk",
+      "bytes": 12775,
+      "package": "com.google.android.verifier.overlay",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GmsConfigOverlayASI.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.gmsconfig.asi",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GmsConfigOverlayCommon.apk",
+      "bytes": 45624,
+      "package": "com.google.android.overlay.gmsconfig.common",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GmsConfigOverlayGeotz.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.gmsconfig.geotz",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GmsConfigOverlayGSA.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.gmsconfig.gsa",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GmsConfigOverlayPhotos.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.gmsconfig.photos",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GmsConfigOverlaySearchSelector.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.gmsconfig.searchselector",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GmsQSfastpairOverlay.apk",
+      "bytes": 16937,
+      "package": "com.sec.android.app.qsfastpairoverlay",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GoogleDocumentsUIOverlay.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.modules.documentsui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GoogleExtServicesConfigOverlay.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.modules.ext.services",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GoogleHealthFitnessFrameworkOverlay.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.modules.healthfitness.forframework",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GooglePermissionControllerFrameworkOverlay.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.modules.permissioncontroller.forframework",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/GooglePermissionControllerOverlay.apk",
+      "bytes": 47776,
+      "package": "com.google.android.overlay.modules.permissioncontroller",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/MediaProviderConfigOverlay.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.modules.mediaprovider",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/ModuleMetadataGoogleOverlay.apk",
+      "bytes": 12775,
+      "package": "com.google.android.overlay.modules.modulemetadata.forframework",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk",
+      "bytes": 12775,
+      "package": "com.android.internal.systemui.navbar.threebutton",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk",
+      "bytes": 12775,
+      "package": "com.android.internal.systemui.navbar.gestural",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/NavigationBarModeGesturalNoHint/NavigationBarModeGesturalNoHintOverlay.apk",
+      "bytes": 12775,
+      "package": "com.samsung.internal.systemui.navbar.gestural_no_hint",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/NavigationBarModeSamsungGestural/NavigationBarModeSamsungGesturalOverlay.apk",
+      "bytes": 12775,
+      "package": "com.samsung.internal.systemui.navbar.sec_gestural",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/NavigationBarModeSamsungGesturalNoHint/NavigationBarModeSamsungGesturalNoHintOverlay.apk",
+      "bytes": 12775,
+      "package": "com.samsung.internal.systemui.navbar.sec_gestural_no_hint",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/NotesRoleEnabled/NotesRoleEnabledOverlay.apk",
+      "bytes": 12775,
+      "package": "com.android.role.notes.enabled",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/SecTelephonyProvider__phone__auto_generated_characteristics_rro.apk",
+      "bytes": 435942,
+      "package": "com.android.providers.telephony.auto_generated_characteristics_rro",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/SoftapOverlay/SoftapOverlay.apk",
+      "bytes": 12775,
+      "package": "com.samsung.android.wifi.softap.resources",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/TeleService__phone__auto_generated_characteristics_rro.apk",
+      "bytes": 25872,
+      "package": "com.android.phone.auto_generated_characteristics_rro",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk",
+      "bytes": 12775,
+      "package": "com.android.internal.systemui.navbar.transparent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/overlay/VirtualDeviceManager__phone__auto_generated_characteristics_rro.apk",
+      "bytes": 12775,
+      "package": "com.android.virtualdevicemanager.auto_generated_characteristics_rro",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/AndroidDeveloperVerifier/AndroidDeveloperVerifier.apk",
+      "bytes": 3027091,
+      "package": "com.google.android.verifier",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/AndroidSystemIntelligence/AndroidSystemIntelligence.apk",
+      "bytes": 60939511,
+      "package": "com.google.android.as",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/CarrierWifi/CarrierWifi.apk",
+      "bytes": 3795717,
+      "package": "com.google.android.apps.carrier.carrierwifi",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/ConfigUpdater/ConfigUpdater.apk",
+      "bytes": 1155988,
+      "package": "com.google.android.configupdater",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/GmsCore/GmsCore.apk",
+      "bytes": 208948272,
+      "package": "com.google.android.gms",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/GmsCore/m/independent/AndroidPlatformServices/AndroidPlatformServices.apk",
+      "bytes": 29543426,
+      "package": "com.google.android.gms.policy_sidecar_aps",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk",
+      "bytes": 1098306,
+      "package": "com.google.android.onetimeinitializer",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/GooglePartnerSetup/GooglePartnerSetup.apk",
+      "bytes": 1604141,
+      "package": "com.google.android.partnersetup",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/GoogleRestore/GoogleRestore.apk",
+      "bytes": 19670199,
+      "package": "com.google.android.apps.restore",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/Phonesky/Phonesky.apk",
+      "bytes": 101349603,
+      "package": "com.android.vending",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/PrivateComputeServices/PrivateComputeServices.apk",
+      "bytes": 37118638,
+      "package": "com.google.android.as.oss",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/SearchSelector/SearchSelector.apk",
+      "bytes": 5544886,
+      "package": "com.google.android.apps.setupwizard.searchselector",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "product/priv-app/Turbo/Turbo.apk",
+      "bytes": 12002148,
+      "package": "com.google.android.apps.turbo",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/AASAservice/AASAservice.apk",
+      "bytes": 5667414,
+      "package": "com.samsung.aasaservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/ARCore/ARCore.apk",
+      "bytes": 1159816,
+      "package": "com.google.ar.core",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/BasicDreams/BasicDreams.apk",
+      "bytes": 62486,
+      "package": "com.android.dreams.basic",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/BBCAgent/BBCAgent.apk",
+      "bytes": 70763,
+      "package": "com.samsung.android.bbc.bbcagent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/BGMProvider/BGMProvider.apk",
+      "bytes": 16438693,
+      "package": "com.sec.android.app.ve.vebgm",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/BluetoothAgent/BluetoothAgent.apk",
+      "bytes": 152764,
+      "package": "com.sec.android.app.bluetoothagent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/BluetoothMidiService/BluetoothMidiService.apk",
+      "bytes": 29223,
+      "package": "com.android.bluetoothmidiservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/BookmarkProvider/BookmarkProvider.apk",
+      "bytes": 21377,
+      "package": "com.android.bookmarkprovider",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/BrightnessBackupService/BrightnessBackupService.apk",
+      "bytes": 37415,
+      "package": "com.samsung.android.brightnessbackupservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk",
+      "bytes": 61991,
+      "package": "com.android.cameraextensions",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-hdpi.apk",
+      "bytes": 21403,
+      "package": "com.google.android.captiveportallogin",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-ldpi.apk",
+      "bytes": 21400,
+      "package": "com.google.android.captiveportallogin",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-mdpi.apk",
+      "bytes": 21400,
+      "package": "com.google.android.captiveportallogin",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-tvdpi.apk",
+      "bytes": 21910,
+      "package": "com.google.android.captiveportallogin",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-xhdpi.apk",
+      "bytes": 21404,
+      "package": "com.google.android.captiveportallogin",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-xxhdpi.apk",
+      "bytes": 21404,
+      "package": "com.google.android.captiveportallogin",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-xxxhdpi.apk",
+      "bytes": 21404,
+      "package": "com.google.android.captiveportallogin",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle.apk",
+      "bytes": 765461,
+      "package": "com.google.android.captiveportallogin",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CarrierDefaultApp/CarrierDefaultApp.apk",
+      "bytes": 181354,
+      "package": "com.android.carrierdefaultapp",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/ccinfo/ccinfo.apk",
+      "bytes": 148081,
+      "package": "com.sec.android.CcInfo",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CertInstaller/CertInstaller.apk",
+      "bytes": 726137,
+      "package": "com.android.certinstaller",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/ChromeCustomizations/ChromeCustomizations.apk",
+      "bytes": 25315,
+      "package": "com.sec.android.app.chromecustomizations",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/ClipboardEdge/ClipboardEdge.apk",
+      "bytes": 2092326,
+      "package": "com.samsung.android.app.clipboardedge",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CocktailQuickTool/CocktailQuickTool.apk",
+      "bytes": 3337972,
+      "package": "com.sec.android.app.quicktool",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/CompanionDeviceManager/CompanionDeviceManager.apk",
+      "bytes": 1401090,
+      "package": "com.android.companiondevicemanager",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/ContainerService/ContainerService.apk",
+      "bytes": 21031,
+      "package": "com.samsung.android.container",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/DAAgent/DAAgent.apk",
+      "bytes": 4570688,
+      "package": "com.samsung.android.da.daagent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/DRParser/DRParser.apk",
+      "bytes": 97749,
+      "package": "com.sec.android.app.parser",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/DsmsAPK/DsmsAPK.apk",
+      "bytes": 156251,
+      "package": "com.samsung.android.dsms",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/EasterEgg/EasterEgg.apk",
+      "bytes": 2297014,
+      "package": "com.android.egg",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/EasymodeContactsWidget81/EasymodeContactsWidget81.apk",
+      "bytes": 3134885,
+      "package": "com.sec.android.widgetapp.easymodecontactswidget",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/EasyOneHand3/EasyOneHand3.apk",
+      "bytes": 957115,
+      "package": "com.sec.android.easyonehand",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/EmergencyLauncher/EmergencyLauncher.apk",
+      "bytes": 5969711,
+      "package": "com.sec.android.emergencylauncher",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/FactoryAirCommandManager/FactoryAirCommandManager.apk",
+      "bytes": 267667,
+      "package": "com.samsung.android.aircommandmanager",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/FactoryCameraFB/FactoryCameraFB.apk",
+      "bytes": 20039426,
+      "package": "com.sec.factory.camera",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/Fast/Fast.apk",
+      "bytes": 14175920,
+      "package": "com.samsung.android.fast",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/FBAppManager_NS/FBAppManager_NS.apk",
+      "bytes": 6171784,
+      "package": "com.facebook.appmanager",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/FilterProvider/FilterProvider.apk",
+      "bytes": 756758,
+      "package": "com.samsung.android.provider.filterprovider",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/Foundation/Foundation.apk",
+      "bytes": 681077,
+      "package": "com.monotype.android.font.foundation",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/GalaxyResourceUpdater/GalaxyResourceUpdater.apk",
+      "bytes": 2778553,
+      "package": "com.samsung.android.gru",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/GearManagerStub/GearManagerStub.apk",
+      "bytes": 3608838,
+      "package": "com.samsung.android.app.watchmanagerstub",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/GoogleExtShared/GoogleExtShared.apk",
+      "bytes": 16854,
+      "package": "com.google.android.ext.shared",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk",
+      "bytes": 193024,
+      "package": "com.google.android.printservice.recommendation",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/HandwritingService/HandwritingService.apk",
+      "bytes": 123675,
+      "package": "com.samsung.android.sdk.handwriting",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/HiyaService/HiyaService.apk",
+      "bytes": 2800264,
+      "package": "com.hiya.star",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/HMT/HMT.apk",
+      "bytes": 3050730,
+      "package": "com.sec.android.app.hwmoduletest",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/HoneyBoard/HoneyBoard.apk",
+      "bytes": 137588276,
+      "package": "com.samsung.android.honeyboard",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/ImsSettings/ImsSettings.apk",
+      "bytes": 17104716,
+      "package": "com.samsung.advp.imssettings",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/KeyChain/KeyChain.apk",
+      "bytes": 299783,
+      "package": "com.android.keychain",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/LiveTranscribe/LiveTranscribe.apk",
+      "bytes": 27082092,
+      "package": "com.google.audio.hearing.visualization.accessibility.scribe",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/MAPSAgent/MAPSAgent.apk",
+      "bytes": 3162503,
+      "package": "com.samsung.android.mapsagent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/MDMApp/MDMApp.apk",
+      "bytes": 7859708,
+      "package": "com.samsung.android.mdm",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/MdxKitService/MdxKitService.apk",
+      "bytes": 2511121,
+      "package": "com.samsung.android.mdx.kit",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/MessageGuardSync/MessageGuardSync.apk",
+      "bytes": 2086101,
+      "package": "com.samsung.android.messageguardsync",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/MoccaMobile/MoccaMobile.apk",
+      "bytes": 12310550,
+      "package": "com.samsung.android.mocca",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/MotionPhoto/MotionPhoto.apk",
+      "bytes": 4345585,
+      "package": "com.samsung.android.motionphoto.app",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/MyDevice/MyDevice.apk",
+      "bytes": 8936515,
+      "package": "com.samsung.android.mydevice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/NfcRROverlayDefault/NfcRROverlayDefault.apk",
+      "bytes": 12775,
+      "package": "com.samsung.android.nfc.resources.default",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/NfwLocationPrivacy/NfwLocationPrivacy.apk",
+      "bytes": 1055563,
+      "package": "com.sec.location.nfwlocationprivacy",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/OCRDataProvider/OCRDataProvider.apk",
+      "bytes": 170666499,
+      "package": "com.samsung.android.sdk.ocr",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/P2pAwareOverlay/P2pAwareOverlay.apk",
+      "bytes": 57831,
+      "package": "com.samsung.android.wifi.p2paware.resources",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/PacProcessor/PacProcessor.apk",
+      "bytes": 16935,
+      "package": "com.android.pacprocessor",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/PartnerBookmarksProvider/PartnerBookmarksProvider.apk",
+      "bytes": 21031,
+      "package": "com.android.providers.partnerbookmarks",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/Personalization/Personalization.apk",
+      "bytes": 86868,
+      "package": "com.sec.android.app.personalization",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/PhotoTable/PhotoTable.apk",
+      "bytes": 1675205,
+      "package": "com.android.dreams.phototable",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/PlayAutoInstallConfig/PlayAutoInstallConfig.apk",
+      "bytes": 12707,
+      "package": "android.autoinstalls.config.samsung",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/PrintSpooler/PrintSpooler.apk",
+      "bytes": 1020487,
+      "package": "com.android.printspooler",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/PrivateAccessTokens/PrivateAccessTokens.apk",
+      "bytes": 2372841,
+      "package": "com.samsung.android.privateaccesstokens",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/Rampart/Rampart.apk",
+      "bytes": 7508688,
+      "package": "com.samsung.android.rampart",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/Roboto/Roboto.apk",
+      "bytes": 889965,
+      "package": "com.monotype.android.font.roboto",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SafetyInformation/SafetyInformation.apk",
+      "bytes": 1422132,
+      "package": "com.samsung.safetyinformation",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SamsungCalendar/SamsungCalendar.apk",
+      "bytes": 56381001,
+      "package": "com.samsung.android.calendar",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SamsungOne/SamsungOne.apk",
+      "bytes": 693375,
+      "package": "com.monotype.android.font.samsungone",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SamsungPassAutofill_v1/SamsungPassAutofill_v1.apk",
+      "bytes": 10055856,
+      "package": "com.samsung.android.samsungpassautofill",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SamsungTTS/SamsungTTS.apk",
+      "bytes": 42455594,
+      "package": "com.samsung.SMT",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SamsungTTSVoice_en_US_l03/SamsungTTSVoice_en_US_l03.apk",
+      "bytes": 77718600,
+      "package": "com.samsung.SMT.lang_en_us_l03",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SamsungTTSVoice_ru_RU_f00/SamsungTTSVoice_ru_RU_f00.apk",
+      "bytes": 57607236,
+      "package": "com.samsung.SMT.lang_ru_ru_f00",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SamsungWeather/SamsungWeather.apk",
+      "bytes": 60026019,
+      "package": "com.sec.android.daemonapp",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SecHTMLViewer/SecHTMLViewer.apk",
+      "bytes": 87302,
+      "package": "com.android.htmlviewer",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SecureElement/SecureElement.apk",
+      "bytes": 160295,
+      "package": "com.android.se",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SetupWizardLegalProvider/SetupWizardLegalProvider.apk",
+      "bytes": 3586430,
+      "package": "com.sec.android.app.setupwizardlegalprovider",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/ShortcutBackupService/ShortcutBackupService.apk",
+      "bytes": 98924,
+      "package": "com.samsung.android.shortcutbackupservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SilentLog/SilentLog.apk",
+      "bytes": 135086,
+      "package": "com.sec.modem.settings",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SimAgent/SimAgent.apk",
+      "bytes": 8406363,
+      "package": "com.samsung.android.simagent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SimAppDialog/SimAppDialog.apk",
+      "bytes": 433853,
+      "package": "com.android.simappdialog",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SLocation/SLocation.apk",
+      "bytes": 558981,
+      "package": "com.samsung.android.location",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SmartCapture/SmartCapture.apk",
+      "bytes": 72394863,
+      "package": "com.samsung.android.app.smartcapture",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SmartMirroring/SmartMirroring.apk",
+      "bytes": 9855680,
+      "package": "com.samsung.android.smartmirroring",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SmartReminder/SmartReminder.apk",
+      "bytes": 52021668,
+      "package": "com.samsung.android.app.reminder",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SmartTethering/SmartTethering.apk",
+      "bytes": 2004712,
+      "package": "com.sec.mhs.smarttethering",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/SoundPicker_B/SoundPicker_B.apk",
+      "bytes": 7249983,
+      "package": "com.samsung.android.app.soundpicker",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/Stk/Stk.apk",
+      "bytes": 3574991,
+      "package": "com.android.stk",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/Stk2/Stk2.apk",
+      "bytes": 3553269,
+      "package": "com.android.stk2",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/sveservice/sveservice.apk",
+      "bytes": 7958472,
+      "package": "com.sec.sve",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/TEEgrisTuiService/TEEgrisTuiService.apk",
+      "bytes": 179235,
+      "package": "com.samsung.sec.android.teegris.tui_service",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/TetheringAutomation/TetheringAutomation.apk",
+      "bytes": 29298,
+      "package": "com.sec.automation",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/Traceur/Traceur.apk",
+      "bytes": 8106989,
+      "package": "com.android.traceur",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/UnifiedWFC/UnifiedWFC.apk",
+      "bytes": 7388326,
+      "package": "com.sec.unifiedwfc",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/UniversalMDMClient/UniversalMDMClient.apk",
+      "bytes": 9601294,
+      "package": "com.sec.enterprise.knox.cloudmdm.smdms",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/VideoEditorLite_Dream_N/VideoEditorLite_Dream_N.apk",
+      "bytes": 47329700,
+      "package": "com.sec.android.app.vepreload",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/VideoTrimmer/VideoTrimmer.apk",
+      "bytes": 17536716,
+      "package": "com.samsung.app.newtrim",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/VirtualDeviceManager/VirtualDeviceManager.apk",
+      "bytes": 602453,
+      "package": "com.android.virtualdevicemanager",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/VisualCloudCore/VisualCloudCore.apk",
+      "bytes": 3914298,
+      "package": "com.samsung.android.visual.cloudcore",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/VoiceAccess/VoiceAccess.apk",
+      "bytes": 16523969,
+      "package": "com.google.android.apps.accessibility.voiceaccess",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/VTCameraSetting/VTCameraSetting.apk",
+      "bytes": 10167255,
+      "package": "com.samsung.android.vtcamerasettings",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/WallpaperBackup/WallpaperBackup.apk",
+      "bytes": 37415,
+      "package": "com.android.wallpaperbackup",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/WifiAiService/WifiAiService.apk",
+      "bytes": 3026011,
+      "package": "com.samsung.android.wifi.ai",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/WifiGuider/WifiGuider.apk",
+      "bytes": 8112213,
+      "package": "com.samsung.android.net.wifi.wifiguider",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/WifiRROverlayApp/WifiRROverlayApp.apk",
+      "bytes": 103060,
+      "package": "com.samsung.android.wifi.resources",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/WifiRROverlayAppH2E/WifiRROverlayAppH2E.apk",
+      "bytes": 12775,
+      "package": "com.samsung.android.wifi.h2e.resources",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/WifiRROverlayAppLargeTcpBuffer/WifiRROverlayAppLargeTcpBuffer.apk",
+      "bytes": 12775,
+      "package": "com.samsung.android.wifi.largetcpbuffer.resources",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/app/WlanTest/WlanTest.apk",
+      "bytes": 239003,
+      "package": "com.sec.android.app.wlantest",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/framework/framework-res.apk",
+      "bytes": 38400541,
+      "package": "android",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/hidden/SmartTutor/SmartTutor.apk",
+      "bytes": 25001607,
+      "package": "com.rsupport.rs.activity.rsupport.aas2",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/preload/Facebook_stub_preload/Facebook_stub_preload.apk",
+      "bytes": 302876,
+      "package": "com.facebook.katana",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/Accessibility/Accessibility.apk",
+      "bytes": 17501783,
+      "package": "com.samsung.accessibility",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/AdaptSound_B2/AdaptSound_B2.apk",
+      "bytes": 7282469,
+      "package": "com.sec.hearingadjust",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/AODService_v80/AODService_v80.apk",
+      "bytes": 46579251,
+      "package": "com.samsung.android.app.aodservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/AppUpdateCenter/AppUpdateCenter.apk",
+      "bytes": 5720900,
+      "package": "com.samsung.android.app.updatecenter",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/AudioMirroring/AudioMirroring.apk",
+      "bytes": 3398792,
+      "package": "com.samsung.android.audiomirroring",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/AuthFramework/AuthFramework.apk",
+      "bytes": 6843296,
+      "package": "com.samsung.android.authfw",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/AutoHotspotMDE/AutoHotspotMDE.apk",
+      "bytes": 2470690,
+      "package": "com.samsung.android.mcf.autohotspot",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/BackupRestoreConfirmation/BackupRestoreConfirmation.apk",
+      "bytes": 413362,
+      "package": "com.android.backupconfirm",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/BadgeProvider_N/BadgeProvider_N.apk",
+      "bytes": 66469,
+      "package": "com.sec.android.provider.badge",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/BCService/BCService.apk",
+      "bytes": 66152,
+      "package": "com.sec.bcservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/BeaconManager/BeaconManager.apk",
+      "bytes": 1825784,
+      "package": "com.samsung.android.beaconmanager",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/BiometricSetting/BiometricSetting.apk",
+      "bytes": 7474035,
+      "package": "com.samsung.android.biometrics.app.setting",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk",
+      "bytes": 53799,
+      "package": "com.android.providers.blockednumber",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/BlueLightFilter/BlueLightFilter.apk",
+      "bytes": 162684,
+      "package": "com.samsung.android.bluelightfilter",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/BuiltInPrintService/BuiltInPrintService.apk",
+      "bytes": 1971179,
+      "package": "com.android.bips",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/CallAssistant/CallAssistant.apk",
+      "bytes": 20124192,
+      "package": "com.samsung.android.callassistant",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/CallBGProvider/CallBGProvider.apk",
+      "bytes": 20473735,
+      "package": "com.samsung.android.callbgprovider",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/CallContentProvider/CallContentProvider.apk",
+      "bytes": 92336,
+      "package": "com.samsung.android.incall.contentprovider",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/CallLogBackup/CallLogBackup.apk",
+      "bytes": 45607,
+      "package": "com.android.calllogbackup",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/CIDManager/CIDManager.apk",
+      "bytes": 16265836,
+      "package": "com.samsung.android.cidmanager",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/CMHProvider/CMHProvider.apk",
+      "bytes": 3801585,
+      "package": "com.samsung.cmh",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/CredentialManager/CredentialManager.apk",
+      "bytes": 7821657,
+      "package": "com.android.credentialmanager",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/CSC/CSC.apk",
+      "bytes": 404717,
+      "package": "com.samsung.sec.android.application.csc",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DeviceBasedServiceConsent/DeviceBasedServiceConsent.apk",
+      "bytes": 17081620,
+      "package": "com.samsung.android.dbsc",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DeviceDiagnostics/DeviceDiagnostics.apk",
+      "bytes": 18065244,
+      "package": "com.android.devicediagnostics",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DeviceKeystring/DeviceKeystring.apk",
+      "bytes": 14765716,
+      "package": "com.sec.android.app.factorykeystring",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DeviceQualityAgent37/DeviceQualityAgent37.apk",
+      "bytes": 397239,
+      "package": "com.samsung.android.dqagent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DiagMonAgent97/DiagMonAgent97.apk",
+      "bytes": 634214,
+      "package": "com.sec.android.diagmonagent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DigitalWellbeing/DigitalWellbeing.apk",
+      "bytes": 22246516,
+      "package": "com.samsung.android.forest",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-hdpi.apk",
+      "bytes": 77346,
+      "package": "com.google.android.documentsui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-ldpi.apk",
+      "bytes": 188786,
+      "package": "com.google.android.documentsui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-mdpi.apk",
+      "bytes": 73223,
+      "package": "com.google.android.documentsui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-tvdpi.apk",
+      "bytes": 102143,
+      "package": "com.google.android.documentsui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-xhdpi.apk",
+      "bytes": 81474,
+      "package": "com.google.android.documentsui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-xxhdpi.apk",
+      "bytes": 89697,
+      "package": "com.google.android.documentsui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-xxxhdpi.apk",
+      "bytes": 89696,
+      "package": "com.google.android.documentsui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk",
+      "bytes": 8870155,
+      "package": "com.google.android.documentsui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DownloadProviderUi/DownloadProviderUi.apk",
+      "bytes": 205841,
+      "package": "com.android.providers.downloads.ui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DrmEventapp/DrmEventapp.apk",
+      "bytes": 21031,
+      "package": "com.samsung.drmboost",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DualOutFocusViewer_V/DualOutFocusViewer_V.apk",
+      "bytes": 16703887,
+      "package": "com.samsung.android.app.dofviewer",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DynamicLockscreen/DynamicLockscreen.apk",
+      "bytes": 19733464,
+      "package": "com.samsung.android.dynamiclock",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk",
+      "bytes": 135812,
+      "package": "com.android.dynsystem",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/E2eeContactKeysProvider/E2eeContactKeysProvider.apk",
+      "bytes": 33319,
+      "package": "com.android.providers.contactkeys",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/EarphoneTypeC/EarphoneTypeC.apk",
+      "bytes": 1712294,
+      "package": "com.samsung.android.app.earphonetypec",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/EasySetup/EasySetup.apk",
+      "bytes": 14690369,
+      "package": "com.samsung.android.easysetup",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/EmergencySOS/EmergencySOS.apk",
+      "bytes": 9253818,
+      "package": "com.samsung.android.emergency",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/EnhancedAttestationAgent/EnhancedAttestationAgent.apk",
+      "bytes": 523544,
+      "package": "com.samsung.android.knox.attestation",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/EpdgService/EpdgService.apk",
+      "bytes": 1078211,
+      "package": "com.sec.epdg",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/EsimClient/EsimClient.apk",
+      "bytes": 15338152,
+      "package": "com.samsung.android.app.telephonyui.esimclient",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk",
+      "bytes": 57895,
+      "package": "com.android.externalstorage",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/FacAtFunction/FacAtFunction.apk",
+      "bytes": 14450459,
+      "package": "com.sec.facatfunction",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/FaceService/FaceService.apk",
+      "bytes": 16606165,
+      "package": "com.samsung.faceservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/FactoryTestProvider/FactoryTestProvider.apk",
+      "bytes": 148380,
+      "package": "com.samsung.android.providers.factory",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/FBInstaller_NS/FBInstaller_NS.apk",
+      "bytes": 517408,
+      "package": "com.facebook.system",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/FBServices/FBServices.apk",
+      "bytes": 3902676,
+      "package": "com.facebook.services",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/FotaAgent/FotaAgent.apk",
+      "bytes": 10629819,
+      "package": "com.wssyncmldm",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/FusedLocation/FusedLocation.apk",
+      "bytes": 33319,
+      "package": "com.android.location.fused",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/GalaxyApps_OPEN/GalaxyApps_OPEN.apk",
+      "bytes": 69496762,
+      "package": "com.sec.android.app.samsungapps",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/GalleryWidget/GalleryWidget.apk",
+      "bytes": 13254218,
+      "package": "com.samsung.android.widget.pictureframe",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/GlobalPostProcMgr/GlobalPostProcMgr.apk",
+      "bytes": 5475072,
+      "package": "com.samsung.android.globalpostprocmgr",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk",
+      "bytes": 3955939,
+      "package": "com.google.android.packageinstaller",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/GpuWatchApp/GpuWatchApp.apk",
+      "bytes": 10258477,
+      "package": "com.samsung.gpuwatchapp",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/HashTagService/HashTagService.apk",
+      "bytes": 27737006,
+      "package": "com.samsung.android.service.tagservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/HdmApk/HdmApk.apk",
+      "bytes": 605700,
+      "package": "com.samsung.android.hdmapp",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/IAFDManagerService/IAFDManagerService.apk",
+      "bytes": 66087,
+      "package": "com.sec.android.iaft",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/ImsLogger/ImsLogger.apk",
+      "bytes": 4457554,
+      "package": "com.sec.imslogger",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/InputDevices/InputDevices.apk",
+      "bytes": 320834,
+      "package": "com.android.inputdevices",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/IntelligentDynamicFpsService/IntelligentDynamicFpsService.apk",
+      "bytes": 33319,
+      "package": "com.sec.android.smartfpsadjuster",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/IntentResolver/IntentResolver.apk",
+      "bytes": 7588891,
+      "package": "com.android.intentresolver",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/IPService/IPService.apk",
+      "bytes": 4398930,
+      "package": "com.samsung.ipservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/IpsGeofence/IpsGeofence.apk",
+      "bytes": 26517999,
+      "package": "com.samsung.android.ipsgeofence",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/KLMSAgent/KLMSAgent.apk",
+      "bytes": 1138586,
+      "package": "com.samsung.klmsagent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/KmxService/KmxService.apk",
+      "bytes": 28406598,
+      "package": "com.samsung.android.kmxservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/KnoxCore/KnoxCore.apk",
+      "bytes": 1997840,
+      "package": "com.samsung.android.knox.containercore",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/KPECore/KPECore.apk",
+      "bytes": 937329,
+      "package": "com.samsung.android.knox.kpecore",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk",
+      "bytes": 5013907,
+      "package": "com.android.wallpaper.livepicker",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/LocalTransport/LocalTransport.apk",
+      "bytes": 37415,
+      "package": "com.android.localtransport",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/ManagedProvisioning/ManagedProvisioning.apk",
+      "bytes": 7869272,
+      "package": "com.android.managedprovisioning",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/MCFDeviceSync/MCFDeviceSync.apk",
+      "bytes": 11987065,
+      "package": "com.samsung.android.mcfds",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/MediaProviderLegacy/MediaProviderLegacy.apk",
+      "bytes": 872574,
+      "package": "com.android.providers.media",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/MFContents/MFContents.apk",
+      "bytes": 344099,
+      "package": "com.samsung.mfcontents",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/MmsService/MmsService.apk",
+      "bytes": 300841,
+      "package": "com.android.mms.service",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/MobileWips/MobileWips.apk",
+      "bytes": 3395484,
+      "package": "com.samsung.android.server.wifi.mobilewips",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/ModemServiceMode/ModemServiceMode.apk",
+      "bytes": 2769797,
+      "package": "com.sec.android.RilServiceModeApp",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/MtpApplication/MtpApplication.apk",
+      "bytes": 876739,
+      "package": "com.samsung.android.mtp",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/MtpService/MtpService.apk",
+      "bytes": 1098511,
+      "package": "com.android.mtp",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/MultiControl/MultiControl.apk",
+      "bytes": 9656072,
+      "package": "com.samsung.android.inputshare",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/MultiSoundSetting/MultiSoundSetting.apk",
+      "bytes": 12130473,
+      "package": "com.samsung.android.setting.multisound",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/MyGalaxyService/MyGalaxyService.apk",
+      "bytes": 787055,
+      "package": "com.mygalaxy.service",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/NetworkDiagnostic/NetworkDiagnostic.apk",
+      "bytes": 9668151,
+      "package": "com.samsung.android.networkdiagnostic",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/NetworkStackGoogle/NetworkStackGoogle-arm64_v8a.apk",
+      "bytes": 432909,
+      "package": "com.google.android.networkstack",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk",
+      "bytes": 1210893,
+      "package": "com.google.android.networkstack",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/NfcNci/NfcNci.apk",
+      "bytes": 4128982,
+      "package": "com.android.nfc",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/NSDSWebApp/NSDSWebApp.apk",
+      "bytes": 676090,
+      "package": "com.sec.vsim.ericssonnsds.webapp",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/NSFusedLocation_v6.0/NSFusedLocation_v6.0.apk",
+      "bytes": 1434659,
+      "package": "com.sec.location.nsflp2",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/OdaService/OdaService.apk",
+      "bytes": 3643412,
+      "package": "com.samsung.oda.service",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/OmaCP/OmaCP.apk",
+      "bytes": 876685,
+      "package": "com.wsomacp",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/OMCAgent5/OMCAgent5.apk",
+      "bytes": 7596584,
+      "package": "com.samsung.android.app.omcagent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/ONS/ONS.apk",
+      "bytes": 107162,
+      "package": "com.android.ons",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/PaymentFramework/PaymentFramework.apk",
+      "bytes": 116107,
+      "package": "com.samsung.android.spayfw",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/PeopleStripe/PeopleStripe.apk",
+      "bytes": 5767527,
+      "package": "com.samsung.android.service.peoplestripe",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/PhoneErrService/PhoneErrService.apk",
+      "bytes": 123742,
+      "package": "com.sec.app.RilErrorNotifier",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/PhoneNumberService/PhoneNumberService.apk",
+      "bytes": 176990,
+      "package": "com.sec.android.app.RilPhoneNumberService",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/PhotoEditor_Full/PhotoEditor_Full.apk",
+      "bytes": 77086661,
+      "package": "com.sec.android.mimage.photoretouching",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/PhotoRemasterService/PhotoRemasterService.apk",
+      "bytes": 81623009,
+      "package": "com.samsung.android.photoremasterservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/PrivacyDashboard/PrivacyDashboard.apk",
+      "bytes": 5671199,
+      "package": "com.samsung.android.privacydashboard",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/ProxyHandler/ProxyHandler.apk",
+      "bytes": 57895,
+      "package": "com.android.proxyhandler",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/Routines/Routines.apk",
+      "bytes": 77861202,
+      "package": "com.samsung.android.app.routines",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/RubinVersion38/RubinVersion38.apk",
+      "bytes": 23074461,
+      "package": "com.samsung.android.rubin.app",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungAccount/SamsungAccount.apk",
+      "bytes": 78792483,
+      "package": "com.osp.app.signin",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungCalendarProvider/SamsungCalendarProvider.apk",
+      "bytes": 661142,
+      "package": "com.android.providers.calendar",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungCamera/SamsungCamera.apk",
+      "bytes": 68582853,
+      "package": "com.sec.android.app.camera",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungContacts/SamsungContacts.apk",
+      "bytes": 51462790,
+      "package": "com.samsung.android.app.contacts",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungContactsProvider/SamsungContactsProvider.apk",
+      "bytes": 5810487,
+      "package": "com.samsung.android.providers.contacts",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungCoreServices-Stub/SamsungCoreServices-Stub.apk",
+      "bytes": 12839,
+      "package": "com.samsung.android.scs",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk",
+      "bytes": 13166139,
+      "package": "com.sec.android.sdhms",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungDialer/SamsungDialer.apk",
+      "bytes": 32016690,
+      "package": "com.samsung.android.dialer",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungExperienceService/SamsungExperienceService.apk",
+      "bytes": 19808973,
+      "package": "com.samsung.android.mobileservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungGallery2018/SamsungGallery2018.apk",
+      "bytes": 59375839,
+      "package": "com.sec.android.gallery3d",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungInCallUI/SamsungInCallUI.apk",
+      "bytes": 32458289,
+      "package": "com.samsung.android.incallui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk",
+      "bytes": 66209612,
+      "package": "com.samsung.android.intellivoiceservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungMagnifier3/SamsungMagnifier3.apk",
+      "bytes": 4413130,
+      "package": "com.sec.android.app.magnifier",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SamsungMessages/SamsungMessages.apk",
+      "bytes": 68370432,
+      "package": "",
+      "home": false,
+      "manifest_ok": false
+    },
+    {
+      "path": "system/system/priv-app/SCPMAgent/SCPMAgent.apk",
+      "bytes": 16418350,
+      "package": "com.samsung.android.scpm",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SDMConfig/SDMConfig.apk",
+      "bytes": 5892153,
+      "package": "com.samsung.android.sdm.config",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SecDownloadProvider/SecDownloadProvider.apk",
+      "bytes": 508945,
+      "package": "com.android.providers.downloads",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SecMediaProvider/SecMediaProvider.apk",
+      "bytes": 2078440,
+      "package": "com.samsung.android.providers.media",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SecSettings/SecSettings.apk",
+      "bytes": 122362494,
+      "package": "com.android.settings",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk",
+      "bytes": 16274081,
+      "package": "com.android.settings.intelligence",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SecSetupWizard_Global/SecSetupWizard_Global.apk",
+      "bytes": 12582014,
+      "package": "com.sec.android.app.SecSetupWizard",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SecTelephonyProvider/SecTelephonyProvider.apk",
+      "bytes": 2099341,
+      "package": "com.android.providers.telephony",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SettingsProvider/SettingsProvider.apk",
+      "bytes": 734634,
+      "package": "com.android.providers.settings",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SHClient/SHClient.apk",
+      "bytes": 2193982,
+      "package": "com.samsung.android.settingshelper",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/Shell/Shell.apk",
+      "bytes": 516442,
+      "package": "com.android.shell",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SKMSAgent/SKMSAgent.apk",
+      "bytes": 968826,
+      "package": "com.skms.android.agent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SOAgent77/SOAgent77.apk",
+      "bytes": 1655559,
+      "package": "com.sec.android.soagent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SPPPushClient/SPPPushClient.apk",
+      "bytes": 3859546,
+      "package": "com.sec.spp.push",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/SVCAgent/SVCAgent.apk",
+      "bytes": 833041,
+      "package": "com.samsung.android.svcagent",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/Telecom/Telecom.apk",
+      "bytes": 9796064,
+      "package": "com.android.server.telecom",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/TelephonyUI/TelephonyUI.apk",
+      "bytes": 67884922,
+      "package": "com.samsung.android.app.telephonyui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/TeleService/TeleService.apk",
+      "bytes": 8302488,
+      "package": "com.android.phone",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk",
+      "bytes": 61522662,
+      "package": "com.sec.android.app.launcher",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk",
+      "bytes": 37415,
+      "package": "com.android.providers.userdictionary",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system/system/priv-app/VpnDialogs/VpnDialogs.apk",
+      "bytes": 337668,
+      "package": "com.android.vpndialogs",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/app/MDMConfig/MDMConfig.apk",
+      "bytes": 33759,
+      "package": "com.mediatek.mdmconfig",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/app/MDMLSample/MDMLSample.apk",
+      "bytes": 119981,
+      "package": "com.mediatek.mdmlsample",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/overlay/smartfaceservice_overlay.apk",
+      "bytes": 12775,
+      "package": "com.samsung.android.smartface.overlay",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/priv-app/ApmService/ApmService.apk",
+      "bytes": 1782959,
+      "package": "com.mediatek.apmonitor",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/priv-app/AvatarPicker/AvatarPicker.apk",
+      "bytes": 3939265,
+      "package": "com.android.avatarpicker",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/priv-app/CarrierConfig/CarrierConfig.apk",
+      "bytes": 464873,
+      "package": "com.android.carrierconfig",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/priv-app/DataChannelService/DataChannelService.apk",
+      "bytes": 111143,
+      "package": "com.mediatek.datachannel.service",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk",
+      "bytes": 540428,
+      "package": "com.google.android.feedback",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk",
+      "bytes": 4387851,
+      "package": "com.google.android.gsf",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/priv-app/MtkGbaService/MtkGbaService.apk",
+      "bytes": 49703,
+      "package": "com.mediatek.gbaservice",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/priv-app/SetupWizard/SetupWizard.apk",
+      "bytes": 17703424,
+      "package": "com.google.android.setupwizard",
+      "home": true,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/priv-app/StorageManager/StorageManager.apk",
+      "bytes": 14615791,
+      "package": "com.android.storagemanager",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/priv-app/SystemUI/SystemUI.apk",
+      "bytes": 93353378,
+      "package": "com.android.systemui",
+      "home": false,
+      "manifest_ok": true
+    },
+    {
+      "path": "system_ext/priv-app/WallpaperCropper/WallpaperCropper.apk",
+      "bytes": 123691,
+      "package": "com.android.wallpapercropper",
+      "home": false,
+      "manifest_ok": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "manifest": "work/config/oat-purge-v1.json",
+  "quarantine": null,
+  "bytes_excluded": 0,
+  "note": "DEBUG ONLY. Removes the precompiled artefacts for services.jar so a patched jar actually runs. ART prefers services.odex over the dex inside the jar, and the .art image is built from it, so a patched jar without this change would be ignored and the patch would look as though it had no effect. With these gone, ART falls back to the jar - slower to start, which is acceptable while bringing the port up. Revert together with whatever patched services.jar, and let the device or the build regenerate the artefacts.",
+  "entries": [
+    {
+      "path": "system/system/framework/oat/arm64/services.odex",
+      "category": "port-debug",
+      "reason": "shadows a patched services.jar",
+      "files": 1,
+      "bytes": 0,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/framework/oat/arm64/services.vdex",
+      "category": "port-debug",
+      "reason": "verified-dex companion of services.odex",
+      "files": 1,
+      "bytes": 0,
+      "status": "moved"
+    },
+    {
+      "path": "system/system/framework/oat/arm64/services.art",
+      "category": "port-debug",
+      "reason": "boot image built from services.odex",
+      "files": 1,
+      "bytes": 0,
+      "status": "moved"
+    }
+  ]
+}

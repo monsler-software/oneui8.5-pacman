@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "purpose": "unlocked boot test retaining Lunaris AVB descriptors",
+  "source": "dist/lunaris_rollback/vbmeta.img",
+  "source_bytes": 8192,
+  "source_sha256": "0aa8dac7e647a21cf6afbd31409d109c05d3edc098fdf34f15a1e6333739ec6b",
+  "output": "dist/diagnostics/vbmeta-lunaris-flags3.img",
+  "output_bytes": 8192,
+  "output_sha256": "f9f1ad7f2cd0b9b2a51b002c1a0570e2ab87d9769c04d74b699be6c3edf8704c",
+  "flags": 3,
+  "changed_byte_offsets": [
+    123
+  ],
+  "descriptors_preserved": true,
+  "signature_expected_to_be_invalid": true,
+  "requires_unlocked_bootloader": true
+}

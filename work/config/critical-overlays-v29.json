@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v29",
+  "debug_only": true,
+  "supersedes": "critical-overlays-v28",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. Unchanged from v26. Revert with v11 before any release image."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "destination": "work/port/system/system/etc/port_kmsg_recorder.sh",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. Replaces dd with cat. dd is the wrong tool for /dev/kmsg: it tries to fill a whole block, so after a short read it asks for the remainder with a smaller buffer each time, and a read of /dev/kmsg returns EINVAL the moment the buffer is smaller than the next record. The block size only moved the boundary - it stopped after 34 records with bs=4096 and after 164 with bs=16384 - and conv=noerror made it worse by retrying the same unreadable record forever, growing the error file to 798 KB. cat writes exactly what it read and never accumulates, so every read gets the full buffer and returns one record, with no padding, leaving the whole 64 MiB for log. O_DIRECT stays gone for the reason found in v26 - Samsung's toybox does not align dd's buffer, so the first write failed with EINVAL - and flushing is done by a sync every second, which costs at most the final second of a boot that ends in a hang."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_sh",
+      "destination": "work/port/system/system/etc/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:portlog_exec:s0",
+      "reason": "DEBUG ONLY. Unchanged from v21."
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/port_sepolicy.cil",
+      "destination": "work/port/product/etc/selinux/product_sepolicy.cil",
+      "reason": "DEBUG ONLY. Unchanged from v21: the portlog domain, now confirmed working - the recorder ran in it. Restore the one-byte original before any release image."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v8.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/debug/build.prop",
+      "destination": "work/port/system/system/build.prop",
+      "reason": "DEBUG ONLY. Sets ro.debuggable=1, ro.adb.secure=0, ro.secure=0 and persist.sys.usb.config=adb so adbd starts unauthenticated. /data was formatted, so there is no persisted usb config and no adb key; without this the device produces no logcat at all, and neither pstore, nt_kmsg nor expdb records a boot that hangs before system_server. Revert before any release image.",
+      "source_sha256": "cc1e70ed6cc21aba80ad73ab30e64ca4dd0bd91f7f161d3e359122ed2155ac87",
+      "destination_sha256": "cc1e70ed6cc21aba80ad73ab30e64ca4dd0bd91f7f161d3e359122ed2155ac87",
+      "backup": "work/quarantine/critical-overlays-v8/system/system/build.prop"
+    }
+  ]
+}

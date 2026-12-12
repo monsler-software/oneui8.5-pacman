@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v21.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. Unchanged from v20: two recorders, the scripted one and its shell-free twin at a 32 MiB offset, plus markers for both service states. Only the policy behind them changes. Revert with v11 before any release image.",
+      "source_sha256": "0e28dfcc089e43ec8978fa835cfee7d1995d6827f5302ebd390df6135d496b81",
+      "destination_sha256": "0e28dfcc089e43ec8978fa835cfee7d1995d6827f5302ebd390df6135d496b81",
+      "backup": "work/quarantine/critical-overlays-v21/system/system/etc/init/hw/init.rc"
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "destination": "work/port/system/system/etc/port_kmsg_recorder.sh",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. Unchanged from v20, including the self-trace into /metadata/port_00f_trace.",
+      "source_sha256": "edf681dc041809f170ed148cfb067bbe2bdea3129e11f195689747efcbc672f1",
+      "destination_sha256": "edf681dc041809f170ed148cfb067bbe2bdea3129e11f195689747efcbc672f1",
+      "backup": null
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_sh",
+      "destination": "work/port/system/system/etc/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:portlog_exec:s0",
+      "reason": "DEBUG ONLY. Unchanged: Samsung's own /system/bin/sh carrying the portlog entrypoint label.",
+      "source_sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f",
+      "destination_sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f",
+      "backup": null
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/port_sepolicy.cil",
+      "destination": "work/port/product/etc/selinux/product_sepolicy.cil",
+      "reason": "DEBUG ONLY. The portlog domain's rights are now written out in full instead of resting on typepermissive. The v20 run produced nothing whatever - no log, no /metadata trace - while init reported both services 'running', which is equally what a fast restart loop looks like six seconds in, and is the exact shape of a domain whose process cannot map libc. So the permissive declaration is treated as unproven and kept only as a backstop: the domain is now granted entry on both candidate labels, read and map over file_type so the linker and the shell can work, read and write on device nodes, create on tmpfs and device so mknod succeeds, write on metadata_file for the breadcrumbs, and CAP_MKNOD and CAP_SYSLOG. Restore the one-byte original before any release image.",
+      "source_sha256": "f8d6cfd13f7f775e677037c091a18a59ee91b83ec0ba1b2d12f609eac602263f",
+      "destination_sha256": "f8d6cfd13f7f775e677037c091a18a59ee91b83ec0ba1b2d12f609eac602263f",
+      "backup": "work/quarantine/critical-overlays-v21/product/etc/selinux/product_sepolicy.cil"
+    }
+  ]
+}

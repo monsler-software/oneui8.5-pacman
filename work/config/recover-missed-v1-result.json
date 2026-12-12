@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "manifest": "work/config/recover-missed-v1.json",
+  "entries": [
+    {
+      "name": "imsservice",
+      "status": "recovered",
+      "files": 4,
+      "bytes": 10318947
+    },
+    {
+      "name": "SamsungMultiConnectivity",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 1308123
+    },
+    {
+      "name": "SamsungPass",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 55069677
+    },
+    {
+      "name": "SamsungPositioning",
+      "status": "recovered",
+      "files": 1,
+      "bytes": 6058771
+    },
+    {
+      "name": "SamsungSmartSuggestions",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 175982250
+    },
+    {
+      "name": "SamsungVideoPlayer",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 15080307
+    },
+    {
+      "name": "SecDownloadProvider",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 527993
+    },
+    {
+      "name": "SecMediaProvider",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 2168044
+    },
+    {
+      "name": "SecMyFiles2020",
+      "status": "recovered",
+      "files": 5,
+      "bytes": 75950617
+    },
+    {
+      "name": "SecNfc",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 4474659
+    },
+    {
+      "name": "SecSettings",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 123459430
+    },
+    {
+      "name": "SecSettingsIntelligence",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 16596905
+    },
+    {
+      "name": "SecSetupWizard_Global",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 12686634
+    },
+    {
+      "name": "SecSoundPicker",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 11030077
+    },
+    {
+      "name": "SecTelephonyProvider",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 2135437
+    },
+    {
+      "name": "SecTrashProvider",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 773647
+    },
+    {
+      "name": "SendHelpMessage",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 6943259
+    },
+    {
+      "name": "SettingsProvider",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 2171902
+    },
+    {
+      "name": "SharedStorageBackup",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 34475
+    },
+    {
+      "name": "ShareLive",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 39723970
+    },
+    {
+      "name": "Shell",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 538002
+    },
+    {
+      "name": "SingleTakeService",
+      "status": "recovered",
+      "files": 1,
+      "bytes": 20521933
+    },
+    {
+      "name": "SmartCallProvider",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 3946465
+    },
+    {
+      "name": "smartfaceservice",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 2324727
+    },
+    {
+      "name": "SmartManager_v5",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 27488015
+    },
+    {
+      "name": "SmartSwitchAssistant",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 68231
+    },
+    {
+      "name": "SmartThingsKit",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 19301748
+    },
+    {
+      "name": "SohService",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 6926016
+    },
+    {
+      "name": "SoundAlive_B2",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 6224168
+    },
+    {
+      "name": "SpriteWallpaper",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 17165434
+    },
+    {
+      "name": "StorageShare",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 5914861
+    },
+    {
+      "name": "StoryService",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 5786106
+    },
+    {
+      "name": "Tag",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 340067
+    },
+    {
+      "name": "TalkbackSE",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 83106663
+    },
+    {
+      "name": "TaskEdgePanel_v3.2",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 2723600
+    },
+    {
+      "name": "Telecom",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 22713908
+    },
+    {
+      "name": "TelephonyUI",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 68849290
+    },
+    {
+      "name": "TeleService",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 8479808
+    },
+    {
+      "name": "ThemeCenter",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 797906
+    },
+    {
+      "name": "ThemeStore",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 27804336
+    },
+    {
+      "name": "TouchWizHome_2017",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 62701866
+    },
+    {
+      "name": "USBSettings",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 93952
+    },
+    {
+      "name": "UserDictionaryProvider",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 55087
+    },
+    {
+      "name": "vexfwk_service",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 18803338
+    },
+    {
+      "name": "VolumeMonitorProvider_B2",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 694787
+    },
+    {
+      "name": "VpnDialogs",
+      "status": "recovered",
+      "files": 3,
+      "bytes": 355864
+    },
+    {
+      "name": "wallpaper-res",
+      "status": "recovered",
+      "files": 1,
+      "bytes": 44944561
+    }
+  ]
+}

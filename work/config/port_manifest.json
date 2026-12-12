@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "strategy": "Samsung system/system_ext/product over untouched Nothing hardware partitions",
+  "source_images": {
+    "system": {
+      "path": "extracted/samsung/partitions/system.img",
+      "bytes": 7413854208,
+      "sha256": "198b62cdb531e0dfba02db942d0f4ad05cdeba5e8fd4adf54efd043dd04632f2"
+    },
+    "system_ext": {
+      "path": "extracted/samsung/partitions/system_ext.img",
+      "bytes": 328847360,
+      "sha256": "75e0a6a37e57ca9cfd0a45cbeb22e146f10a837ae57fcb3558cf610150ab525e"
+    },
+    "product": {
+      "path": "extracted/samsung/partitions/product.img",
+      "bytes": 2022739968,
+      "sha256": "ca8c48f48b54d2b6e55a9ef750109616b1d731e5e22ab1bd78fd4f9e9c22ef14"
+    }
+  },
+  "operations": [
+    {
+      "action": "copy_tree",
+      "source": "extracted/samsung/system",
+      "destination": "work/port/system"
+    },
+    {
+      "action": "copy_tree",
+      "source": "extracted/samsung/system_ext",
+      "destination": "work/port/system_ext"
+    },
+    {
+      "action": "copy_tree",
+      "source": "extracted/samsung/product",
+      "destination": "work/port/product"
+    }
+  ]
+}

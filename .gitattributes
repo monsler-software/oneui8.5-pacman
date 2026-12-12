@@ -1,0 +1,13 @@
+*.py text eol=lf
+*.cpp text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+*.patch -text
+*.jar -text
+*.apex -text
+*.so -text
+# Preserve firmware overlay bytes and recorded hashes across operating systems.
+/work/config/** -text

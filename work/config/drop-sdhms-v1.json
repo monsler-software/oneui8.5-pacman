@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "drop-sdhms-v1",
+  "policy": "Remove the one Samsung component that cannot be stopped at runtime and destroys the system while it runs.",
+  "entries": [
+    {
+      "path": "system/system/priv-app/SamsungDeviceHealthManagerService",
+      "category": "hardware-bound",
+      "reason": "com.sec.android.sdhms crashes about three times a second, 2070 times in a single session, always in the same place: java.lang.NullPointerException: Attempt to get length of null array, in com.sec.android.sdhms.settings.SiopExpression. SIOP is Samsung's thermal-throttling rule engine, and it is reading a thermal configuration that does not exist here. The donor ships no such config in its system partition, so it comes from Samsung's vendor half - which this phone does not have and we do not rebuild. There is nothing to point it at. The damage is not confined to itself: RescueParty counts the loop toward a reboot, and the churn starved SystemUI into 'ANR in com.android.systemui: failed to complete startup', which is what put a black screen over a healthy setup wizard. It also cannot be disabled on the running system - pm disable-user reports success and the package comes back enabled and crashing, because Samsung's own application policy re-enables it. So the image is the only place this can be handled. What is given up: Samsung's device-health analytics, which reports battery and thermal statistics and is not on any boot path. If something turns out to depend on it, restore with debloat.py restore."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v26.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. Unchanged from v23. The vendor boringssl takeover in it is now redundant - v24 emptied the 32-bit ABI list, so the trigger that started those services no longer fires - but it is harmless and documents how the cause was found. Revert with v11 before any release image.",
+      "source_sha256": "173ff458205fd1a394a1e834e334f5199ef23be352b297b0f8f90a3996cc739d",
+      "destination_sha256": "173ff458205fd1a394a1e834e334f5199ef23be352b297b0f8f90a3996cc739d",
+      "backup": "work/quarantine/critical-overlays-v26/system/system/etc/init/hw/init.rc"
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "destination": "work/port/system/system/etc/port_kmsg_recorder.sh",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. The recorder ran for the first time on the v25 boot: it wrote .node and .target, so by-name existed, both guards passed, and it reached the dd. Yet the partition stayed empty and the self-trace came back truncated at '+ id'. Two changes follow from that. dd is no longer exec'd over the shell, so its stderr can be captured to /metadata/port_00c_recorder.dderr along with whether it survived its first three seconds; and every write is followed by sync, because /metadata is f2fs and this boot ends by hanging and being power-cycled, which is not a clean unmount and loses whatever is still in the page cache.",
+      "source_sha256": "71e6ec197170ec56fe763b583b447c34f7bfb7885c53f194abd34116aa146bb2",
+      "destination_sha256": "71e6ec197170ec56fe763b583b447c34f7bfb7885c53f194abd34116aa146bb2",
+      "backup": null
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_sh",
+      "destination": "work/port/system/system/etc/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:portlog_exec:s0",
+      "reason": "DEBUG ONLY. Unchanged from v21.",
+      "source_sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f",
+      "destination_sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f",
+      "backup": null
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/port_sepolicy.cil",
+      "destination": "work/port/product/etc/selinux/product_sepolicy.cil",
+      "reason": "DEBUG ONLY. Unchanged from v21: the portlog domain. Restore the one-byte original before any release image.",
+      "source_sha256": "f8d6cfd13f7f775e677037c091a18a59ee91b83ec0ba1b2d12f609eac602263f",
+      "destination_sha256": "f8d6cfd13f7f775e677037c091a18a59ee91b83ec0ba1b2d12f609eac602263f",
+      "backup": "work/quarantine/critical-overlays-v26/product/etc/selinux/product_sepolicy.cil"
+    }
+  ]
+}

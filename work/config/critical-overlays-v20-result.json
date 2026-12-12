@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v20.json",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. v19 answered the question it was built to answer: init.svc.kmsg_recorder read back as 'running', so the domain, the label and the exec are all fine and the fault is inside the script. Dry-running that script in recovery showed its logic is sound - mknod succeeds, 259:64 really is nt_reserve2, both guards pass - so the failure is environmental and has to be observed rather than reasoned about. This adds a second, shell-free recorder writing straight to the by-name node at a 32 MiB offset, so one boot now gets two independent shots at the log, and records both services' states. Revert with v11 before any release image.",
+      "source_sha256": "0e28dfcc089e43ec8978fa835cfee7d1995d6827f5302ebd390df6135d496b81",
+      "destination_sha256": "0e28dfcc089e43ec8978fa835cfee7d1995d6827f5302ebd390df6135d496b81",
+      "backup": "work/quarantine/critical-overlays-v20/system/system/etc/init/hw/init.rc"
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "destination": "work/port/system/system/etc/port_kmsg_recorder.sh",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. Now traces itself with set -x into /metadata/port_00f_trace. The redirect is attempted rather than declared at the top: if /metadata were unwritable from this domain, a top-level 'exec >' would kill the shell on the redirect itself and destroy the evidence, so it falls back to tmpfs and keeps going. Whatever the trace shows - or its absence shows - ends the guessing.",
+      "source_sha256": "edf681dc041809f170ed148cfb067bbe2bdea3129e11f195689747efcbc672f1",
+      "destination_sha256": "edf681dc041809f170ed148cfb067bbe2bdea3129e11f195689747efcbc672f1",
+      "backup": null
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_sh",
+      "destination": "work/port/system/system/etc/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:portlog_exec:s0",
+      "reason": "DEBUG ONLY. Unchanged: Samsung's own /system/bin/sh carrying the portlog entrypoint label.",
+      "source_sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f",
+      "destination_sha256": "27105efd62ef1cfc1e3b93e04cb62a177f00d5289cc42cd4bd4c82725a03c53f",
+      "backup": null
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/port_sepolicy.cil",
+      "destination": "work/port/product/etc/selinux/product_sepolicy.cil",
+      "reason": "DEBUG ONLY. Unchanged from v19: the portlog domain and init's execute on system_file. Restore the one-byte original before any release image.",
+      "source_sha256": "83ec12d3ff623d1bce7a08b8df7a11c638ff27e4fcbcc60e1cfde0ccf8758d62",
+      "destination_sha256": "83ec12d3ff623d1bce7a08b8df7a11c638ff27e4fcbcc60e1cfde0ccf8758d62",
+      "backup": "work/quarantine/critical-overlays-v20/product/etc/selinux/product_sepolicy.cil"
+    }
+  ]
+}

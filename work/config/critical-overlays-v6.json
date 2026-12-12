@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v6",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-main-trap-v3.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "Trap the first action in Samsung main init.rc to prove whether SELinux setup reaches second-stage init"
+    }
+  ]
+}

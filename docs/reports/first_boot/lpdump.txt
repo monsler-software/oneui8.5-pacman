@@ -1,0 +1,188 @@
+Slot 0:
+Metadata version: 10.2
+Metadata size: 1488 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 3
+Header flags: virtual_ab_device
+Partition table:
+------------------------
+  Name: odm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 80279 linear super 2048
+------------------------
+  Name: odm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: odm_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 679 linear super 83968
+------------------------
+  Name: odm_dlkm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: product_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 1069311 linear super 86016
+------------------------
+  Name: product_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 6471167 linear super 1157120
+------------------------
+  Name: system_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 679 linear super 7628800
+------------------------
+  Name: system_dlkm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_ext_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 642279 linear super 7630848
+------------------------
+  Name: system_ext_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: vendor_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 3453183 linear super 8273920
+------------------------
+  Name: vendor_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: vendor_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 55231 linear super 11728896
+------------------------
+  Name: vendor_dlkm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+Super partition layout:
+------------------------
+super: 2048 .. 82328: odm_a (80280 sectors)
+super: 83968 .. 84648: odm_dlkm_a (680 sectors)
+super: 86016 .. 1155328: product_a (1069312 sectors)
+super: 1157120 .. 7628288: system_a (6471168 sectors)
+super: 7628800 .. 7629480: system_dlkm_a (680 sectors)
+super: 7630848 .. 8273128: system_ext_a (642280 sectors)
+super: 8273920 .. 11727104: vendor_a (3453184 sectors)
+super: 11728896 .. 11784128: vendor_dlkm_a (55232 sectors)
+------------------------
+Block device table:
+------------------------
+  Partition name: super
+  First sector: 2048
+  Size: 9663676416 bytes
+  Flags: none
+------------------------
+Group table:
+------------------------
+  Name: default
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
+  Name: main_a
+  Maximum size: 9661579264 bytes
+  Flags: none
+------------------------
+  Name: main_b
+  Maximum size: 9661579264 bytes
+  Flags: none
+------------------------
+
+Slot 1:
+Metadata version: 10.2
+Metadata size: 1488 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 3
+Header flags: virtual_ab_device
+Partition table:
+------------------------
+  Name: odm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 80279 linear super 2048
+------------------------
+  Name: odm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: odm_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 679 linear super 83968
+------------------------
+  Name: odm_dlkm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: product_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 1069311 linear super 86016
+------------------------
+  Name: product_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 6471167 linear super 1157120
+------------------------
+  Name: system_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 679 linear super 7628800
+09-01 00:18:17.127 17208  7180 F lpdumps.exe: utility.cpp:172 Check failed: slot_number == 0 || slot_number == 1 
+---------------

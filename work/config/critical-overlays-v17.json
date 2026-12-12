@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v17",
+  "debug_only": true,
+  "supersedes": "critical-overlays-v16",
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/init-rawlog.rc",
+      "destination": "work/port/system/system/etc/init/hw/init.rc",
+      "reason": "DEBUG ONLY. As v16, but the recorder is started through /system/etc/port_sh instead of /system/bin/sh. v16 produced no log and, tellingly, not even its own error marker: /system/bin/sh is labelled shell_exec, so init exec'ing it transitions into the shell domain, which may write neither /metadata nor a block device. Every guard in the script failed silently because it could not even report failing. Revert with v11 before any release image."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_kmsg_recorder.sh",
+      "destination": "work/port/system/system/etc/port_kmsg_recorder.sh",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "DEBUG ONLY. The recorder body: makes its own block node (by-name is built by ueventd's cold boot walk, which never finishes here), refuses to write unless the target's first 4 KiB are zero and a full block is readable at 63 MiB, then copies /dev/kmsg with direct 4 KiB writes. Every command is called by absolute path because a service inherits no PATH we chose. Read as data by port_sh, so it needs no exec label of its own."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/port_sh",
+      "destination": "work/port/system/system/etc/port_sh",
+      "mode": "0755",
+      "selabel": "u:object_r:toolbox_exec:s0",
+      "reason": "DEBUG ONLY. A byte-for-byte copy of Samsung's own /system/bin/sh, labelled toolbox_exec rather than shell_exec. That is the whole point of the copy: init has no domain transition on toolbox_exec, so the recorder runs in init's own domain and keeps the rights port_sepolicy.cil grants it. Same binary as the stock shell, so nothing about its behaviour changes."
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/port_sepolicy.cil",
+      "destination": "work/port/product/etc/selinux/product_sepolicy.cil",
+      "reason": "DEBUG ONLY. Replaces the empty product_sepolicy.cil with four rules giving init write and create on block device nodes, which Samsung's policy withholds - it grants init read on dev_type blk_file and nothing more. init compiles this file alongside the platform policy, so it is the smallest possible place for a change of our own, and verify_sepolicy.sh already includes it in the compile check. androidboot.selinux=permissive is not an alternative: it is gated on ALLOW_PERMISSIVE_SELINUX, a compile-time flag that is off in Samsung's user build, so the kernel command line is ignored regardless of ro.debuggable. Restore the one-byte original before any release image."
+    }
+  ]
+}

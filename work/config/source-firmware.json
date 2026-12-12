@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "recorded_on": "2026-12-12",
+  "nothing": {
+    "build": "Pacman_B4.1-260414-2141",
+    "payload_bytes": 4600384906
+  },
+  "samsung": {
+    "model": "SM-A346B",
+    "build": "A346BXXSGFZG4",
+    "csc": "A346BOXMGFZG4"
+  },
+  "original_files": [
+    {
+      "path": "input/nothing/META-INF/com/android/metadata",
+      "bytes": 905
+    },
+    {
+      "path": "input/nothing/META-INF/com/android/metadata.pb",
+      "bytes": 1917
+    },
+    {
+      "path": "input/nothing/META-INF/com/android/otacert",
+      "bytes": 1250
+    },
+    {
+      "path": "input/nothing/apex_info.pb",
+      "bytes": 1172
+    },
+    {
+      "path": "input/nothing/care_map.pb",
+      "bytes": 1099
+    },
+    {
+      "path": "input/nothing/payload.bin",
+      "bytes": 4600384906
+    },
+    {
+      "path": "input/nothing/payload_properties.txt",
+      "bytes": 197
+    },
+    {
+      "path": "input/samsung/AP_A346BXXSGFZG4_A346BXXSGFZG4_MQB112103238_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+      "bytes": 9993799803
+    },
+    {
+      "path": "input/samsung/BL_A346BXXSGFZG4_A346BXXSGFZG4_MQB112103238_REV00_user_low_ship_MULTI_CERT.tar.md5",
+      "bytes": 4669553
+    },
+    {
+      "path": "input/samsung/CP_A346BXXSGFZG4_CP35427311_MQB112103238_REV00_user_low_ship_MULTI_CERT.tar.md5",
+      "bytes": 40652910
+    },
+    {
+      "path": "input/samsung/CSC_OXM_A346BOXMGFZG4_MQB112103238_REV00_user_low_ship_MULTI_CERT.tar.md5",
+      "bytes": 244807784
+    },
+    {
+      "path": "input/samsung/HOME_CSC_OXM_A346BOXMGFZG4_MQB112103238_REV00_user_low_ship_MULTI_CERT.tar.md5",
+      "bytes": 244777069
+    },
+    {
+      "path": "input/samsung/ap/super.img.lz4",
+      "bytes": 7469440827
+    },
+    {
+      "path": "output/apusys.img",
+      "bytes": 1478656
+    },
+    {
+      "path": "output/audio_dsp.img",
+      "bytes": 3735552
+    },
+    {
+      "path": "output/boot.img",
+      "bytes": 67108864
+    },
+    {
+      "path": "output/ccu.img",
+      "bytes": 114688
+    },
+    {
+      "path": "output/connsys_bt.img",
+      "bytes": 757760
+    },
+    {
+      "path": "output/connsys_gnss.img",
+      "bytes": 528384
+    },
+    {
+      "path": "output/connsys_wifi.img",
+      "bytes": 1748992
+    },
+    {
+      "path": "output/dpm.img",
+      "bytes": 331776
+    },
+    {
+      "path": "output/dtbo.img",
+      "bytes": 8388608
+    },
+    {
+      "path": "output/gpueb.img",
+      "bytes": 479232
+    },
+    {
+      "path": "output/gz.img",
+      "bytes": 1699840
+    },
+    {
+      "path": "output/init_boot.img",
+      "bytes": 8388608
+    },
+    {
+      "path": "output/lk.img",
+      "bytes": 2949120
+    },
+    {
+      "path": "output/logo.img",
+      "bytes": 5578752
+    },
+    {
+      "path": "output/mcf_ota.img",
+      "bytes": 29999104
+    },
+    {
+      "path": "output/mcupm.img",
+      "bytes": 655360
+    },
+    {
+      "path": "output/md1img.img",
+      "bytes": 78274560
+    },
+    {
+      "path": "output/mvpu_algo.img",
+      "bytes": 61440
+    },
+    {
+      "path": "output/odm.img",
+      "bytes": 41103360
+    },
+    {
+      "path": "output/odm_dlkm.img",
+      "bytes": 348160
+    },
+    {
+      "path": "output/pi_img.img",
+      "bytes": 86016
+    },
+    {
+      "path": "output/preloader_raw.img",
+      "bytes": 634880
+    },
+    {
+      "path": "output/product.img",
+      "bytes": 2168262656
+    },
+    {
+      "path": "output/scp.img",
+      "bytes": 1290240
+    },
+    {
+      "path": "output/spmfw.img",
+      "bytes": 20480
+    },
+    {
+      "path": "output/sspm.img",
+      "bytes": 946176
+    },
+    {
+      "path": "output/system.img",
+      "bytes": 1157742592
+    },
+    {
+      "path": "output/system_dlkm.img",
+      "bytes": 348160
+    },
+    {
+      "path": "output/system_ext.img",
+      "bytes": 984391680
+    },
+    {
+      "path": "output/tee.img",
+      "bytes": 974848
+    },
+    {
+      "path": "output/vbmeta.img",
+      "bytes": 8192
+    },
+    {
+      "path": "output/vbmeta_system.img",
+      "bytes": 4096
+    },
+    {
+      "path": "output/vbmeta_vendor.img",
+      "bytes": 4096
+    },
+    {
+      "path": "output/vcp.img",
+      "bytes": 1355776
+    },
+    {
+      "path": "output/vendor.img",
+      "bytes": 1768030208
+    },
+    {
+      "path": "output/vendor_boot.img",
+      "bytes": 67108864
+    },
+    {
+      "path": "output/vendor_dlkm.img",
+      "bytes": 28278784
+    },
+    {
+      "path": "extracted/samsung/partitions/odm.img",
+      "bytes": 2191360
+    },
+    {
+      "path": "extracted/samsung/partitions/odm_dlkm.img",
+      "bytes": 348160
+    },
+    {
+      "path": "extracted/samsung/partitions/product.img",
+      "bytes": 2022739968
+    },
+    {
+      "path": "extracted/samsung/partitions/system.img",
+      "bytes": 7413854208
+    },
+    {
+      "path": "extracted/samsung/partitions/system_dlkm.img",
+      "bytes": 11493376
+    },
+    {
+      "path": "extracted/samsung/partitions/system_ext.img",
+      "bytes": 328847360
+    },
+    {
+      "path": "extracted/samsung/partitions/vendor.img",
+      "bytes": 1452605440
+    },
+    {
+      "path": "extracted/samsung/partitions/vendor_dlkm.img",
+      "bytes": 44785664
+    },
+    {
+      "path": "Lunaris-AOSP-Pacman-OFFICIAL-3.12-GMS-2026080917.zip",
+      "bytes": 2758249643
+    },
+    {
+      "path": "OneUI8.5_X678B.zip",
+      "bytes": 5456190296
+    }
+  ],
+  "samsung_partition_hashes": {
+    "system": {
+      "path": "extracted/samsung/partitions/system.img",
+      "bytes": 7413854208,
+      "sha256": "198b62cdb531e0dfba02db942d0f4ad05cdeba5e8fd4adf54efd043dd04632f2"
+    },
+    "system_ext": {
+      "path": "extracted/samsung/partitions/system_ext.img",
+      "bytes": 328847360,
+      "sha256": "75e0a6a37e57ca9cfd0a45cbeb22e146f10a837ae57fcb3558cf610150ab525e"
+    },
+    "product": {
+      "path": "extracted/samsung/partitions/product.img",
+      "bytes": 2022739968,
+      "sha256": "ca8c48f48b54d2b6e55a9ef750109616b1d731e5e22ab1bd78fd4f9e9c22ef14"
+    }
+  }
+}

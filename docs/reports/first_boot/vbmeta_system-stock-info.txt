@@ -1,0 +1,82 @@
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     320 bytes
+Auxiliary Block:          2816 bytes
+Public key (sha1):        c5c2e003b401da0122c56695de46c89974795e80
+Algorithm:                SHA256_RSA2048
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.3.0'
+Descriptors:
+    Prop: com.android.build.product.os_version -> '16'
+    Prop: com.android.build.product.fingerprint -> 'alps/sys_mssi_64_ww_armv82/mssi_64_ww_armv82:16/BP2A.250605.031.A3/2604142141:user/release-keys'
+    Prop: com.android.build.product.security_patch -> '2026-04-01'
+    Prop: com.android.build.system.os_version -> '16'
+    Prop: com.android.build.system.fingerprint -> 'alps/sys_mssi_64_ww_armv82/mssi_64_ww_armv82:16/BP2A.250605.031.A3/2604142141:user/release-keys'
+    Prop: com.android.build.system.security_patch -> '2026-04-01'
+    Prop: com.android.build.system_dlkm.os_version -> '13'
+    Prop: com.android.build.system_dlkm.fingerprint -> 'alps/hal_mgvi_64_armv82/mgvi_64_armv82:13/TP1A.220624.014/2604142141:user/release-keys'
+    Prop: com.android.build.system_ext.os_version -> '16'
+    Prop: com.android.build.system_ext.fingerprint -> 'alps/sys_mssi_64_ww_armv82/mssi_64_ww_armv82:16/BP2A.250605.031.A3/2604142141:user/release-keys'
+    Prop: com.android.build.system_ext.security_patch -> '2026-04-01'
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            2127577088 bytes
+      Tree Offset:           2127577088
+      Tree Size:             16760832 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            2144337920
+      FEC size:              16957440 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        product
+      Salt:                  8f4b4ac252efeda25df1b3352f8f357d8b4b0a07cfae6072da779ac1ca63af6f
+      Root Digest:           e1a600f82e8464448958a3dce05d494c6c88ff8c1eecdb6186c66b20fd5eee98
+      Flags:                 0
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            1135972352 bytes
+      Tree Offset:           1135972352
+      Tree Size:             8949760 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            1144922112
+      FEC size:              9052160 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        system
+      Salt:                  8f4b4ac252efeda25df1b3352f8f357d8b4b0a07cfae6072da779ac1ca63af6f
+      Root Digest:           47b938282c425f8ae1313c8018d9597ee76efee6c81c4e6a2ceb1e01cbe432f3
+      Flags:                 0
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            4096 bytes
+      Tree Offset:           4096
+      Tree Size:             0 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            4096
+      FEC size:              8192 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        system_dlkm
+      Salt:                  70cb3c931578a262b3b53240b8ebc8dc594bfa8a6c71a854c93e52e690cb876f
+      Root Digest:           dcd50f4872a30c96bfbde58ec21d983eda7d14268f37020fff6d77848dc82b52
+      Flags:                 0
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            965877760 bytes
+      Tree Offset:           965877760
+      Tree Size:             7614464 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            973492224
+      FEC size:              7700480 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        system_ext
+      Salt:                  8f4b4ac252efeda25df1b3352f8f357d8b4b0a07cfae6072da779ac1ca63af6f
+      Root Digest:           6bde68c049632c560f9d3034284efadaad3dab4be17da10ddb80169e6db88d87
+      Flags:                 0

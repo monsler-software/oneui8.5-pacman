@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "source": "Lunaris AOSP Pacman 3.12 GMS 2026080917 full OTA payload",
+  "output": "dist/lunaris_rollback/super-lunaris.img",
+  "sparse_bytes": 5175894080,
+  "expanded_bytes": 9663676416,
+  "sha256": "1b122e0baffa22325cc6504bf3eab9a2d0ba419c187f23b9d74e5f73e7b129e6",
+  "metadata_size": 65536,
+  "metadata_slots": 3,
+  "virtual_ab": true,
+  "groups": {
+    "nothing_dynamic_partitions_a": 9659482112,
+    "nothing_dynamic_partitions_b": 9659482112
+  },
+  "payload_bytes": 5207179264,
+  "free_bytes_in_active_group": 4452302848,
+  "dynamic_images": {
+    "system": {
+      "path": "dist/lunaris_rollback/system.img",
+      "bytes": 868597760,
+      "sha256": "2844be5f230edac303150b340c3e105c77cd949171816ba6168f2bc51169a00f"
+    },
+    "product": {
+      "path": "dist/lunaris_rollback/product.img",
+      "bytes": 2394333184,
+      "sha256": "47aec2f8842dd73cd7f913373c5429ea818b51607392c5f0c21e19a02b9ccf02"
+    },
+    "system_ext": {
+      "path": "dist/lunaris_rollback/system_ext.img",
+      "bytes": 1247711232,
+      "sha256": "63d14534ce24cf1cc3399ed2c16a91b402f2dce5ba9ae22c00c8a6563734facb"
+    },
+    "vendor": {
+      "path": "dist/lunaris_rollback/vendor.img",
+      "bytes": 673837056,
+      "sha256": "83d59b5cf5f3ac5e757b810d3adca66c71e93ca1f4eccf8a9c383fbdff81f880"
+    },
+    "odm": {
+      "path": "dist/lunaris_rollback/odm.img",
+      "bytes": 643072,
+      "sha256": "3cb2be3b80821af66aeffc36bd9ea69ea7919b48e8a31d3f8ff51e1beb722fb6"
+    },
+    "system_dlkm": {
+      "path": "dist/lunaris_rollback/system_dlkm.img",
+      "bytes": 348160,
+      "sha256": "1a5552bf835032b16049395300cfbd8b1499b437ba2f822ef3125ea695eb2dd8"
+    },
+    "vendor_dlkm": {
+      "path": "dist/lunaris_rollback/vendor_dlkm.img",
+      "bytes": 21360640,
+      "sha256": "9b977e4a884dc6c5219cbdbd67e372d70644b0354ced37049fbe2a727a338cec"
+    },
+    "odm_dlkm": {
+      "path": "dist/lunaris_rollback/odm_dlkm.img",
+      "bytes": 348160,
+      "sha256": "dbc35efa9654952a3458decb64dfa174704ab2962d5676c649d1849c7a37c957"
+    }
+  },
+  "standalone_images": {
+    "boot": {
+      "path": "dist/lunaris_rollback/boot.img",
+      "bytes": 67108864,
+      "sha256": "95079e854856ee332e0256ced51634264ff1212f9a38d13b0578468706c447a4"
+    },
+    "init_boot": {
+      "path": "dist/lunaris_rollback/init_boot.img",
+      "bytes": 8388608,
+      "sha256": "45f849d8bd1147649063c4370334ae8611b92bf9dfcb3779a462348cefe0d803"
+    },
+    "vendor_boot": {
+      "path": "dist/lunaris_rollback/vendor_boot.img",
+      "bytes": 67108864,
+      "sha256": "8b4776539e90ee2db7bfed89d077062238caa53267e06ed932f4535f78dc8d8a"
+    },
+    "dtbo": {
+      "path": "dist/lunaris_rollback/dtbo.img",
+      "bytes": 8388608,
+      "sha256": "a15dc62e9f0b5becd0ce26bdf582e7a7a1777d9d669b13db9bae9709aed1f112"
+    },
+    "vbmeta": {
+      "path": "dist/lunaris_rollback/vbmeta.img",
+      "bytes": 8192,
+      "sha256": "0aa8dac7e647a21cf6afbd31409d109c05d3edc098fdf34f15a1e6333739ec6b"
+    },
+    "vbmeta_system": {
+      "path": "dist/lunaris_rollback/vbmeta_system.img",
+      "bytes": 4096,
+      "sha256": "df1e30d13fbe51c9923b1bec733f63248ca7531afd6090c8d8665693f220dca7"
+    },
+    "vbmeta_vendor": {
+      "path": "dist/lunaris_rollback/vbmeta_vendor.img",
+      "bytes": 4096,
+      "sha256": "eb4e9d2a0b1f53a2677dbc6ea704d24c1b7c2d8f94914a81c262f2eed0d715ae"
+    }
+  },
+  "roundtrip_verification": {
+    "system": {
+      "source_sha256": "2844be5f230edac303150b340c3e105c77cd949171816ba6168f2bc51169a00f",
+      "extracted_sha256": "2844be5f230edac303150b340c3e105c77cd949171816ba6168f2bc51169a00f",
+      "match": true
+    },
+    "product": {
+      "source_sha256": "47aec2f8842dd73cd7f913373c5429ea818b51607392c5f0c21e19a02b9ccf02",
+      "extracted_sha256": "47aec2f8842dd73cd7f913373c5429ea818b51607392c5f0c21e19a02b9ccf02",
+      "match": true
+    },
+    "system_ext": {
+      "source_sha256": "63d14534ce24cf1cc3399ed2c16a91b402f2dce5ba9ae22c00c8a6563734facb",
+      "extracted_sha256": "63d14534ce24cf1cc3399ed2c16a91b402f2dce5ba9ae22c00c8a6563734facb",
+      "match": true
+    },
+    "vendor": {
+      "source_sha256": "83d59b5cf5f3ac5e757b810d3adca66c71e93ca1f4eccf8a9c383fbdff81f880",
+      "extracted_sha256": "83d59b5cf5f3ac5e757b810d3adca66c71e93ca1f4eccf8a9c383fbdff81f880",
+      "match": true
+    },
+    "odm": {
+      "source_sha256": "3cb2be3b80821af66aeffc36bd9ea69ea7919b48e8a31d3f8ff51e1beb722fb6",
+      "extracted_sha256": "3cb2be3b80821af66aeffc36bd9ea69ea7919b48e8a31d3f8ff51e1beb722fb6",
+      "match": true
+    },
+    "system_dlkm": {
+      "source_sha256": "1a5552bf835032b16049395300cfbd8b1499b437ba2f822ef3125ea695eb2dd8",
+      "extracted_sha256": "1a5552bf835032b16049395300cfbd8b1499b437ba2f822ef3125ea695eb2dd8",
+      "match": true
+    },
+    "vendor_dlkm": {
+      "source_sha256": "9b977e4a884dc6c5219cbdbd67e372d70644b0354ced37049fbe2a727a338cec",
+      "extracted_sha256": "9b977e4a884dc6c5219cbdbd67e372d70644b0354ced37049fbe2a727a338cec",
+      "match": true
+    },
+    "odm_dlkm": {
+      "source_sha256": "dbc35efa9654952a3458decb64dfa174704ab2962d5676c649d1849c7a37c957",
+      "extracted_sha256": "dbc35efa9654952a3458decb64dfa174704ab2962d5676c649d1849c7a37c957",
+      "match": true
+    }
+  },
+  "lpdump": {
+    "partitions": [
+      {
+        "name": "system_a",
+        "group_name": "nothing_dynamic_partitions_a",
+        "is_dynamic": true,
+        "size": "868597760"
+      },
+      {
+        "name": "product_a",
+        "group_name": "nothing_dynamic_partitions_a",
+        "is_dynamic": true,
+        "size": "2394333184"
+      },
+      {
+        "name": "system_ext_a",
+        "group_name": "nothing_dynamic_partitions_a",
+        "is_dynamic": true,
+        "size": "1247711232"
+      },
+      {
+        "name": "vendor_a",
+        "group_name": "nothing_dynamic_partitions_a",
+        "is_dynamic": true,
+        "size": "673837056"
+      },
+      {
+        "name": "odm_a",
+        "group_name": "nothing_dynamic_partitions_a",
+        "is_dynamic": true,
+        "size": "643072"
+      },
+      {
+        "name": "system_dlkm_a",
+        "group_name": "nothing_dynamic_partitions_a",
+        "is_dynamic": true,
+        "size": "348160"
+      },
+      {
+        "name": "vendor_dlkm_a",
+        "group_name": "nothing_dynamic_partitions_a",
+        "is_dynamic": true,
+        "size": "21360640"
+      },
+      {
+        "name": "odm_dlkm_a",
+        "group_name": "nothing_dynamic_partitions_a",
+        "is_dynamic": true,
+        "size": "348160"
+      },
+      {
+        "name": "system_b",
+        "group_name": "nothing_dynamic_partitions_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "product_b",
+        "group_name": "nothing_dynamic_partitions_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "system_ext_b",
+        "group_name": "nothing_dynamic_partitions_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "vendor_b",
+        "group_name": "nothing_dynamic_partitions_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "odm_b",
+        "group_name": "nothing_dynamic_partitions_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "system_dlkm_b",
+        "group_name": "nothing_dynamic_partitions_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "vendor_dlkm_b",
+        "group_name": "nothing_dynamic_partitions_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "odm_dlkm_b",
+        "group_name": "nothing_dynamic_partitions_b",
+        "is_dynamic": true
+      }
+    ],
+    "groups": [
+      {
+        "name": "default"
+      },
+      {
+        "name": "nothing_dynamic_partitions_a",
+        "maximum_size": "9659482112"
+      },
+      {
+        "name": "nothing_dynamic_partitions_b",
+        "maximum_size": "9659482112"
+      }
+    ],
+    "block_devices": [
+      {
+        "name": "super",
+        "size": "9663676416",
+        "block_size": "4096",
+        "alignment": "1048576"
+      }
+    ],
+    "super_device": {
+      "name": "super",
+      "used_size": "5207179264",
+      "total_size": "9663676416"
+    }
+  }
+}

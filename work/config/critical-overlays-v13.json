@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v13",
+  "debug_only": true,
+  "operations": [
+    {
+      "action": "replace_file",
+      "source": "work/config/ueventd-nothing",
+      "destination": "work/port/system/system/bin/init",
+      "mode": "0755",
+      "selabel": "u:object_r:init_exec:s0",
+      "reason": "DEBUG ONLY. Run Nothing's init binary as second-stage init instead of Samsung's. init dies with a LOG(FATAL) after every on early-init action has run and with the coldboot wait already satisfied, but before the first command of on init - and every AOSP builtin in that window is ruled out: the coldboot property reads back true, and both mmap_rnd_bits values the kernel needs are accepted (the build is 64-bit only anyway, so the compat requirement does not even apply). Samsung's init is 7.0 MB against Nothing's 2.7 MB and carries proprietary subsystems that manipulate the super partition and userdata directly - DDP (ddp_resize_dyndata_if_necessary, check_super_used_size, ResizeRevPartition), PDP backup/restore, VLU, OMC and FFU - all of which assume Samsung's partition layout, not Nothing's. Swapping the binary removes that whole layer at once. The two binaries were verified to share the same stage ABI, and Nothing's init will skip Samsung's unknown rc builtins (ffu, pdp_bnr, omc_update, vlu_check) with a parse error, which is not fatal. If the boot then reaches on init, the fault is in Samsung's init extensions; if it dies identically, it is not."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/init-samsung",
+      "destination": "work/port/system/system/bin/ueventd",
+      "mode": "0755",
+      "selabel": "u:object_r:init_exec:s0",
+      "reason": "Keep the ueventd role on Samsung's binary so this experiment moves exactly one variable. /system/bin/ueventd is normally a 4-byte symlink to /system/bin/init, so replacing init alone would silently change ueventd too - and that is the change experiment 9 (critical-overlays-v12) proved to be a regression: with Nothing's binary in the ueventd role the boot died earlier, inside init.rc's own on early-init, and hung far longer. Writing Samsung's init here as a real file pins ueventd to the binary that is known to get through the cold boot walk far enough for apexd-bootstrap, while only the second stage changes."
+    }
+  ]
+}

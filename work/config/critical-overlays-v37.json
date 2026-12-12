@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "critical-overlays-v37",
+  "debug_only": false,
+  "operations": [
+    {
+      "action": "add_file",
+      "source": "work/config/seh_health_stub",
+      "destination": "work/port/system_ext/bin/hw/seh_health_stub",
+      "mode": "0755",
+      "selabel": "u:object_r:sehhealth_exec:s0",
+      "reason": "A stand-in for Samsung's vendor.samsung.hardware.health.ISehHealth. BatteryService asks for that interface while starting; Nothing's vendor implements AOSP's android.hardware.health but not Samsung's extension of it, so the Java proxy comes back null and the first call takes system_server down, restarting zygote and the boot with it. This registers a binder under that name and answers every call with an empty success. It is deliberately not an implementation - there is no Samsung health HAL underneath to forward to, and battery data still comes from the AOSP health HAL exactly as before. What it removes is the crash. Built with NDK r27 for arm64; the interface was recovered from the donor's own vendor.samsung.hardware.health-V1-ndk.so, whose exported symbols name the descriptor and the four methods registerCallback, unregisterCallback, update and sehWriteEnableToParam. Registering a service is a platform API rather than an NDK one, so the five entry points are declared by hand and linked against the device's libbinder_ndk.so; the C++ runtime is linked statically because the device has libc++.so and not the NDK's libc++_shared.so. This is the approach that generalises: every other missing Samsung HAL can be answered the same way, unlike a framework patch."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/seh_health_stub.rc",
+      "destination": "work/port/system_ext/etc/init/seh_health_stub.rc",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "Starts the stand-in as class early_hal. It needs only servicemanager, which is up in 'on init', and it must be registered before system_server asks for it - early_hal starts in on late-fs, well ahead of zygote and BatteryService."
+    },
+    {
+      "action": "add_file",
+      "source": "work/config/seh_health_stub.xml",
+      "destination": "work/port/system_ext/etc/vintf/manifest/seh_health_stub.xml",
+      "mode": "0644",
+      "selabel": "u:object_r:system_file:s0",
+      "reason": "Declares the interface so lookups that go through waitForDeclaredService can find it. type=framework rather than device because this lives in system_ext; the vendor.samsung.* name only reflects who defined the interface, not which partition serves it."
+    },
+    {
+      "action": "replace_file",
+      "source": "work/config/port_sepolicy.cil",
+      "destination": "work/port/product/etc/selinux/product_sepolicy.cil",
+      "reason": "Adds the sehhealth domain alongside portlog and the socket rule. The domain itself is permissive, since the stub's own needs are not interesting, but the rules for system_server are not optional: it runs enforcing, and without an explicit grant it could neither find a service labelled default_android_service nor call into a domain it has never heard of - the stub would be registered and invisible. Restore the one-byte original before any release image, keeping whichever of these rules a release still needs."
+    }
+  ]
+}

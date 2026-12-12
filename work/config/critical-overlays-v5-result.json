@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "manifest": "work/config/critical-overlays-v5.json",
+  "operations": [
+    {
+      "action": "add_file",
+      "source": "work/config/port_diag.rc",
+      "destination": "work/port/system/system/etc/init/port_diag.rc",
+      "reason": "Persist exact second-stage init progress and userspace reboot requests to the preserved Nothing nt_log partition",
+      "source_sha256": "5f0e654f2793203714fe614e31e845830603363c24ca02113adf70d412e3db23",
+      "destination_sha256": "5f0e654f2793203714fe614e31e845830603363c24ca02113adf70d412e3db23",
+      "backup": null
+    }
+  ]
+}

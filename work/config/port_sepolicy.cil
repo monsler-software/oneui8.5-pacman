@@ -1,0 +1,748 @@
+; DEBUG ONLY -- a domain for the port bring-up kernel log recorder.
+;
+; Replaces the empty product_sepolicy.cil. init compiles this file alongside
+; the platform policy, so it is the smallest place to put a change of our own:
+; the 3 MB plat_sepolicy.cil stays untouched and this file is obviously ours.
+;
+; Why a whole domain. The recorder copies /dev/kmsg to a raw partition so that a
+; failure which kills init still leaves its own text behind. Samsung's policy
+; will not have it:
+;
+;   (allow init toolbox_exec (file (read getattr map execute open)))
+;   (allow init dev_type     (blk_file (ioctl read getattr lock map open ...)))
+;
+; -- read on block devices, never write, and not one execute_no_trans anywhere
+; for init, so every service must transition into a domain built for it.
+; Pointing a service at /system/bin/sh does run, but shell_exec transitions into
+; the shell domain, which may write neither /metadata nor a block device.
+;
+; androidboot.selinux=permissive is not an alternative. It is gated on
+; ALLOW_PERMISSIVE_SELINUX, a compile-time flag that is off in Samsung's user
+; build, so the kernel command line is ignored no matter what build.prop says.
+;
+; The rules below are written out in full rather than leaning on typepermissive.
+; A run with only the permissive declaration produced nothing at all: no log, no
+; /metadata trace, and both services reported "running", which is also what a
+; fast restart loop looks like six seconds in. That is exactly the shape of a
+; domain whose process cannot even map libc. The permissive line is kept as a
+; backstop, but nothing depends on it any more.
+;
+; Scope: one domain, entered only from files we add ourselves. Nothing else in
+; the system gains anything.
+;
+; Remove together with the overlay that installed the recorder.
+
+(type portlog)
+(roletype object_r portlog)
+(typeattributeset domain (portlog))
+(typeattributeset coredomain (portlog))
+(typepermissive portlog)
+
+(type portlog_exec)
+(roletype object_r portlog_exec)
+(typeattributeset file_type (portlog_exec))
+(typeattributeset exec_type (portlog_exec))
+
+; init's side: find the program, transition, and manage the service.
+(typetransition init portlog_exec process portlog)
+(allow init portlog_exec (file (read getattr map execute open)))
+(allow init portlog (process (transition siginh rlimitinh noatsecure sigkill signal sigstop)))
+(allow init system_file (file (execute)))
+
+; Entry. Written against both attributes because the label that actually
+; reached the image cannot be verified from this workstation: WSL drops
+; security.* on extraction, for Samsung's own files as much as ours, and
+; dump.erofs will not print xattr values.
+(allow portlog portlog_exec (file (read getattr map open execute execute_no_trans entrypoint)))
+(allow portlog exec_type (file (read getattr map open execute execute_no_trans entrypoint)))
+
+; Run. The linker has to map libc and the rest out of /system/lib64, and the
+; shell has to read its script; both are file_type.
+(allow portlog file_type (dir (search getattr open read)))
+(allow portlog file_type (file (read getattr open map execute execute_no_trans entrypoint)))
+(allow portlog file_type (lnk_file (read getattr open)))
+
+; The log itself: read /dev/kmsg, create the block node, write the partition.
+(allow portlog dev_type (chr_file (ioctl read write open getattr)))
+(allow portlog dev_type (blk_file (ioctl read write open getattr setattr)))
+(allow portlog device (dir (search write add_name remove_name)))
+(allow portlog device (blk_file (create open read write getattr setattr unlink)))
+(allow portlog tmpfs (dir (search write add_name remove_name)))
+(allow portlog tmpfs (blk_file (create open read write getattr setattr unlink)))
+(allow portlog tmpfs (file (create open read write getattr)))
+
+; The breadcrumbs and the trace.
+(allow portlog metadata_file (dir (search write add_name remove_name)))
+(allow portlog metadata_file (file (create open read write append getattr setattr unlink)))
+
+; mknod needs the capability; reading /dev/kmsg needs syslog when the kernel
+; restricts it; the rest keeps root from tripping over ownership.
+(allow portlog self (capability (mknod dac_override dac_read_search fowner chown fsetid)))
+; CAP_SYSLOG lives in capability2, not capability; the gate caught that.
+(allow portlog self (capability2 (syslog)))
+
+; Inherited from init.
+(allow portlog init (fd (use)))
+(allow portlog init (process (sigchld)))
+
+; ---------------------------------------------------------------------------
+; A domain for the donor's health HAL, running out of /system.
+;
+; The binary is Samsung's, transplanted because their framework reaches
+; ISehHealth through getExtension() on the AOSP health binder rather than by
+; service name, and only their implementation attaches that extension.
+;
+; Labelling it hal_health_default_exec - the type its own vendor_file_contexts
+; uses - put it in hal_health_default, and it then could not start at all:
+;
+;   CANNOT LINK EXECUTABLE ".../vendor.samsung.hardware.health-service":
+;       library "android.hardware.health-V3-ndk.so" not found
+;
+; The library was verified present in the image every time, at /system_ext/lib64,
+; then /system/lib64, and moving the binary between /system_ext/bin/hw,
+; /system/bin/hw and /system/bin changed nothing. No avc denial appeared either,
+; which is the tell: Treble forbids a vendor HAL domain from reading system
+; libraries and AOSP dontaudits exactly that, so the open fails silently and the
+; linker reports the library as missing.
+;
+; So the fix is the domain, not the path. This one is permissive and coredomain,
+; which may read /system/lib64. A release image should instead put the binary in
+; /vendor where a vendor HAL belongs, and keep the stock domain.
+
+(type porthealth)
+(roletype object_r porthealth)
+(typeattributeset domain (porthealth))
+(typeattributeset coredomain (porthealth))
+(typepermissive porthealth)
+
+(type porthealth_exec)
+(roletype object_r porthealth_exec)
+(typeattributeset file_type (porthealth_exec))
+(typeattributeset exec_type (porthealth_exec))
+(typeattributeset system_file_type (porthealth_exec))
+
+(typetransition init porthealth_exec process porthealth)
+(allow init porthealth_exec (file (read getattr map execute open)))
+(allow init porthealth (process (transition siginh rlimitinh noatsecure sigkill signal sigstop)))
+(allow porthealth porthealth_exec (file (read getattr map open execute execute_no_trans entrypoint)))
+
+; Its own needs: libraries out of /system, and the battery under sysfs.
+(allow porthealth file_type (dir (search getattr open read)))
+(allow porthealth file_type (file (read getattr open map execute)))
+(allow porthealth file_type (lnk_file (read getattr open)))
+(allow porthealth sysfs_type (dir (search getattr open read)))
+(allow porthealth sysfs_type (file (read getattr open)))
+(allow porthealth sysfs_type (lnk_file (read getattr)))
+; Both of these live in capability2, not capability; the gate caught that.
+(allow porthealth self (capability2 (wake_alarm block_suspend)))
+
+; Registering android.hardware.health.IHealth/default.
+(allow porthealth servicemanager (binder (call transfer)))
+(allow servicemanager porthealth (binder (call transfer)))
+(allow servicemanager porthealth (dir (search)))
+(allow servicemanager porthealth (file (read open getattr)))
+(allow servicemanager porthealth (process (getattr)))
+(allow porthealth hal_health_service (service_manager (add find)))
+
+; The enforcing half: whoever calls health must be allowed to reach this domain.
+(allow system_server porthealth (binder (call transfer)))
+(allow porthealth system_server (binder (call transfer)))
+
+; ---------------------------------------------------------------------------
+; A domain for the donor's vibrator HAL, running out of /system.
+;
+; Same mechanism as porthealth, and the same reason for a domain of our own.
+; This one is not a stall but a hard stop: system_server died with SIGSEGV on
+; its main thread, 33 frames deep, every eight seconds -- 32 times in the run
+; that was mistaken for a hang.
+;
+;   #00 libvibratorservice.so (AidlHalWrapper::supportsHapticEngine()+60)
+;   #02 libandroid_servers.so (vibratorSupportsHapticEngine)
+;   #09 services.jar VibratorManagerService.<init>
+;   #17 services.jar SystemServer.startOtherServices
+;
+; The disassembly leaves nothing to interpret:
+;
+;   bl   getSehHal()
+;   ldr  x0, [sp, #0x8]
+;   ldr  x8, [x0]          <- fault, vtable load off a null pointer
+;
+; getSehHal() is AIBinder_getExtension on the AOSP vibrator binder wrapped in
+; ISehVibrator::fromBinder, and the result is dereferenced with no null check
+; at all. Nothing's android.hardware.vibrator-service.mediatek attaches no
+; extension, so this crash is unconditional and there is nothing to configure
+; around it.
+;
+; Samsung's own HAL sets that extension - AIBinder_setExtension is in its
+; strings, next to "Check failed: STATUS_OK == AIBinder_setExtension(...)" -
+; and it declares exactly the two names Nothing's declares, IVibrator/default
+; and IVibratorManager/default, at the same version 2. So it drops in.
+;
+; It reads /sys/class/timed_output/vibrator and /sys/class/leds/vibrator, which
+; this hardware does not have. Those reads will fail and the motor will not
+; work; that is a cosmetic loss next to a boot, and a real vibrator means
+; teaching this HAL Nothing's own driver later.
+
+(type portvibrator)
+(roletype object_r portvibrator)
+(typeattributeset domain (portvibrator))
+(typeattributeset coredomain (portvibrator))
+(typepermissive portvibrator)
+
+(type portvibrator_exec)
+(roletype object_r portvibrator_exec)
+(typeattributeset file_type (portvibrator_exec))
+(typeattributeset exec_type (portvibrator_exec))
+(typeattributeset system_file_type (portvibrator_exec))
+
+(typetransition init portvibrator_exec process portvibrator)
+(allow init portvibrator_exec (file (read getattr map execute open)))
+(allow init portvibrator (process (transition siginh rlimitinh noatsecure sigkill signal sigstop)))
+(allow portvibrator portvibrator_exec (file (read getattr map open execute execute_no_trans entrypoint)))
+
+; Libraries out of /system, and the motor nodes under sysfs.
+(allow portvibrator file_type (dir (search getattr open read)))
+(allow portvibrator file_type (file (read getattr open map execute)))
+(allow portvibrator file_type (lnk_file (read getattr open)))
+(allow portvibrator sysfs_type (dir (search getattr open read)))
+(allow portvibrator sysfs_type (file (read write getattr open)))
+(allow portvibrator sysfs_type (lnk_file (read getattr)))
+; It scans /dev/input looking for a force-feedback device.
+(allow portvibrator device (dir (search read open getattr)))
+(allow portvibrator input_device (dir (search read open getattr)))
+(allow portvibrator input_device (chr_file (read write open getattr ioctl)))
+
+; Registering IVibrator/default and IVibratorManager/default.
+(allow portvibrator servicemanager (binder (call transfer)))
+(allow servicemanager portvibrator (binder (call transfer)))
+(allow servicemanager portvibrator (dir (search)))
+(allow servicemanager portvibrator (file (read open getattr)))
+(allow servicemanager portvibrator (process (getattr)))
+(allow portvibrator hal_vibrator_service (service_manager (add find)))
+
+; The enforcing half, exactly as for porthealth.
+(allow system_server portvibrator (binder (call transfer)))
+(allow portvibrator system_server (binder (call transfer)))
+
+; ---------------------------------------------------------------------------
+; A domain for the ISehHealth stand-in.
+;
+; Samsung's BatteryService asks for vendor.samsung.hardware.health.ISehHealth
+; while starting. Nothing's vendor implements AOSP's android.hardware.health but
+; not Samsung's extension, so the proxy comes back null and system_server dies
+; on the first call, taking zygote and the boot with it. seh_health_stub answers
+; that interface and nothing else.
+;
+; The domain is permissive, like portlog, because the stub's own needs are not
+; interesting. What is NOT optional are the rules for system_server: it runs
+; enforcing, so without an explicit grant it could neither find the service nor
+; call into a domain it has never heard of, and the stub would be invisible.
+;
+; The service name has no service_contexts entry, so servicemanager labels it
+; default_android_service - the same fallback seen in the log for Samsung's
+; other private services. A release image should give it a type of its own.
+
+(type sehhealth)
+(roletype object_r sehhealth)
+(typeattributeset domain (sehhealth))
+(typeattributeset coredomain (sehhealth))
+(typepermissive sehhealth)
+
+(type sehhealth_exec)
+(roletype object_r sehhealth_exec)
+(typeattributeset file_type (sehhealth_exec))
+(typeattributeset exec_type (sehhealth_exec))
+(typeattributeset system_file_type (sehhealth_exec))
+
+(typetransition init sehhealth_exec process sehhealth)
+(allow init sehhealth_exec (file (read getattr map execute open)))
+(allow init sehhealth (process (transition siginh rlimitinh noatsecure sigkill signal sigstop)))
+(allow sehhealth sehhealth_exec (file (read getattr map open execute execute_no_trans entrypoint)))
+(allow sehhealth file_type (dir (search getattr open read)))
+(allow sehhealth file_type (file (read getattr open map execute)))
+(allow sehhealth file_type (lnk_file (read getattr open)))
+
+; Registering with servicemanager.
+(allow sehhealth servicemanager (binder (call transfer)))
+(allow sehhealth default_android_service (service_manager (add find)))
+(allow servicemanager sehhealth (binder (call transfer)))
+(allow servicemanager sehhealth (dir (search)))
+(allow servicemanager sehhealth (file (read open getattr)))
+(allow servicemanager sehhealth (process (getattr)))
+
+; The half that actually matters: system_server is enforcing.
+(allow system_server default_android_service (service_manager (find)))
+(allow system_server sehhealth (binder (call transfer)))
+(allow sehhealth system_server (binder (call transfer)))
+
+; ---------------------------------------------------------------------------
+; Let system_server set the donor's vendor properties.
+;
+; Samsung's Wi-Fi code sets a vendor property while bringing up client mode:
+;
+;   SemWifiApChipInfo.checkWifiSharingAndPowerSave
+;     SystemProperties.set("vendor.wifi.dualconcurrent.interface", "wlan0")
+;
+; init refused it, and this is one of the few places where SystemProperties.set
+; throws rather than returning a failure, so the exception reached the top of
+; the thread and killed system_server:
+;
+;   init: Unable to set property 'vendor.wifi.dualconcurrent.interface'
+;         from uid:1000 gid:1000 pid:1308: SELinux permission check failed
+;   FATAL EXCEPTION IN SYSTEM PROCESS: Thread-20
+;   java.lang.RuntimeException: failed to set system property
+;
+; The property has no entry in Nothing's vendor property_contexts, so it takes
+; the fallback label vendor_default_prop, which no coredomain may set. On a
+; Samsung device their own vendor policy names and types it. Ours is Nothing's,
+; and this is the same class of gap as the private sockets below: the donor's
+; framework expects a vendor half that this phone does not have.
+;
+; The grant is deliberately at the fallback type rather than one property. A
+; per-property type cannot be declared here anyway - properties in the vendor.
+; namespace must be labelled by the vendor partition - and every other untyped
+; Samsung vendor property the framework touches would fail exactly the same
+; way, one boot at a time. A release image should carry a rebuilt vendor
+; property_contexts with real types instead.
+;
+; The read half is needed too: the same denial appeared for system_server, and
+; before it for uncrypt and netdiag, reading the property area's context file.
+(allow system_server vendor_default_prop (property_service (set)))
+(allow system_server vendor_default_prop (file (read getattr open map)))
+
+; The rest of the same class, taken from one run rather than one per boot.
+;
+; The Wi-Fi property above was found the expensive way: it killed the boot, we
+; read the log, we fixed one line. The kernel log lists every property init
+; refused during that run, so the remaining ones are closed here together. Each
+; was matched to the process that asked by the pid on its own libc warning in
+; the logcat, and to a type by the longest-prefix rule against
+; plat_property_contexts, the same way property_service resolves them:
+;
+;   vold          security.fbe.fail_cause      default_prop
+;   vold          security.fbe.global_de       default_prop
+;   vold          sys.fs.checkpoint            system_prop
+;   vold          sys.is_vold_shutdown         system_prop
+;   cameraserver  service.camera.running       system_prop
+;   audioserver   persist.audio.sales_code     audio_prop
+;   bootanim      boot.sfbootcomplete          default_prop
+;   bootanim      persist.audio.sales_code     audio_prop
+;
+; Every one of these is a core Samsung domain writing a platform property, so
+; on the donor's own phone their plat policy allows it. What is missing here is
+; not the type but the rule, and the reason is the same as everywhere else in
+; this file: the policy that actually runs is assembled from Samsung's platform
+; half and Nothing's vendor half, and the seams do not line up.
+;
+; Most of these are not fatal on their own - a refused property usually just
+; returns an error - which is exactly why they are worth closing in one pass:
+; the one that killed the boot did so only because SystemProperties.set throws
+; from Java, and there is no telling which of the remaining ones is reached
+; from Java on the next attempt.
+(allow vold default_prop (property_service (set)))
+(allow vold default_prop (file (read getattr open map)))
+(allow vold system_prop (property_service (set)))
+(allow vold system_prop (file (read getattr open map)))
+
+(allow cameraserver system_prop (property_service (set)))
+(allow cameraserver system_prop (file (read getattr open map)))
+
+(allow audioserver audio_prop (property_service (set)))
+(allow audioserver audio_prop (file (read getattr open map)))
+
+(allow bootanim default_prop (property_service (set)))
+(allow bootanim default_prop (file (read getattr open map)))
+(allow bootanim audio_prop (property_service (set)))
+(allow bootanim audio_prop (file (read getattr open map)))
+
+; The same four again, this time against the types they actually have.
+;
+; The pass above resolved every property against plat_property_contexts alone,
+; and for four of the eight that was the wrong file. Samsung ships a 1311-line
+; system_ext_property_contexts, and it holds more specific entries which win by
+; the longest-prefix rule. Four grants therefore named types the properties do
+; not carry, and those four were refused again on the next boot while the other
+; four went quiet - which is what identified the mistake:
+;
+;   vendor.wifi.dualconcurrent.interface  wifi_log_prop         (not vendor_default_prop)
+;   service.camera.running                exported_system_prop  (not system_prop)
+;   security.fbe.fail_cause               exported_system_prop  (not unlabelled)
+;   security.fbe.global_de                exported_system_prop  (not unlabelled)
+;   boot.sfbootcomplete                   ctl_bootanim_prop     (not unlabelled)
+;
+; The first is the one that matters: an exact, whole-name entry for the very
+; property whose refusal killed system_server, sitting in a file I had not read.
+; The two I called unlabelled are covered by a plain 'security.' prefix there.
+;
+; The earlier grants are left in place. They are correct for anything that does
+; fall back to those types, and removing them would only invite the same
+; property to be refused again under a different name.
+(allow system_server wifi_log_prop (property_service (set)))
+(allow system_server wifi_log_prop (file (read getattr open map)))
+
+(allow cameraserver exported_system_prop (property_service (set)))
+(allow cameraserver exported_system_prop (file (read getattr open map)))
+
+(allow vold exported_system_prop (property_service (set)))
+(allow vold exported_system_prop (file (read getattr open map)))
+
+(allow bootanim ctl_bootanim_prop (property_service (set)))
+(allow bootanim ctl_bootanim_prop (file (read getattr open map)))
+
+; ---------------------------------------------------------------------------
+; The rest of the denials the same run recorded, closed in the same pass.
+;
+; None of these stopped the boot, and some may never matter. They are here
+; because the cost of carrying a rule is a line in this file, while the cost of
+; finding out which of them matters is a twenty-minute boot each.
+;
+; Samsung's own logging directories, which their system_server walks at
+; startup - 46 denials for the search alone, plus dumpstate and resetreason:
+(allow system_server dumplog_data_file (dir (search getattr open read write add_name remove_name)))
+(allow system_server dumplog_data_file (file (create open read write getattr unlink)))
+(allow dumpstate dumplog_data_file (dir (search getattr open read)))
+(allow resetreason dumplog_data_file (dir (search getattr open read write add_name)))
+(allow resetreason system_data_file (dir (search write add_name)))
+
+; /efs is Samsung's factory partition. It does not exist on this phone, but the
+; framework still looks: bootanimation asked for /efs/imei/mps_code.dat too.
+(allow system_server efs_file (dir (search getattr open read)))
+(allow system_server efs_file (file (read getattr open)))
+
+; vold reaching Nothing's own storage layout.
+(allow vold persist_data_file (dir (search getattr open read)))
+(allow vold mnt_product_file (dir (search getattr open read)))
+(allow vold nt_log_data_file (dir (search getattr open read)))
+
+; The donor's private sockets again, from the other side: init creates them
+; (see below) and system_server connects.
+(allow system_server socket_device (dir (search write add_name remove_name)))
+(allow system_server socket_device (sock_file (create write getattr setattr unlink)))
+
+; idmap reading overlay packages out of /data.
+(allow idmap system_data_file (file (read getattr open map)))
+
+; And two of our own, from the debug scaffolding: both transplanted HALs are
+; declared with "file /dev/kmsg w" so their stdio lands in the kernel log, and
+; neither domain could write it. Harmless, but it hides their own messages,
+; which is the opposite of what that line is for.
+(allow porthealth kmsg_device (chr_file (write open getattr append)))
+(allow portvibrator kmsg_device (chr_file (write open getattr append)))
+(allow portlog block_device (dir (search getattr open read)))
+
+; ---------------------------------------------------------------------------
+; And the denials the first boot to reach the GUI added to the list.
+;
+; Samsung's logging directory again, now from the app side and with the writes
+; system_server actually needs rather than only the search that was visible
+; before; plus the shared font and data directories that Samsung's own system
+; apps read at startup.
+(allow system_server dumplog_data_file (file (create open read write append getattr setattr lock unlink)))
+(allow system_server dumplog_data_file (dir (create search getattr open read write add_name remove_name)))
+(allow dumpstate dumplog_data_file (dir (search getattr open read write add_name)))
+(allow system_app dumplog_data_file (dir (search getattr open read)))
+(allow system_app dumplog_data_file (file (read getattr open)))
+(allow system_app system_data_file (dir (search getattr open read)))
+(allow nfc system_data_file (dir (search getattr open read)))
+(allow system_server binderfs_logs_transactions (file (read getattr open)))
+(allow rdxd hwservicemanager_prop (file (read getattr open map)))
+(allow vold nt_log_data_file (dir (ioctl search getattr open read)))
+
+; ---------------------------------------------------------------------------
+; Why the port booted exactly once.
+;
+; This is the failure we have been calling "boots only once" for two days, and
+; the cause is not the one we assumed. It is not keystore2 aborting on a missing
+; ISehKeyMintExtension - that abort no longer happens at all. It is this:
+;
+;   KeyStorage:   backup key mkdir /metadata/sec_backup/metadata_encryption/key
+;   KeyStorage:   FsyncDirectory failed /metadata/sec_backup/metadata_encryption/key
+;   MetadataCrypt: fail to create file 1 : .../key/encrypt_done
+;   vold:         Cannot create directories: ...: Permission denied
+;
+; Samsung's vold keeps a second copy of the metadata encryption key under
+; /metadata/sec_backup. That directory is theirs, and so is the file_contexts
+; entry that types it - which lives in their vendor half. Ours is Nothing's, so
+; the directory inherits the generic parent label instead:
+;
+;   /metadata/sec_backup   u:object_r:metadata_file:s0
+;   /metadata/vold         u:object_r:vold_metadata_file:s0
+;
+; vold may write the second and not the first. So the key was never stored, and
+; the next boot had nothing to unlock /data with - which is why the second boot
+; died before /metadata was writable and left no log at all, the very thing that
+; kept this failure opaque.
+;
+; Granted on metadata_file rather than a type of our own: declaring a type here
+; would also require a product file_contexts entry to apply it, and the label is
+; assigned at runtime by the parent, so the entry would have to win over that.
+; One rule is smaller and does the same work. A release image should instead
+; carry the Samsung file_contexts entry and a matching type.
+;
+; ROLLBACK_RESISTANCE_UNAVAILABLE appears just above these lines and is a red
+; herring: Nothing's Trustonic KeyMint does not offer rollback resistance, vold
+; asks for it first and falls back without it, and the first boot completed.
+(allow vold metadata_file (dir (create search getattr open read write add_name remove_name setattr rmdir)))
+(allow vold metadata_file (file (create open read write append getattr setattr unlink lock)))
+
+; ---------------------------------------------------------------------------
+; The two crash loops, now with the names servicemanager finally printed.
+;
+;   servicemanager: selinux_check_access(u:r:system_app:s0,
+;       u:object_r:Sve_service:s0, service_manager, add, SveService) -1
+;   servicemanager: selinux_check_access(u:r:fabriccrypto:s0,
+;       u:object_r:default_android_service:s0, service_manager, find, ...)
+;
+; com.sec.sve is Samsung's video engine; it registers SveService from an app
+; domain, which their own policy allows and the merged one does not. It crashed
+; on every start - 262 times in one session - until RescueParty began counting
+; toward a reboot, and each crash raised a dialog that stole focus from the
+; setup wizard.
+;
+; fabric_crypto only needs to look its service up; it will still not find
+; ISehFkeymaster, but a clean "not found" is better than a denial on the way.
+(allow system_app Sve_service (service_manager (add find)))
+(allow fabriccrypto default_android_service (service_manager (find)))
+
+; ---------------------------------------------------------------------------
+; And the one that blanks the screen: SystemUI setting a lock-screen property.
+;
+;   FATAL EXCEPTION in com.android.systemui
+;   java.lang.RuntimeException: failed to set system property "sys.locksecured"
+;     at KeyguardViewMediatorHelperImpl$onSecurityPropertyUpdated
+;
+; The same shape as the Wi-Fi property that killed system_server: a Samsung
+; caller, a platform property, and SystemProperties.set - one of the few APIs
+; that throws rather than returning an error - so a refusal becomes a crash.
+; SystemUI dies, every window loses its surface, and the display goes black
+; while the setup wizard underneath is still perfectly alive.
+;
+; sys.locksecured falls under the plain 'sys.' prefix in plat_property_contexts
+; and is therefore system_prop; SystemUI runs in platform_app, confirmed on the
+; device with ps -Z:
+;
+;   u:r:platform_app:s0:c512,c768  com.android.systemui
+(allow platform_app system_prop (property_service (set)))
+(allow platform_app system_prop (file (read getattr open map)))
+
+; ---------------------------------------------------------------------------
+; A domain for the ISehKeyMintExtension stand-in - the root of trust.
+;
+; Same shape as porthealth and portvibrator, and for the same reason: our own
+; binary in /system needs a coredomain to read /system/lib64 at all.
+;
+; What it is for is in seh_keymint_ext_stub.cpp. Briefly: Samsung's vold binds
+; the metadata encryption key to a root-of-trust value it gets from keystore2,
+; keystore2 gets it from this extension, and without it the second boot cannot
+; unwrap the key and hangs before any log exists.
+;
+; The service name has no service_contexts entry anywhere, so servicemanager
+; gives it the fallback label default_android_service - the same fallback the
+; log already showed for Samsung's other private services. keystore runs
+; enforcing, so its half of the grant is the part that actually matters: without
+; it the stand-in would register and never be found, which is exactly how the
+; ISehHealth attempt failed.
+
+(type portkeymint)
+(roletype object_r portkeymint)
+(typeattributeset domain (portkeymint))
+(typeattributeset coredomain (portkeymint))
+(typepermissive portkeymint)
+
+(type portkeymint_exec)
+(roletype object_r portkeymint_exec)
+(typeattributeset file_type (portkeymint_exec))
+(typeattributeset exec_type (portkeymint_exec))
+(typeattributeset system_file_type (portkeymint_exec))
+
+(typetransition init portkeymint_exec process portkeymint)
+(allow init portkeymint_exec (file (read getattr map execute open)))
+(allow init portkeymint (process (transition siginh rlimitinh noatsecure sigkill signal sigstop)))
+(allow portkeymint portkeymint_exec (file (read getattr map open execute execute_no_trans entrypoint)))
+(allow portkeymint file_type (dir (search getattr open read)))
+(allow portkeymint file_type (file (read getattr open map execute)))
+(allow portkeymint file_type (lnk_file (read getattr open)))
+
+; Registering.
+(allow portkeymint servicemanager (binder (call transfer)))
+(allow servicemanager portkeymint (binder (call transfer)))
+(allow servicemanager portkeymint (dir (search)))
+(allow servicemanager portkeymint (file (read open getattr)))
+(allow servicemanager portkeymint (process (getattr)))
+(allow portkeymint default_android_service (service_manager (add find)))
+
+; The enforcing half: keystore2 must be able to find it and call into it.
+(allow keystore default_android_service (service_manager (find)))
+(allow keystore portkeymint (binder (call transfer)))
+(allow portkeymint keystore (binder (call transfer)))
+
+; ---------------------------------------------------------------------------
+; The ISehBluetooth stand-in.
+;
+; Same shape as the keymint one above, and for a plainer reason: system_server
+; waits for vendor.samsung.hardware.bluetooth.ISehBluetooth/default one second
+; at a time, 1771 times in a single session, and every wait blocks whoever
+; asked. That is the ten-second black screen on Settings' Connections page -
+; "Binder transaction to android.bluetooth.IBluetoothManager code 5 took
+; 10001ms" - and the frozen quick-settings tile. Bluetooth itself is fine; the
+; stack falls back to HIDL. The waiting is pure cost.
+;
+; waitForService blocks whether or not the interface is declared, so nothing
+; can be removed to shorten it. Only an answer ends it.
+;
+; This service name likewise has no service_contexts entry, so it lands on the
+; default_android_service fallback. The consumer is system_server rather than
+; keystore, and system_server runs enforcing, so its half is again the half
+; that matters.
+
+(type portbluetooth)
+(roletype object_r portbluetooth)
+(typeattributeset domain (portbluetooth))
+(typeattributeset coredomain (portbluetooth))
+(typepermissive portbluetooth)
+
+(type portbluetooth_exec)
+(roletype object_r portbluetooth_exec)
+(typeattributeset file_type (portbluetooth_exec))
+(typeattributeset exec_type (portbluetooth_exec))
+(typeattributeset system_file_type (portbluetooth_exec))
+
+(typetransition init portbluetooth_exec process portbluetooth)
+(allow init portbluetooth_exec (file (read getattr map execute open)))
+(allow init portbluetooth (process (transition siginh rlimitinh noatsecure sigkill signal sigstop)))
+(allow portbluetooth portbluetooth_exec (file (read getattr map open execute execute_no_trans entrypoint)))
+(allow portbluetooth file_type (dir (search getattr open read)))
+(allow portbluetooth file_type (file (read getattr open map execute)))
+(allow portbluetooth file_type (lnk_file (read getattr open)))
+
+; Registering.
+(allow portbluetooth servicemanager (binder (call transfer)))
+(allow servicemanager portbluetooth (binder (call transfer)))
+(allow servicemanager portbluetooth (dir (search)))
+(allow servicemanager portbluetooth (file (read open getattr)))
+(allow servicemanager portbluetooth (process (getattr)))
+(allow portbluetooth default_android_service (service_manager (add find)))
+
+; The enforcing half: system_server must be able to find it and call into it.
+(allow system_server default_android_service (service_manager (find)))
+(allow system_server portbluetooth (binder (call transfer)))
+(allow portbluetooth system_server (binder (call transfer)))
+
+; ---------------------------------------------------------------------------
+; The android.hardware.thermal.IThermal stand-in, and the biggest single cause
+; of the phone freezing while you use it.
+;
+; Samsung's health HAL asks for the AIDL thermal HAL on every battery query,
+; two or three times, and waits five seconds for each:
+;
+;   health-service: [api] getHealthInfo() (u:1000 p:1634)
+;   ServiceManagerCppClient: Waiting for service
+;       'android.hardware.thermal.IThermal/default' on '/dev/binder'...
+;   ServiceManagerCppClient: ... didn't start. Returning NULL
+;   sehhealth-service: tBinder.get() is null
+;
+; and the caller is system_server's MAIN thread:
+;
+;   Binder transaction to android.os.IBatteryPropertiesRegistrar code 1
+;       took 15053ms
+;   Slow delivery took 15919ms main app=system_server main=true
+;   ANR in com.exteragram.messenger
+;
+; That is the seven-second freeze while typing. Nothing's phone has only the
+; HIDL 2.0 thermal HAL, so the AIDL name is unserved.
+;
+; The consumer here is porthealth, the domain the transplanted health service
+; actually runs in - read off the device with ps -Z rather than assumed.
+;
+; Note there is no VINTF declaration for this one, deliberately: see
+; thermal_shim.cpp. Without it ThermalManagerService's waitForDeclaredService
+; cannot see the stand-in and keeps using the real HIDL HAL with real
+; temperatures, while the health HAL's waitForService finds it at once.
+; Registration therefore does not need the vintf grants the other stand-ins
+; have.
+
+(type portthermal)
+(roletype object_r portthermal)
+(typeattributeset domain (portthermal))
+(typeattributeset coredomain (portthermal))
+(typepermissive portthermal)
+
+(type portthermal_exec)
+(roletype object_r portthermal_exec)
+(typeattributeset file_type (portthermal_exec))
+(typeattributeset exec_type (portthermal_exec))
+(typeattributeset system_file_type (portthermal_exec))
+
+(typetransition init portthermal_exec process portthermal)
+(allow init portthermal_exec (file (read getattr map execute open)))
+(allow init portthermal (process (transition siginh rlimitinh noatsecure sigkill signal sigstop)))
+(allow portthermal portthermal_exec (file (read getattr map open execute execute_no_trans entrypoint)))
+(allow portthermal file_type (dir (search getattr open read)))
+(allow portthermal file_type (file (read getattr open map execute)))
+(allow portthermal file_type (lnk_file (read getattr open)))
+
+; Registering.
+(allow portthermal servicemanager (binder (call transfer)))
+(allow servicemanager portthermal (binder (call transfer)))
+(allow servicemanager portthermal (dir (search)))
+(allow servicemanager portthermal (file (read open getattr)))
+(allow servicemanager portthermal (process (getattr)))
+(allow portthermal default_android_service (service_manager (add find)))
+(allow portthermal hal_thermal_service (service_manager (add find)))
+
+; The half that matters: the health HAL must be able to find it and call in.
+(allow porthealth default_android_service (service_manager (find)))
+(allow porthealth hal_thermal_service (service_manager (find)))
+(allow porthealth portthermal (binder (call transfer)))
+(allow portthermal porthealth (binder (call transfer)))
+
+; ---------------------------------------------------------------------------
+; Let init create the donor's private service sockets.
+;
+; Five sockets fail at boot, all of them Samsung's own:
+;
+;   avc: denied { create } for pid=1 comm="init" name="napproxyd"
+;     scontext=u:r:init:s0 tcontext=u:object_r:socket_device:s0 tclass=sock_file
+;
+; and the same for perfmond, perfmon_send, perfsdkserver and imsd. They have no
+; entry in any file_contexts we ship and their types are absent from the
+; platform policy, so each falls back to the generic socket_device label, which
+; init may not create. AOSP's own dnsproxyd, by contrast, has both an entry and
+; a type, and works. The missing halves live in Samsung's vendor policy, and our
+; vendor is Nothing's - this is the ordinary cost of a foreign vendor.
+;
+; The consequence is not cosmetic. netd cannot start its NapProxyListener
+; without the napproxyd socket, so it exits 1; netd.rc carries "onrestart
+; restart zygote", so every attempt kills zygote; and system_server therefore
+; never finishes. That is the boot animation that never ends.
+;
+; Granting the generic type is deliberately blunt. Doing it properly means
+; declaring a type per socket and a file_contexts entry for each, which is what
+; a release image should carry. This unblocks the boot with one rule and no
+; guesses about names. netd itself needs nothing here: init creates the socket
+; and hands over the file descriptor.
+(allow init socket_device (sock_file (create getattr setattr unlink write)))
+(allow init socket_device (dir (search write add_name remove_name)))
+
+
+; ---------------------------------------------------------------------------
+; Let Settings turn logpersist off, which is what opening Developer options does.
+;
+; The menu crashes on every open, in onStart, before it draws:
+;
+;   FATAL EXCEPTION: main  Process: com.android.settings
+;   java.lang.RuntimeException: failed to set system property
+;     "persist.logd.logpersistd.buffer" to ""
+;     at AbstractLogpersistPreferenceController.setLogpersistOff
+;     at DevelopmentSettingsDashboardFragment.enableDeveloperOptions
+;
+; and libc says why: PROP_ERROR_PERMISSION_DENIED. The property is labelled
+; logpersistd_logging_prop by the platform's own property_contexts, which we
+; ship, and Settings runs as system_app - confirmed with ps -Z. AOSP grants
+; exactly this pair so that the developer menu can clear the setting; the grant
+; is missing here, so the write throws and the fragment dies during startup.
+;
+; Note the framework does not catch this: SystemProperties.set turns a refusal
+; into a RuntimeException, and the call sits on the UI thread inside onStart,
+; which is why the menu is unreachable rather than merely degraded.
+(allow system_app logpersistd_logging_prop (property_service (set)))

@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "output": "dist/first_boot/super.img",
+  "sparse_bytes": 7225141220,
+  "expanded_bytes": 9663676416,
+  "sha256": "7f75b5628bc6666d93d7f56dcd412464d1060fc05dd6448640202f4ab04e61b0",
+  "metadata_size": 65536,
+  "metadata_slots": 3,
+  "virtual_ab": true,
+  "groups": {
+    "main_a": 9661579264,
+    "main_b": 9661579264
+  },
+  "payload_bytes": 7231545344,
+  "free_bytes_in_active_group": 2430033920,
+  "images": {
+    "odm": {
+      "path": "output/odm.img",
+      "bytes": 41103360
+    },
+    "odm_dlkm": {
+      "path": "output/odm_dlkm.img",
+      "bytes": 348160
+    },
+    "product": {
+      "path": "dist/first_boot/product.img",
+      "bytes": 681160704
+    },
+    "system": {
+      "path": "dist/first_boot/system.img",
+      "bytes": 4505333760
+    },
+    "system_dlkm": {
+      "path": "output/system_dlkm.img",
+      "bytes": 348160
+    },
+    "system_ext": {
+      "path": "dist/first_boot/system_ext.img",
+      "bytes": 206942208
+    },
+    "vendor": {
+      "path": "output/vendor.img",
+      "bytes": 1768030208
+    },
+    "vendor_dlkm": {
+      "path": "output/vendor_dlkm.img",
+      "bytes": 28278784
+    }
+  },
+  "roundtrip_verification": {
+    "odm": {
+      "sha256": "64a4543f8d0a41d8e53455b01727cfe123dcfc6c42d6f0474a270f6042b238ad",
+      "match": true
+    },
+    "odm_dlkm": {
+      "sha256": "d579b469f2041ebdf88a86605d58fc07cf55acccfcf40bd78b0587210e720981",
+      "match": true
+    },
+    "product": {
+      "sha256": "45249839916062a67581573bae6472187211ab51b73ee2df5b45bb52885945ef",
+      "match": true
+    },
+    "system": {
+      "sha256": "81a810b163ebd570b94dc116b7b2d826a26a3e4f67ebe4e083e713ae43420d3c",
+      "match": true
+    },
+    "system_dlkm": {
+      "sha256": "4fd44628b79b29842d13464e2ff35818f59f87c64bf4a62d4aa0c69cf9cdcd9b",
+      "match": true
+    },
+    "system_ext": {
+      "sha256": "9d91eee3c9995038edc02f036771466acc20f0f44e1d1dd08f960fff971285d4",
+      "match": true
+    },
+    "vendor": {
+      "sha256": "b3b07e5716b2147ea26dc55da8e9542c8cec3abd181ccf6f2a822a1ba2e9cf7e",
+      "match": true
+    },
+    "vendor_dlkm": {
+      "sha256": "cbeed950eff6f0c6fc8ce6a255684ec3479ee3f704bbad81878eeb4c88969073",
+      "match": true
+    }
+  },
+  "lpdump": {
+    "partitions": [
+      {
+        "name": "odm_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "41103360"
+      },
+      {
+        "name": "odm_dlkm_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "348160"
+      },
+      {
+        "name": "product_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "681160704"
+      },
+      {
+        "name": "system_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "4505333760"
+      },
+      {
+        "name": "system_dlkm_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "348160"
+      },
+      {
+        "name": "system_ext_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "206942208"
+      },
+      {
+        "name": "vendor_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "1768030208"
+      },
+      {
+        "name": "vendor_dlkm_a",
+        "group_name": "main_a",
+        "is_dynamic": true,
+        "size": "28278784"
+      },
+      {
+        "name": "odm_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "odm_dlkm_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "product_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "system_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "system_dlkm_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "system_ext_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "vendor_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      },
+      {
+        "name": "vendor_dlkm_b",
+        "group_name": "main_b",
+        "is_dynamic": true
+      }
+    ],
+    "groups": [
+      {
+        "name": "default"
+      },
+      {
+        "name": "main_a",
+        "maximum_size": "9661579264"
+      },
+      {
+        "name": "main_b",
+        "maximum_size": "9661579264"
+      }
+    ],
+    "block_devices": [
+      {
+        "name": "super",
+        "size": "9663676416",
+        "block_size": "4096",
+        "alignment": "1048576"
+      }
+    ],
+    "super_device": {
+      "name": "super",
+      "used_size": "7231545344",
+      "total_size": "9663676416"
+    }
+  }
+}

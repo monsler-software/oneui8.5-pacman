@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "manifest": "work/config/drop-secnfc-v1.json",
+  "quarantine": "work/quarantine/drop-secnfc-v1",
+  "bytes_excluded": 0,
+  "entries": [
+    {
+      "path": "system/system/priv-app/SecNfc",
+      "category": "hardware-bound",
+      "reason": "com.samsung.android.nfc runs in the process com.android.nfc, the same process NfcNci used, and after NfcNci was removed in drop-nfcnci-v2 it inherited the failure: sixteen consecutive 'ANR in com.android.nfc / Process ... failed to complete startup' entries in one twenty-second window, with RescueParty already counting them ('Checking available remediations for health check failure. failedPackage: com.samsung.android.nfc failureReason: 3'). RescueParty escalates to wiping settings and eventually to a factory reset, so this is not merely noise. NFC cannot work on this port regardless: the JNI library NfcNci needed does not exist on either phone or in any apex, and the two attempts to point the loader at the library that does exist - ro.vendor.nfc.feature.chipname=SLSI, first from product/etc/build.prop and then from an explicit setprop in init.rc's early-init - both failed silently, with no diagnosis available because this build's logcat carries no kernel buffer. What is given up is a feature that has never once initialised on this device. Restore with debloat.py restore. If the chipname property is ever made to stick, restore both this and NfcNci together: libnfc_sec_jni.so binds to android.hardware.nfc.INfc/default, the plain AOSP AIDL interface that Nothing's android.hardware.nfc-service-st registers, so the hardware side is genuinely compatible.",
+      "files": 0,
+      "bytes": 0,
+      "status": "missing"
+    }
+  ]
+}

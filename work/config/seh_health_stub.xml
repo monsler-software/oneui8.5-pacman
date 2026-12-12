@@ -1,0 +1,19 @@
+<!--
+    DEBUG ONLY -- declares the stand-in for Samsung's ISehHealth.
+
+    type="framework" rather than "device" because this lives in system_ext, not
+    in the vendor partition. The interface is named vendor.samsung.* only
+    because Samsung defined it there; what matters to servicemanager is which
+    manifest declares it and whether the serving binder is marked for VINTF
+    stability, which seh_health_stub does.
+
+    Declaring it matters for lookups that go through waitForDeclaredService,
+    which refuses a service that no manifest mentions.
+-->
+<manifest version="8.0" type="framework">
+    <hal format="aidl">
+        <name>vendor.samsung.hardware.health</name>
+        <version>1</version>
+        <fqname>ISehHealth/default</fqname>
+    </hal>
+</manifest>
